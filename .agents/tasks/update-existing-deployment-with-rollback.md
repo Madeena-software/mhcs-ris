@@ -2,7 +2,7 @@
 title: Update the existing RIS deployment with rollback
 document_id: AGENT-TASK-RIS-002
 version: 1.1
-status: validated-published
+status: superseded
 language: en-US
 last_updated: 2026-10-31
 ---

@@ -1,3 +1,26 @@
+# Worklog
+
+## 2026-12-02 UTC — Ponytail audit operational cleanup
+
+- Governing task: `.agents/tasks/ponytail-audit-cleanup.md` at
+  `ec3714cf9d1d0f3a26f0dbb0bc070381ff48664b`; baseline `40ef9ec593492b2283523241e0eb404729b0c1f8`.
+- Authority: Repository owner authorized deleting the four generic host-admin
+  workflows, keeping Coolify marked local-only, and committing the validated
+  task and implementation locally (no push or dispatch).
+- Changes: Deleted `server-debug.yml`, `provision-self-hosted-runner.yml`,
+  `server-firewall-ufw-manage.yml`, `server-setup-domain-nginx.yml`, and stale
+  `documentation/SERVER-SETUP-NO-SSH.md`. Rewrote `database-backup.yml` to run
+  the container's built-in `/opt/scripts/backup.sh` with optional `SUDO_PASSWORD`
+  and no repo checkout. Removed duplicate `up -d --build` choice, fixed stale
+  `build:` error message, replaced orphaned candidate snapshot dirs with a
+  cleaned-up temp file, and added safe post-update pruning of superseded
+  snapshots and `mhcs-ris-recovery:*` / `mhcs-ris-source:*` tags. Clarified
+  canonical production vs local-only Coolify docs, tightened `STATE.md`, and
+  reconciled `.agents/manifest.json`, task statuses, and `project.md`.
+- Verification: 35/35 tests in `tests/test_deploy_compose.py`, `py_compile`,
+  YAML workflow parsing, both `i18n-validate.js` checks, and `git diff --check`
+  pass locally. No push or live runner dispatch performed.
+
 ## 2026-10-31 UTC — Source build diagnostic remediation
 
 - Model: Not available.
@@ -16,8 +39,6 @@
   source rollout is accepted. Pushed it to main and dispatched retry `41223157473`.
   Latest observed state: checkout in progress. Canceled run `41223121827`, which
   selected the task-only publication before the diagnostic fix was committed.
-
-# Worklog
 
 ## 2026-10-31 UTC — Indonesian source deployment workflow
 

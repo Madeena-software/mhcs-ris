@@ -83,6 +83,9 @@ class FakeDocker:
         if args[:2] == ("image", "tag"):
             self.images[args[3]] = args[2]
             return ""
+        if args[:2] == ("image", "rm"):
+            self.images.pop(args[2], None)
+            return ""
         if args[:2] == ("image", "inspect"):
             return json.dumps([{"Id": self.images.get(args[2], args[2])}])
         if args[0] == "compose":
@@ -284,10 +287,30 @@ class DeploymentTests(unittest.TestCase):
         self.assertFalse(any("down" in call for call in self.engine.calls))
 
     def test_invalid_input_and_partial_rollback_rejected(self):
-        for action, target in [("up -d; bad", ""), ("up -d", "$(bad)"), ("rollback", deploy.SERVICES[0])]:
+        for action, target in [("up -d; bad", ""), ("up -d --build", ""), ("up -d", "$(bad)"), ("rollback", deploy.SERVICES[0])]:
             with self.assertRaises(deploy.DeployError):
                 self.run_action(action, target)
         self.assertEqual(self.engine.calls, [])
+
+    def test_update_prunes_superseded_snapshots_and_leaves_no_candidate_files(self):
+        with patch.dict(os.environ, {"RIS_BUILD_SOURCE": "true", "SIRIUS_LANGUAJE": "id"}):
+            self.run_action()
+            self.run_action()
+        self.assertFalse((self.state_root / "candidate-compose.json").exists())
+        retained = {Path(self.deployment.state["current"]).resolve(), Path(self.deployment.state["previous"]).resolve()}
+        dirs = {entry.resolve() for entry in self.state_root.iterdir() if entry.is_dir()}
+        self.assertEqual(dirs, retained)
+        self.assertFalse(any(tag.startswith("mhcs-ris-source:") for tag in self.engine.images))
+        self.run_action("rollback")
+        self.assertEqual(self.images(), ["sha256:new0", "sha256:source-backend", "sha256:source-frontend"])
+
+    def test_pending_recovery_does_not_prune_snapshots(self):
+        self.run_action()
+        self.engine.up_failures = [True, True]
+        with self.assertRaisesRegex(deploy.DeployError, "AND rollback failed"):
+            self.run_action()
+        self.assertTrue(Path(self.deployment.state["pending"]).is_dir())
+        self.assertFalse(any(call[:2] == ("image", "rm") for call in self.engine.calls))
 
     def test_ambiguous_existing_identity_refused(self):
         items = self.engine.items()

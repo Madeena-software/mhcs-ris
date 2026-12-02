@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -12,7 +13,7 @@ import uuid
 
 
 SERVICES = tuple("opendicom_sirius_" + name for name in ("database", "backend", "frontend"))
-ACTIONS = ("up -d", "up -d --build", "rollback", "restart", "down", "ps", "pull")
+ACTIONS = ("up -d", "rollback", "restart", "down", "ps", "pull")
 UPLOADS_PROBE = """
 const fs = require('fs');
 function hasUploads(path) {
@@ -222,6 +223,31 @@ class Deployment:
         compose(record, *args)
         ready(record["project"])
 
+    def prune(self, extra_tags=()):
+        if self.state.get("pending"):
+            return
+        keep_dirs = {Path(self.state[key]).resolve()
+                     for key in ("current", "previous", "pending") if self.state.get(key)}
+        keep_images = set()
+        for path in keep_dirs:
+            if (path / "record.json").is_file():
+                keep_images.update(settings["image"] for settings in self.record(path)["config"]["services"].values())
+        stale_tags = set(extra_tags)
+        for entry in self.root.iterdir():
+            if not entry.is_dir() or not (entry / "record.json").is_file() or entry.resolve() in keep_dirs:
+                continue
+            try:
+                stale_tags.update(settings["image"] for settings in self.record(entry)["config"]["services"].values())
+            except (OSError, ValueError, KeyError):
+                pass
+            shutil.rmtree(entry, ignore_errors=True)
+        for tag in stale_tags - keep_images:
+            if tag.startswith(("mhcs-ris-recovery:", "mhcs-ris-source:")):
+                try:
+                    docker("image", "rm", tag)
+                except DeployError:
+                    pass
+
     def rollback(self):
         path = self.state.get("pending") or self.state.get("previous")
         if not path:
@@ -231,6 +257,7 @@ class Deployment:
         self.save({**self.state, "pending": path})
         self.apply(record)
         self.save({**self.state, "current": path, "pending": None})
+        self.prune()
         print("Rollback succeeded; existing project and storage retained.")
 
     def run(self, action, target, source):
@@ -262,14 +289,14 @@ class Deployment:
                 print(item["Name"].lstrip("/"), item["State"]["Status"],
                       item["State"].get("Health", {}).get("Status", "no healthcheck"))
             return
-        if action.startswith("up ") and self.state.get("current") and all(
+        if action == "up -d" and self.state.get("current") and all(
                 item["State"]["Status"] == "exited" for item in items):
             # Resume an intentionally stopped release before checking/snapshotting it.
             # `start` never recreates containers or changes their writable layers.
             compose(current, "start")
             items = containers()
         backend = next(item for item in items if item["Config"]["Labels"]["com.docker.compose.service"] == SERVICES[1])
-        if action.startswith("up ") and not any(
+        if action == "up -d" and not any(
                 "/app/uploads" == mount["Destination"] or "/app/uploads".startswith(mount["Destination"].rstrip("/") + "/")
                 for mount in backend["Mounts"]):
             if backend["State"]["Status"] == "running" and docker(
@@ -283,6 +310,7 @@ class Deployment:
             # Keep containers/labels discoverable for the next up; never delete storage/networks.
             operation = "stop" if action == "down" else action
             self.save({**self.state, "current": previous})
+            self.prune()
             compose(record, operation, *([target] if target else []))
             if action == "restart":
                 ready(meta["project"])
@@ -306,7 +334,7 @@ class Deployment:
         if set(candidate["services"]) != set(SERVICES):
             raise DeployError("Candidate changes the service set")
         if any(settings.get("build") for settings in candidate["services"].values()):
-            raise DeployError("This workflow updates prebuilt images; source builds require a separate delivery task")
+            raise DeployError("Compose build definitions are unsupported; source builds are controlled by RIS_BUILD_SOURCE")
         verify_mounts(candidate, items)
         # The selected operation must not change the other services' configuration.
         if target:
@@ -318,67 +346,75 @@ class Deployment:
             raise DeployError("Candidate changes the existing network configuration")
         selected = [target] if target else list(SERVICES)
         built = []
-        if action.startswith("up ") and os.environ.get("RIS_BUILD_SOURCE") == "true":
-            for service in selected:
-                if service == SERVICES[0]:
-                    continue
-                component = service.removeprefix("opendicom_sirius_")
-                context = source / component
-                image = "mhcs-ris-source:" + component + "-" + uuid.uuid4().hex
-                print("Building repository " + component + "; running containers remain untouched.", flush=True)
-                docker("build", "--tag", image, "--file", str(context / "docker/Dockerfile"),
-                       str(context), timeout=2400)
-                candidate["services"][service]["image"] = image
-                language = os.environ.get("SIRIUS_LANGUAJE")
-                if language:
-                    candidate["services"][service].setdefault("environment", {})["SIRIUS_LANGUAJE"] = language
-                built.append(service)
-        meta["env_text"] = env_text
-        _, requested = self.store(meta, candidate)
-        to_pull = [service for service in selected if service not in built]
-        if to_pull:
-            print("Pulling candidate images; running containers remain untouched.", flush=True)
-            compose(requested, "pull", *to_pull)
-        if action == "pull":
-            self.save({**self.state, "current": previous})
-            print("Images pulled; running deployment unchanged.")
-            return
-        for service, settings in candidate["services"].items():
-            settings["image"] = json.loads(docker("image", "inspect", settings["image"]))[0]["Id"]
-        _, requested = self.store(meta, candidate)
-        old_state = self.state.copy()
-        self.save({**old_state, "current": previous, "pending": previous})
+        built_tags = []
+        language = os.environ.get("SIRIUS_LANGUAJE")
+        candidate_file = self.root / "candidate-compose.json"
         try:
-            self.apply(requested, target)
-            language = os.environ.get("SIRIUS_LANGUAJE")
-            if language and built:
-                if SERVICES[1] in built:
-                    docker("exec", SERVICES[1], "node", "-e",
-                           "const fs=require('fs'),y=require('js-yaml'),a=require('assert');"
-                           "a.equal(y.load(fs.readFileSync('main.settings.yaml','utf8')).language,process.argv[1]);"
-                           "a.ok(Object.keys(JSON.parse(fs.readFileSync('i18n/'+process.argv[1]+'.json'))).length)", language)
-                if SERVICES[2] in built:
-                    settings = json.loads(docker("exec", SERVICES[2], "wget", "-qO-",
-                                                 "http://127.0.0.1/assets/main-settings.json"))
-                    if (settings["appSettings"]["language"] != language or
-                            settings["FullCalendarOptions"]["locale"] != language or
-                            settings["CKEditorConfig"]["language"] != {"ui": language, "content": language}):
-                        raise DeployError("Frontend language settings do not match the requested language")
-                    if not json.loads(docker("exec", SERVICES[2], "wget", "-qO-",
-                                              "http://127.0.0.1/assets/i18n/" + language + ".json")):
-                        raise DeployError("Frontend language dictionary is empty")
-                print("Runtime language settings and dictionaries verified: " + language, flush=True)
-            current, _ = self.snapshot(meta, candidate, containers(meta["project"]))
-            self.save({"current": current, "previous": previous, "pending": None})
-        except (DeployError, OSError, ValueError, KeyError) as error:
-            print("Update failed; restoring the exact previous images and configuration.")
+            if action == "up -d" and os.environ.get("RIS_BUILD_SOURCE") == "true":
+                for service in selected:
+                    if service == SERVICES[0]:
+                        continue
+                    component = service.removeprefix("opendicom_sirius_")
+                    context = source / component
+                    image = "mhcs-ris-source:" + component + "-" + uuid.uuid4().hex
+                    print("Building repository " + component + "; running containers remain untouched.", flush=True)
+                    docker("build", "--tag", image, "--file", str(context / "docker/Dockerfile"),
+                           str(context), timeout=2400)
+                    candidate["services"][service]["image"] = image
+                    if language:
+                        candidate["services"][service].setdefault("environment", {})["SIRIUS_LANGUAJE"] = language
+                    built.append(service)
+                    built_tags.append(image)
+            meta["env_text"] = env_text
+            requested = {"project": meta["project"], "directory": meta["directory"],
+                         "file": str(candidate_file), "config": candidate}
+            write_json(candidate_file, literal(candidate))
+            to_pull = [service for service in selected if service not in built]
+            if to_pull:
+                print("Pulling candidate images; running containers remain untouched.", flush=True)
+                compose(requested, "pull", *to_pull)
+            if action == "pull":
+                self.save({**self.state, "current": previous})
+                print("Images pulled; running deployment unchanged.")
+                return
+            for service, settings in candidate["services"].items():
+                settings["image"] = json.loads(docker("image", "inspect", settings["image"]))[0]["Id"]
+            write_json(candidate_file, literal(candidate))
+            old_state = self.state.copy()
+            self.save({**old_state, "current": previous, "pending": previous})
             try:
-                self.apply(record)
-                self.save({**old_state, "current": previous, "pending": None})
-            except (DeployError, OSError, ValueError, KeyError):
-                raise DeployError("Update AND rollback failed; recovery retained. Run rollback after diagnosis.") from error
-            raise DeployError("Update failed; rollback succeeded. Requested release was not deployed.") from error
-        print("Update succeeded; previous working release is available for rollback.")
+                self.apply(requested, target)
+                if language and built:
+                    if SERVICES[1] in built:
+                        docker("exec", SERVICES[1], "node", "-e",
+                               "const fs=require('fs'),y=require('js-yaml'),a=require('assert');"
+                               "a.equal(y.load(fs.readFileSync('main.settings.yaml','utf8')).language,process.argv[1]);"
+                               "a.ok(Object.keys(JSON.parse(fs.readFileSync('i18n/'+process.argv[1]+'.json'))).length)", language)
+                    if SERVICES[2] in built:
+                        settings = json.loads(docker("exec", SERVICES[2], "wget", "-qO-",
+                                                     "http://127.0.0.1/assets/main-settings.json"))
+                        if (settings["appSettings"]["language"] != language or
+                                settings["FullCalendarOptions"]["locale"] != language or
+                                settings["CKEditorConfig"]["language"] != {"ui": language, "content": language}):
+                            raise DeployError("Frontend language settings do not match the requested language")
+                        if not json.loads(docker("exec", SERVICES[2], "wget", "-qO-",
+                                                  "http://127.0.0.1/assets/i18n/" + language + ".json")):
+                            raise DeployError("Frontend language dictionary is empty")
+                    print("Runtime language settings and dictionaries verified: " + language, flush=True)
+                current, _ = self.snapshot(meta, candidate, containers(meta["project"]))
+                self.save({"current": current, "previous": previous, "pending": None})
+            except (DeployError, OSError, ValueError, KeyError) as error:
+                print("Update failed; restoring the exact previous images and configuration.")
+                try:
+                    self.apply(record)
+                    self.save({**old_state, "current": previous, "pending": None})
+                except (DeployError, OSError, ValueError, KeyError):
+                    raise DeployError("Update AND rollback failed; recovery retained. Run rollback after diagnosis.") from error
+                raise DeployError("Update failed; rollback succeeded. Requested release was not deployed.") from error
+            print("Update succeeded; previous working release is available for rollback.")
+        finally:
+            candidate_file.unlink(missing_ok=True)
+            self.prune(built_tags)
 
 
 def main():

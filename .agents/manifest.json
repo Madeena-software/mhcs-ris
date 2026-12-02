@@ -49,44 +49,18 @@
   "runtime_adapters": {
     "codex": {
       "version": "1.1",
-      "status": "approved-template",
-      "source_files": [
-        ".agents/runtime-adapters/codex/README.md",
-        ".agents/runtime-adapters/codex/AGENTS.md"
-      ],
-      "bootstrap": {
-        "source": ".agents/runtime-adapters/codex/AGENTS.md",
-        "materialization_target": "AGENTS.md"
-      }
-    },
-    "claude": {
-      "version": "1.1",
-      "status": "approved-template",
-      "source_files": [
-        ".agents/runtime-adapters/claude/README.md",
-        ".agents/runtime-adapters/claude/CLAUDE.md"
-      ],
-      "bootstrap": {
-        "source": ".agents/runtime-adapters/claude/CLAUDE.md",
-        "materialization_target": "CLAUDE.md",
-        "materialization_rewrite": {
-          "from": "@../../AGENTS.md",
-          "to": "@.agents/AGENTS.md"
-        }
-      }
+      "status": "materialized",
+      "materialized_files": [
+        "AGENTS.md"
+      ]
     },
     "antigravity": {
       "version": "1.1",
-      "status": "approved-template",
-      "source_files": [
-        ".agents/runtime-adapters/antigravity/README.md",
-        ".agents/runtime-adapters/antigravity/rules/code-agent-workflow.md"
+      "status": "materialized",
+      "materialized_files": [
+        ".agents/rules/antigravity-code-agent-workflow.md"
       ],
-      "bootstrap": {
-        "source": ".agents/runtime-adapters/antigravity/rules/code-agent-workflow.md",
-        "materialization_target": ".agents/rules/code-agent-workflow.md",
-        "activation": "Always On"
-      }
+      "activation": "Always On"
     }
   }
 }

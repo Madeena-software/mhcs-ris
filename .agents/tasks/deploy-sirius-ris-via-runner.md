@@ -2,7 +2,7 @@
 title: Automate OpenDICOM Sirius RIS Deployment via Self-Hosted Runner
 document_id: AGENT-TASK-RIS-001
 version: 1.0
-status: validated-published
+status: superseded
 language: en-US
 last_updated: 2026-10-22
 scope:

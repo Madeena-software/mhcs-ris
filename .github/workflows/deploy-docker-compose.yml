@@ -10,7 +10,6 @@ on:
         type: choice
         options:
           - 'up -d'
-          - 'up -d --build'
           - 'rollback'
           - 'restart'
           - 'down'

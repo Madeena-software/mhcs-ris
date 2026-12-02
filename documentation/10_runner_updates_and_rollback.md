@@ -1,8 +1,10 @@
 # Production runner updates and rollback
 
-This procedure applies to **Deploy OpenDICOM Sirius RIS (Docker Compose)** on
-the other production server, with runner labels `[self-hosted, linux, production]`.
-It does not operate the separate Coolify application.
+This procedure is the **canonical production deployment** path. It applies to
+**Deploy OpenDICOM Sirius RIS (Docker Compose)** on the production server, with
+runner labels `[self-hosted, linux, production]`. It does not operate the
+separate local-only Coolify test stack in
+[Local Coolify deployment](09_coolify_deployment.md).
 
 The workflow is manually dispatched. Select the branch containing the updated
 workflow and deployment helper. Select `up -d` to update the existing stack;
@@ -41,10 +43,10 @@ state and retained images are local to that host/account.
    restores the recorded working stack and checks readiness again. The job stays
    failed even if recovery succeeds, so the failed release remains visible.
 
-The workflow sets `RIS_BUILD_SOURCE=true` and `SIRIUS_LANGUAJE=id`. Both
-`up -d` choices build selected app services using the existing repository
-Dockerfiles under the deployment lock. Builds use unique local image tags and
-finish before container mutation; build failures leave the running stack intact.
+The workflow sets `RIS_BUILD_SOURCE=true` and `SIRIUS_LANGUAJE=id`. `up -d`
+builds selected app services using the existing repository Dockerfiles under
+the deployment lock. Builds use unique local image tags and finish before
+container mutation; build failures leave the running stack intact.
 The selected apps receive an explicit language override, taking precedence over
 `DOCKER_COMPOSE_ENV`. Database configuration and persistent mounts are preserved.
 Runtime checks verify backend language/dictionary and frontend app, calendar,
@@ -80,11 +82,11 @@ Recovery files default to `$HOME/.local/state/mhcs-ris-deploy`, owned by the run
 with directory mode `0700` and private files. The optional repository variable
 `RIS_DEPLOY_STATE_DIR` can select another private directory outside the checkout.
 Keep its value stable. Files contain runtime secrets: do not print them, commit
-them, or upload them as workflow artifacts. Recovery tags begin
-`mhcs-ris-recovery:`. Avoid pruning these images or deleting the state directory;
-they are the local recovery source. Snapshots/tags are retained rather than pruned
-automatically. Plan disk housekeeping only after identifying the current,
-previous, and pending records that must remain usable.
+them, or upload them as workflow artifacts. Recovery tags begin `mhcs-ris-recovery:`. After a completed update or rollback
+(when no `pending` recovery exists), superseded snapshot directories and
+unreferenced `mhcs-ris-recovery:*` / `mhcs-ris-source:*` tags are pruned
+automatically while retaining `current` and `previous`. Do not delete the state
+directory or prune retained recovery tags manually.
 
 GitHub concurrency and a nonblocking host file lock prevent overlapping deploy
 jobs; newer runs do not cancel an active deployment. Other administration tools

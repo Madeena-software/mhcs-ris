@@ -1,5 +1,9 @@
 # Local Coolify deployment
 
+> **Scope:** Local ARM64 test/staging deployment only. Canonical production
+> deployment uses the self-hosted runner workflow documented in
+> [Production runner updates and rollback](10_runner_updates_and_rollback.md).
+
 The deployment target is the `Madeena` project on local Coolify
 (`http://localhost:8000`). Its source is the `feature/indonesian-language` branch, using the
 Docker Compose build pack and `/docker-compose.coolify.yml`.
