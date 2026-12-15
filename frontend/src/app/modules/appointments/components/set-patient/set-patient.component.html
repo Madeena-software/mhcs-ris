@@ -40,7 +40,7 @@
                 <mat-label>{{ 'USERS.FORM.PERSON_TAB.DOC_TYPE_PLACEHOLDER' | i18n }}</mat-label>
                 <mat-select formControlName="doc_type" (selectionChange)="onSetDocument(true)">
                   <div *ngFor="let currentDocTypeKey of documentTypesKeys">
-                    <mat-option value="{{ currentDocTypeKey }}">{{ ('DOCUMENT_TYPES.' + currentDocTypeKey) | i18n }}</mat-option>
+                    <mat-option value="{{ currentDocTypeKey }}">{{ currentDocTypeKey | documentType : form.get('person.doc_country_code')?.value }}</mat-option>
                   </div>
                 </mat-select>
               </mat-form-field>
@@ -58,7 +58,7 @@
               <small>{{ 'USERS.FORM.PERSON_TAB.DOCUMENT_PLACEHOLDER' | i18n }}/s persona:</small><br/>
               <span *ngFor="let currentDoc of documents" >
                 <span matTooltip="{{ country_codes[currentDoc.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[currentDoc.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;
-                <span matTooltip="{{ ('DOCUMENT_TYPES.' + currentDoc.doc_type) | i18n }}">
+                <span matTooltip="{{ currentDoc.doc_type | documentType : currentDoc.doc_country_code }}">
                   <span>{{ currentDoc.document }}</span>
                 </span>
                 <br/>

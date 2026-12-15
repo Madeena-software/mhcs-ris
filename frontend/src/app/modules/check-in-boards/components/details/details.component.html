@@ -53,7 +53,7 @@
             <td mat-cell *matCellDef="let element" class="column-alt text-center">
               <span *ngIf="element.patient && element.patient.person">
                 <span *ngFor="let current of element.patient.person.documents">
-                  <span class="badge-accent" matTooltip="{{ ('DOCUMENT_TYPES.' + current.doc_type) | i18n }}">
+                  <span class="badge-accent" matTooltip="{{ current.doc_type | documentType : current.doc_country_code }}">
                     <span matTooltip="{{ country_codes[current.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[current.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;
                     <span innerHTML="{{ current.document | highlighter : sharedProp.filter }}"></span>
                   </span>

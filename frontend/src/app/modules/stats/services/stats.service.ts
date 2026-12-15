@@ -87,11 +87,11 @@ export class StatsService {
               break;
 
             case 'urgency':
-              key_name = element_key == 'true' ? 'Urgente' : 'Común';
+              key_name = this.i18n.instant(element_key == 'true' ? 'STATS.URGENT' : 'STATS.COMMON');
               break;
 
             case 'outpatient':
-              key_name = element_key == 'true' ? 'Ambulatorio' : 'Internado';
+              key_name = this.i18n.instant(element_key == 'true' ? 'STATS.OUTPATIENT' : 'STATS.INPATIENT');
               break;
 
             case 'gender':

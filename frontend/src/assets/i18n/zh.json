@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "欢迎使用 Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "欢迎使用 MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "研究结果"
   },
   "START_PAGE": {
-    "WELCOME": "欢迎使用 Sirius RIS",
+    "WELCOME": "欢迎使用 MHCS",
     "WELCOME_TO": "欢迎使用",
     "ABOUT_TITLE": "关于",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "是一个开源的放射学信息系统，它是借助以下技术开发的。",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "系统设置",
     "DESCRIPTION_PRE": "以下配置会影响整个数据流中的记录以及应用程序的操作模式",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "如果您不确定要执行的操作，我们建议您咨询有资格执行该任务的人员。",
     "ORGANIZATIONS": "组织",
     "BRANCHES": "分支",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "已配置",
       "BRANDING_LABEL_TITLE": "产品名称",
       "BRANDING_LABEL_PLACEHOLDER": "例如：MySystem RIS",
-      "BRANDING_LABEL_HINT": "在界面中将\"Sirius RIS\"替换为产品名称",
+      "BRANDING_LABEL_HINT": "在界面中将\"MHCS\"替换为产品名称",
       "BRANDING_LOGOS_TITLE": "自定义徽标",
       "BRANDING_LOGO_HORIZONTAL": "水平徽标",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Navbar / Toolbar",
@@ -2132,7 +2132,8 @@
     "6": "签证",
     "7": "临时文件",
     "8": "内部注册号",
-    "100": "匿名文件"
+    "100": "匿名文件",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "超级用户",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " 共 ",
       "ERROR_PDF_GENERATION": "尝试生成具有指定的 _id 的 PDF 时出现问题。 ",
       "ERROR_INVALID_ID": "指定的 _id 无效（不是 ObjectId）。",
-      "EMAIL_SUBJECT": "预约确认书（Sirius RIS）",
+      "EMAIL_SUBJECT": "预约确认书（MHCS）",
       "EMAIL_SALUTATION": "尊敬的 ",
       "EMAIL_APPOINTMENT_CONFIRMED": "您的预约已成功确认。",
       "EMAIL_APPOINTMENT_DATA": "预约详情:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Yuyue_Queren.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "预约确认书（Sirius RIS）",
+      "EMAIL_SUBJECT": "预约确认书（MHCS）",
       "EMAIL_SALUTATION": "尊敬的 ",
       "EMAIL_REPORT_SENT": "我们将 <strong>附件</strong> 形式发送给您本封电子邮件中的 <strong>医学报告</strong>，检查时间为 <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>。",

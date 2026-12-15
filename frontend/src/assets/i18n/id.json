@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "Selamat datang di Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "Selamat datang di MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "Hasil pemeriksaan"
   },
   "START_PAGE": {
-    "WELCOME": "Selamat datang di Sirius RIS",
+    "WELCOME": "Selamat datang di MHCS",
     "WELCOME_TO": "Selamat datang di",
     "ABOUT_TITLE": "Tentang",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "adalah sistem informasi radiologi sumber terbuka yang dibangun dengan teknologi berikut.",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "Pengaturan sistem",
     "DESCRIPTION_PRE": "Pengaturan di bawah memengaruhi data di seluruh alur data dan perilaku aplikasi",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "Jika Anda ragu tentang suatu operasi, sebaiknya konsultasikan dengan petugas yang kompeten.",
     "ORGANIZATIONS": "Organisasi",
     "BRANCHES": "Cabang",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "Terkonfigurasi",
       "BRANDING_LABEL_TITLE": "Nama produk",
       "BRANDING_LABEL_PLACEHOLDER": "Contoh: SistemSaya RIS",
-      "BRANDING_LABEL_HINT": "Menggantikan \"Sirius RIS\" sebagai nama produk pada antarmuka",
+      "BRANDING_LABEL_HINT": "Menggantikan \"MHCS\" sebagai nama produk pada antarmuka",
       "BRANDING_LOGOS_TITLE": "Logo khusus",
       "BRANDING_LOGO_HORIZONTAL": "Logo Horizontal",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Bilah Navigasi / Bilah Alat",
@@ -2124,15 +2124,16 @@
     "7": "Pengiriman email"
   },
   "DOCUMENT_TYPES": {
-    "1": "Identitas Nasional (DNI, CI, CURP, RUT)",
+    "1": "Identitas nasional",
     "2": "Paspor",
-    "3": "Kartu Identitas Sipil",
+    "3": "Kartu kewargaan (dokumen lama)",
     "4": "Surat izin mengemudi",
     "5": "Izin tinggal",
     "6": "Visa",
     "7": "Dokumen sementara",
     "8": "Nomor registrasi internal",
-    "100": "Dokumen anonim"
+    "100": "Dokumen anonim",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "Pengguna super",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " dari ",
       "ERROR_PDF_GENERATION": "Terjadi masalah saat membuat PDF dengan _id yang ditentukan. ",
       "ERROR_INVALID_ID": "_id yang ditentukan tidak valid (Bukan ObjectId).",
-      "EMAIL_SUBJECT": "Konfirmasi Janji Temu (Sirius RIS)",
+      "EMAIL_SUBJECT": "Konfirmasi Janji Temu (MHCS)",
       "EMAIL_SALUTATION": "Yth. ",
       "EMAIL_APPOINTMENT_CONFIRMED": "Janji temu Anda berhasil dijadwalkan.",
       "EMAIL_APPOINTMENT_DATA": "Detail jadwal:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Konfirmasi_Janji_Temu.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "Hasil Pemeriksaan Radiologi (Sirius RIS)",
+      "EMAIL_SUBJECT": "Hasil Pemeriksaan Radiologi (MHCS)",
       "EMAIL_SALUTATION": "Yth. ",
       "EMAIL_REPORT_SENT": "Terlampir <strong>laporan hasil pemeriksaan</strong> Anda <strong>dalam email ini</strong> untuk pemeriksaan yang dilakukan pada tanggal <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>.",

@@ -68,7 +68,7 @@
   <div *ngIf="data.patient" class="current-info divider-alt">
     <small>{{ 'DIALOGS.APPOINTMENT_REQUEST_DETAILS.DOCUMENT' | i18n }}</small><br/>
     <span *ngIf="data.patient.doc_country_code"><span matTooltip="{{ country_codes[data.patient.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[data.patient.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;</span>
-    <span matTooltip="{{ ('DOCUMENT_TYPES.' + data.patient.doc_type) | i18n }}">
+    <span matTooltip="{{ data.patient.doc_type | documentType : data.patient.doc_country_code }}">
         <span>{{ data.patient.document }}</span>
     </span>
   </div>

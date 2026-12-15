@@ -1,5 +1,28 @@
 # Worklog
 
+## 2026-12-15 UTC — Indonesian scheduling and form localization
+
+- Governing task revision `4b5e71a7568322c07f671e078e65dc1645284e85` in
+  `.agents/tasks/indonesian-localization.md`.
+- Indonesian mode selects the bundled FullCalendar locale and the Material
+  date picker labels and locale. New Indonesian forms use country Indonesia and
+  show KTP (NIK) for Indonesian national IDs. Province and city stay blank until
+  selected or configured, and the display offset defaults to WIB.
+- Statistics, examination request confirmations, authenticated report emails,
+  and reported signature errors now use localized text.
+- Verified dictionary parity in every bundled frontend and backend locale,
+  generated settings with Indonesian, Spanish and Indonesian site overrides,
+  Angular formatting for WIB/WITA/WIT, chart legends, KTP and foreign document
+  labels, and patient notifications and signature errors with synthetic data.
+- The development build and local Chromium checks passed for the main calendar,
+  new appointment slots, rescheduling, date picker labels and month navigation,
+  and slot times. Chromium also exercised sign-in document selection, patient
+  registration, appointment requests, Indonesian province and city selection,
+  and the English FullCalendar configuration.
+- The production build passed with hash `c296e5fdd1f36aff`. The existing report
+  form stylesheet still exceeds its warning budget by 413 bytes. Local
+  implementation awaits review and production verification.
+
 ## 2026-12-15 UTC — DICOM viewer availability check
 
 - Model — Not available.

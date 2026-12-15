@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "Benvenuto in Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "Benvenuto in MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "Risultati degli studi"
   },
   "START_PAGE": {
-    "WELCOME": "Benvenuti in Sirius RIS",
+    "WELCOME": "Benvenuti in MHCS",
     "WELCOME_TO": "Benvenuti in",
     "ABOUT_TITLE": "Informazioni",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "è un sistema di informazione radiologica open source che è stato sviluppato grazie alle seguenti tecnologie.",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "Impostazioni di sistema",
     "DESCRIPTION_PRE": "Le seguenti impostazioni influenzano le registrazioni in tutto il flusso di dati e il modo di funzionamento dell'applicazione",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "Se non si è sicuri della manovra da eseguire, si consiglia di consultare il personale qualificato per tale compito.",
     "ORGANIZATIONS": "Organizzazioni",
     "BRANCHES": "Sedi",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "Configurato",
       "BRANDING_LABEL_TITLE": "Nome prodotto",
       "BRANDING_LABEL_PLACEHOLDER": "Es.: MioSistema RIS",
-      "BRANDING_LABEL_HINT": "Sostituisce \"Sirius RIS\" come nome del prodotto nell'interfaccia",
+      "BRANDING_LABEL_HINT": "Sostituisce \"MHCS\" come nome del prodotto nell'interfaccia",
       "BRANDING_LOGOS_TITLE": "Loghi personalizzati",
       "BRANDING_LOGO_HORIZONTAL": "Logo orizzontale",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Navbar / Toolbar",
@@ -2132,7 +2132,8 @@
     "6": "Visto",
     "7": "Documento transitorio",
     "8": "Numero di registrazione interno",
-    "100": "Documento anonimo"
+    "100": "Documento anonimo",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "Superutente",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " di ",
       "ERROR_PDF_GENERATION": "C'è stato un problema nel tentare di generare il PDF con l'_id specificato. ",
       "ERROR_INVALID_ID": "L'_id specificato non è valido (Non è un ObjectId).",
-      "EMAIL_SUBJECT": "Conferma dell'Appuntamento (Sirius RIS)",
+      "EMAIL_SUBJECT": "Conferma dell'Appuntamento (MHCS)",
       "EMAIL_SALUTATION": "Caro/a ",
       "EMAIL_APPOINTMENT_CONFIRMED": "Il vostro appuntamento è stato prenotato con successo.",
       "EMAIL_APPOINTMENT_DATA": "Dati della prenotazione:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Conferma_Appuntamento.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "Conferma dell'Appuntamento (Sirius RIS)",
+      "EMAIL_SUBJECT": "Conferma dell'Appuntamento (MHCS)",
       "EMAIL_SALUTATION": "Caro/a ",
       "EMAIL_REPORT_SENT": "Le inviamo <strong>allegato</strong> a questa email il <strong>rapporto medico</strong> dello studio eseguito in data <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>.",

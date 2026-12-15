@@ -11,7 +11,7 @@ h1 {
 }
 
 a {
-  color: var(--pink);
+  color: var(--mhcs-link);
   text-decoration: none;
 }
 
@@ -23,6 +23,10 @@ a {
   max-width: 150px !important;
   max-height: 100% !important;
   opacity: 0.8;
+}
+
+.mhcs-welcome-logo {
+  opacity: 1;
 }
 
 .welcome_card {

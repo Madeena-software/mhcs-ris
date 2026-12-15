@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "Der Benutzer besitzt nicht die erforderlichen Berechtigungen für das Schema: ",
     "exclude_code": "Die Domain-Bedingung wurde durch eine Ausschlussrichtlinie des RABC ignoriert (rabc_exclude_code angewendet)."
   },
+  "patient_messages": {
+    "request_subject": "Bestätigung Ihrer Untersuchungsanfrage (MHCS)",
+    "greeting": "Guten Tag {name},",
+    "request_received": "Ihre <strong>Untersuchungsanfrage</strong> ist eingegangen.",
+    "request_id": "Anfrage-ID",
+    "requester_id": "Antragsteller-ID",
+    "report_subject": "Radiologischer Befund (MHCS)",
+    "report_attached": "Im Anhang finden Sie den <strong>radiologischen Befund</strong> zur Untersuchung vom <strong>{date}</strong>.",
+    "report_filename": "Radiologischer_Befund.pdf",
+    "automatic_notice": "Dies ist eine automatische E-Mail. Bitte antworten Sie nicht darauf.",
+    "signature_hash_mismatch": "Der Integritäts-Hash (SHA-2) mindestens einer Signatur stimmt nicht überein.",
+    "signatures_not_found": "Die im Befund referenzierten Signaturen wurden nicht gefunden."
+  },
   "ris": {
     "operation_not_allowed": "Vorgang NICHT erlaubt. Die im JWT angegebene Domäne erlaubt diesen Vorgang nicht.",
     "empty_domain_JWT": "Zur Überprüfung einer Domain-Referenz darf der Parameter 'filter' NICHT leer sein.",

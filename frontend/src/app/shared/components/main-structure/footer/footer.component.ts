@@ -49,7 +49,7 @@ export class FooterComponent implements OnInit {
       if(lastWL?.label) return lastWL.label;
     }
 
-    return 'Sirius RIS';
+    return 'MHCS';
   }
 
 }

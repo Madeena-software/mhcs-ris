@@ -14,7 +14,7 @@
       <img class="welcome_logo" [src]="customLogo" alt="Logo">
     </ng-container>
     <ng-template #defaultWelcomeLogo>
-      <img class="welcome_logo" src="../../../../assets/img/logo.png" alt="Sirius RIS">
+      <img class="welcome_logo mhcs-welcome-logo" src="assets/img/madeena-icon.svg" width="150" height="150" alt="">
     </ng-template>
     <br/><br/>
     <h1 *ngIf="sharedProp.userLogged?.permissions?.[0]?.white_labeling?.label">{{ 'START_PAGE.WELCOME_TO' | i18n }} {{ sharedProp.userLogged.permissions[0].white_labeling.label }}</h1>
@@ -41,7 +41,7 @@
     <h2 class="underline-ok-alt">{{ 'START_PAGE.HELP_TITLE' | i18n }}</h2>
     <ul>
       <li>{{ 'START_PAGE.HELP_GITHUB' | i18n }} <strong><a href="https://github.com/opendicom/sirius-ris" target="_blank">GitHub</a></strong> & <strong><a href="https://hub.docker.com/search?q=opendicom%2Fsirius" target="_blank">DockerHub</a></strong></li>
-      <li><strong><a class="link-alt" href="mailto:info@opendicom.com?subject=Solicitud de soporte para Sirius RIS">{{ 'START_PAGE.HELP_SUPPORT' | i18n }}</a></strong></li>
+      <li><strong><a class="link-alt" href="mailto:info@opendicom.com?subject=Solicitud%20de%20soporte%20para%20MHCS">{{ 'START_PAGE.HELP_SUPPORT' | i18n }}</a></strong></li>
     </ul>
   </div>
 

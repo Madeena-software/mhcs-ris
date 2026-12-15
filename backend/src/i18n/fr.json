@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "L'utilisateur ne possède pas les permissions nécessaires pour le schéma : ",
     "exclude_code": "La condition de domaine a été ignorée par la politique d'exclusion du RABC (rabc_exclude_code appliqué)."
   },
+  "patient_messages": {
+    "request_subject": "Confirmation de réception de votre demande d’examen (MHCS)",
+    "greeting": "Bonjour {name},",
+    "request_received": "Votre <strong>demande d’examen</strong> a été reçue.",
+    "request_id": "ID de la demande",
+    "requester_id": "ID du demandeur",
+    "report_subject": "Compte rendu radiologique (MHCS)",
+    "report_attached": "Vous trouverez en pièce jointe le <strong>compte rendu radiologique</strong> de l’examen du <strong>{date}</strong>.",
+    "report_filename": "Compte_rendu_radiologique.pdf",
+    "automatic_notice": "Ce courriel est automatique. Merci de ne pas y répondre.",
+    "signature_hash_mismatch": "Le condensat d’intégrité (SHA-2) d’au moins une signature ne correspond pas.",
+    "signatures_not_found": "Les signatures référencées dans le compte rendu sont introuvables."
+  },
   "ris": {
     "operation_not_allowed": "Opération NON autorisée, le domaine indiqué dans le JWT ne permet pas l'opération demandée.",
     "empty_domain_JWT": "Pour vérifier une référence de domaine, le paramètre 'filter' ne peut PAS être vide.",

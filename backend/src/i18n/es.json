@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "El usuario no posee los permisos necesarios sobre el esquema: ",
     "exclude_code": "La condicion de dominio fué evitada del RABC por politica de exclusión (se aplicó rabc_exclude_code)."
   },
+  "patient_messages": {
+    "request_subject": "Comprobante de solicitud de estudio (Sirius RIS)",
+    "greeting": "Estimado/a {name},",
+    "request_received": "Su <strong>solicitud de estudio</strong> ha sido recibida de forma exitosa.",
+    "request_id": "ID de solicitud",
+    "requester_id": "ID de solicitante",
+    "report_subject": "Informe médico (Sirius RIS)",
+    "report_attached": "Le enviamos <strong>adjunto</strong> a este correo electrónico el <strong>informe médico</strong> del estudio realizado sobre la fecha <strong>{date}</strong>.",
+    "report_filename": "Informe_medico.pdf",
+    "automatic_notice": "Este es un correo automático, por favor no responda a esta dirección.",
+    "signature_hash_mismatch": "No coincide el hash de integridad (SHA-2) de al menos una de las firmas.",
+    "signatures_not_found": "No se hallaron las firmas referenciadas al informe."
+  },
   "ris": {
     "operation_not_allowed": "Operación NO permitida, el dominio indicado desde el JWT NO permite la operación deseada.",
     "empty_domain_JWT": "Para chequear una referencia de dominio, el parametro filter NO puede ser vacío.",

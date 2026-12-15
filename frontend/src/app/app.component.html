@@ -4,7 +4,7 @@
 <!-- ------------------------------------------------------------------------------------------------------------------------ -->
 <!-- MAIN TOOLBAR -->
 <!-- ------------------------------------------------------------------------------------------------------------------------ -->
-<mat-toolbar class="main-toolbar" color="primary">
+<mat-toolbar class="main-toolbar">
   <button mat-icon-button mat-button (click)="drawerSidebar.toggle(); sharedFunctions.fixFullCalendarRender(250);">
     <mat-icon>menu</mat-icon>
   </button>
@@ -15,9 +15,12 @@
   <ng-container *ngIf="sharedFunctions.getLogoDataURI(sharedProp.userLogged?.permissions?.[0]?.white_labeling?.base64_logo_horizontal) as customLogo">
     <img class="logo" [src]="customLogo" routerLink="/start" />
   </ng-container>
-  <!-- Default Sirius RIS logo (when no custom horizontal logo uploaded) -->
+  <!-- Default brand mark when no custom horizontal logo is configured -->
   <ng-container *ngIf="!sharedProp.userLogged?.permissions?.[0]?.white_labeling?.base64_logo_horizontal">
-    <img class="logo" src="../assets/img/logo_horizontal.png" routerLink="/start" />
+    <a class="mhcs-brand nav-mhcs-brand" routerLink="/start" aria-label="MHCS">
+      <img src="assets/img/madeena-icon.svg" width="30" height="30" alt="" />
+      <span *ngIf="!sharedProp.userLogged?.permissions?.[0]?.white_labeling?.label">MHCS</span>
+    </a>
   </ng-container>
   <!-- Brand label text: shown alongside logo when both are set, or alone when only label is set -->
   <ng-container *ngIf="sharedProp.userLogged?.permissions?.[0]?.white_labeling?.label">

@@ -10,8 +10,7 @@ h3 {
   margin: 10px;
   text-align: center;
   border-bottom: 2px solid;
-    -o-border-image: linear-gradient(to right, #743ad5 0%, #d53a9d 100%);
-       border-image: linear-gradient(to right, #743ad5 0%, #d53a9d 100%);
+  border-image: var(--mhcs-gradient);
   border-image-slice: 1;
 }
 

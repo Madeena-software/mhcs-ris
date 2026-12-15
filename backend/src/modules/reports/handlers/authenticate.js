@@ -103,19 +103,18 @@ module.exports = async (req, res, currentSchema) => {
                                                         const datetime = mainServices.datetimeFulCalendarFormater(new Date(reportResult.report_complete_data.performing.date), new Date(reportResult.report_complete_data.performing.date));
 
                                                         //Build mail body (message):
-                                                        const body_message = objLogos.logoEmailContent + 
-                                                        '<p>' + 
-                                                            '<strong>Estimado/a ' + patient_complete_name + ',</strong><br/>' +
-                                                            '<br/>Le enviamos <strong>adjunto</strong> a este correo electrónico el <strong>informé médico</strong> del estudio realizado sobre la fecha <strong>' + datetime.dateDay + '/' + datetime.dateMonth + '/' + datetime.dateYear + '</strong>.<br/>' + 
-                                                            '<br/>' + 
-                                                            '<small><i>Este es un correo automático, por favor no responda a esta dirección.</i></small>' + 
-                                                            '<br/><br/>' + 
-                                                        '</p>';
+                                                        const messages = currentLang.patient_messages;
+                                                        const date = datetime.dateDay + '/' + datetime.dateMonth + '/' + datetime.dateYear;
+                                                        const greeting = messages.greeting.replace('{name}', () => patient_complete_name);
+                                                        const body_message = objLogos.logoEmailContent +
+                                                            '<p><strong>' + greeting + '</strong><br/><br/>' +
+                                                            messages.report_attached.replace('{date}', () => date) +
+                                                            '<br/><br/><small><i>' + messages.automatic_notice + '</i></small></p>';
 
                                                         //Set attached files:
                                                         //Encoded report string as an attachment:
-                                                        attachments = [{
-                                                            filename: 'Informe_medico.pdf',
+                                                        const attachments = [{
+                                                            filename: messages.report_filename,
                                                             content: reportResult.base64,
                                                             encoding: 'base64'
                                                         }];
@@ -137,7 +136,7 @@ module.exports = async (req, res, currentSchema) => {
                                                             req, res,
                                                             log_element,
                                                             reportResult.report_complete_data.patient.email,
-                                                            reportResult.report_complete_data.appointment.imaging.organization.name + ' - Informe médico (Sirius RIS)',
+                                                            reportResult.report_complete_data.appointment.imaging.organization.name + ' - ' + messages.report_subject,
                                                             body_message,
                                                             attachments,
                                                             false,

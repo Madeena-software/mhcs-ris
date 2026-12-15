@@ -19,10 +19,10 @@ Updated: 2026-12-15 UTC
 - Indonesian source rollout (`.agents/tasks/deploy-indonesian-source.md`): source build diagnostics (`1474b9b5`) were dispatched in run `41223157473`; final frontend build cause and completed Indonesian production rollout remain unverified.
 - Operational cleanup (`.agents/tasks/ponytail-audit-cleanup.md` at `ec3714cf`): removed the four generic host-admin workflows and stale `SERVER-SETUP-NO-SSH.md`, fixed `database-backup.yml`, removed duplicate `up -d --build` action, stopped candidate secret-file leaks, added automatic pruning of superseded snapshots/tags, and reconciled `.agents/` metadata. All 35 `test_deploy_compose.py` unit tests pass locally; changes are committed locally only (not pushed/dispatched).
 
-## Indonesian localization (`main`)
+## Indonesian localization
 
-- Complete frontend (2,023 strings) and backend (121 strings) Indonesian dictionaries and CKEditor Indonesian asset registration are merged on `main`; see [Indonesian language setup](08_indonesian_language.md).
-- Both dictionaries pass `i18n-validate.js`. Rendered browser verification and native clinical terminology review remain pending.
+- The working tree implements the Indonesian scheduling and form localization task at `4b5e71a7568322c07f671e078e65dc1645284e85`. It covers FullCalendar and Material date pickers, Indonesian defaults, KTP labels, chart legends, and patient notifications.
+- See [Indonesian language setup](08_indonesian_language.md) for address and display timezone overrides. The implementation still requires review. Production has not been verified for these changes.
 
 ## Local-only Coolify test deployment
 

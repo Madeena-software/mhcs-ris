@@ -3,7 +3,10 @@
     <img [src]="customLogo" alt="Authorize">
   </ng-container>
   <ng-template #defaultAuthorizeLogo>
-    <img src="../../../../assets/img/logo_vertical.png" alt="Authorize">
+    <div class="mhcs-brand mhcs-auth-brand">
+      <img src="assets/img/madeena-icon.svg" width="88" height="88" alt="">
+      <span *ngIf="!lastWhiteLabeling?.label">MHCS</span>
+    </div>
   </ng-template>
   <div *ngIf="lastWhiteLabeling?.label" class="authorize-org-label">{{ lastWhiteLabeling.label }}</div>
 

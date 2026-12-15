@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "Bem-vindo ao Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "Bem-vindo ao MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "Resultados dos estudos"
   },
   "START_PAGE": {
-    "WELCOME": "Bem-vindo ao Sirius RIS",
+    "WELCOME": "Bem-vindo ao MHCS",
     "WELCOME_TO": "Bem-vindo a",
     "ABOUT_TITLE": "Sobre",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "é um sistema de informação de radiologia de código aberto construído com as seguintes tecnologias.",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "Configurações do sistema",
     "DESCRIPTION_PRE": "As configurações abaixo afetam os registros em todo o fluxo de dados e o comportamento da aplicação",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "Se você não tiver certeza sobre uma operação, recomendamos consultar pessoal qualificado.",
     "ORGANIZATIONS": "Organizações",
     "BRANCHES": "Filiais",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "Configurado",
       "BRANDING_LABEL_TITLE": "Nome do produto",
       "BRANDING_LABEL_PLACEHOLDER": "Ex.: MySystem RIS",
-      "BRANDING_LABEL_HINT": "Substitui \"Sirius RIS\" como nome do produto na interface",
+      "BRANDING_LABEL_HINT": "Substitui \"MHCS\" como nome do produto na interface",
       "BRANDING_LOGOS_TITLE": "Logos personalizados",
       "BRANDING_LOGO_HORIZONTAL": "Logo Horizontal",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Navbar / Toolbar",
@@ -2132,7 +2132,8 @@
     "6": "Visto",
     "7": "Documento temporário",
     "8": "Nro de registro interno",
-    "100": "Documento anônimo"
+    "100": "Documento anônimo",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "Superusuário",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " de ",
       "ERROR_PDF_GENERATION": "Houve um problema ao tentar gerar o PDF com o _id especificado. ",
       "ERROR_INVALID_ID": "O _id especificado não é válido (Não é ObjectId).",
-      "EMAIL_SUBJECT": "Comprovante de Consulta (Sirius RIS)",
+      "EMAIL_SUBJECT": "Comprovante de Consulta (MHCS)",
       "EMAIL_SALUTATION": "Estimado/a ",
       "EMAIL_APPOINTMENT_CONFIRMED": "Sua consulta foi agendada com sucesso.",
       "EMAIL_APPOINTMENT_DATA": "Dados do agendamento:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Comprovante_Consulta.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "Comprovante de Consulta (Sirius RIS)",
+      "EMAIL_SUBJECT": "Comprovante de Consulta (MHCS)",
       "EMAIL_SALUTATION": "Estimado/a ",
       "EMAIL_REPORT_SENT": "Estamos enviando <strong>anexado</strong> a este e-mail o <strong>relatório médico</strong> do estudo realizado na data <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>.",

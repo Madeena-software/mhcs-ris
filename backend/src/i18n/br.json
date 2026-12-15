@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "O usuário não possui permissões suficientes para o esquema: ",
     "exclude_code": "A condição de domínio foi ignorada pelo RABC devido à política de exclusão (rabc_exclude_code aplicado)."
   },
+  "patient_messages": {
+    "request_subject": "Confirmação da solicitação de exame (MHCS)",
+    "greeting": "Prezado(a) {name},",
+    "request_received": "Recebemos sua <strong>solicitação de exame</strong>.",
+    "request_id": "ID da solicitação",
+    "requester_id": "ID do solicitante",
+    "report_subject": "Laudo radiológico (MHCS)",
+    "report_attached": "Segue em anexo o <strong>laudo radiológico</strong> do exame realizado em <strong>{date}</strong>.",
+    "report_filename": "Laudo_Radiologico.pdf",
+    "automatic_notice": "Este e-mail é automático. Por favor, não responda.",
+    "signature_hash_mismatch": "O hash de integridade (SHA-2) de pelo menos uma assinatura não corresponde.",
+    "signatures_not_found": "As assinaturas referenciadas no laudo não foram encontradas."
+  },
   "ris": {
     "operation_not_allowed": "Operação NÃO permitida. O domínio indicado no JWT NÃO permite esta operação.",
     "empty_domain_JWT": "Para verificar uma referência de domínio, o parâmetro filter NÃO pode ser vazio.",

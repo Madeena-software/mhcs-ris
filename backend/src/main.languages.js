@@ -68,7 +68,7 @@ loadAllLanguages();
 // Returns the translation object associated with the provided language code.
 //--------------------------------------------------------------------------------------------------------------------//
 function getLanguage(langCode = 'EN') {
-    const code = String(langCode).toUpperCase();
+    const code = String(langCode).trim().toUpperCase().split(/[-_]/)[0];
 
     // Language exists > return it:
     if (loadedLanguages[code]) {

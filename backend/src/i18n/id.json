@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "Pengguna tidak memiliki hak akses yang diperlukan pada skema: ",
     "exclude_code": "Kondisi domain RABC dilewati berdasarkan kebijakan pengecualian (rabc_exclude_code diterapkan)"
   },
+  "patient_messages": {
+    "request_subject": "Konfirmasi penerimaan permintaan pemeriksaan (MHCS)",
+    "greeting": "Yth. {name},",
+    "request_received": "<strong>Permintaan pemeriksaan</strong> Anda telah diterima.",
+    "request_id": "ID permintaan",
+    "requester_id": "ID pemohon",
+    "report_subject": "Hasil Pemeriksaan Radiologi (MHCS)",
+    "report_attached": "Terlampir <strong>laporan hasil pemeriksaan</strong> yang dilakukan pada tanggal <strong>{date}</strong>.",
+    "report_filename": "Hasil_Pemeriksaan_Radiologi.pdf",
+    "automatic_notice": "Email ini dikirim secara otomatis. Mohon tidak membalas email ini.",
+    "signature_hash_mismatch": "Hash integritas (SHA-2) setidaknya satu tanda tangan tidak cocok.",
+    "signatures_not_found": "Tanda tangan yang dirujuk oleh laporan tidak ditemukan."
+  },
   "ris": {
     "operation_not_allowed": "Operasi TIDAK diizinkan, domain yang ditentukan dalam JWT TIDAK mengizinkan operasi tersebut.",
     "empty_domain_JWT": "Untuk memeriksa referensi domain, parameter filter TIDAK boleh kosong.",

@@ -1,0 +1,68 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+$blue: #1375c0;
+$cyan: #00d7f8;
+$black: #101010;
+$white: #fff;
+$body-font: 'Inter', system-ui, sans-serif;
+$heading-font: 'Sora', $body-font;
+$subheading-font: 'IBM Plex Sans', $body-font;
+
+:root {
+  --mhcs-blue: #{$blue};
+  --mhcs-cyan: #{$cyan};
+  --mhcs-black: #{$black};
+  --mhcs-white: #{$white};
+  --mhcs-gradient: linear-gradient(to right, var(--mhcs-blue), var(--mhcs-cyan));
+  --mhcs-font-heading: #{$heading-font};
+  --mhcs-font-body: #{$body-font};
+}
+
+$typography: mat.define-typography-config(
+  $font-family: $body-font,
+  $headline: mat.define-typography-level(24px, 32px, 800, $heading-font),
+  $title: mat.define-typography-level(20px, 28px, 500, $subheading-font),
+  $subheading-2: mat.define-typography-level(16px, 24px, 500, $subheading-font),
+  $subheading-1: mat.define-typography-level(15px, 22px, 500, $subheading-font)
+);
+
+@function brand-palette($palette, $color, $foreground) {
+  @return mat.define-palette(map.deep-merge($palette, (
+    500: $color,
+    contrast: (500: $foreground)
+  )));
+}
+
+$light-colors: mat.define-light-theme((
+  color: (
+    primary: brand-palette(mat.$blue-palette, $blue, $white),
+    accent: brand-palette(mat.$cyan-palette, #006d80, $white)
+  )
+));
+
+$dark-colors: mat.define-dark-theme((
+  color: (
+    primary: brand-palette(mat.$blue-palette, #63b9f5, $black),
+    accent: brand-palette(mat.$cyan-palette, $cyan, $black)
+  )
+));
+
+@include mat.core($typography);
+@include mat.all-component-themes(mat.define-light-theme((density: 0)));
+
+.light-theme {
+  @include mat.all-component-colors($light-colors);
+}
+
+.dark-theme {
+  @include mat.all-component-colors(map.deep-merge($dark-colors, (
+    color: (background: (
+      app-bar: #16212a,
+      background: $black,
+      card: #1b252d,
+      dialog: #1b252d,
+      raised-button: #25323c
+    ))
+  )));
+}

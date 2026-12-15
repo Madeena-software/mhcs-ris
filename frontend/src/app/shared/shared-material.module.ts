@@ -14,7 +14,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { I18nService } from '@shared/services/i18n.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
@@ -63,5 +64,31 @@ const MatModules = [
 @NgModule({
   imports: [...MatModules],
   exports: [...MatModules],
+  providers: [
+    {
+      provide: MatDatepickerIntl,
+      useFactory: (i18n: I18nService) => {
+        const labels = new MatDatepickerIntl();
+        if (i18n.language === 'id') {
+          Object.assign(labels, {
+            calendarLabel: 'Kalender',
+            openCalendarLabel: 'Buka kalender',
+            closeCalendarLabel: 'Tutup kalender',
+            prevMonthLabel: 'Bulan sebelumnya',
+            nextMonthLabel: 'Bulan berikutnya',
+            prevYearLabel: 'Tahun sebelumnya',
+            nextYearLabel: 'Tahun berikutnya',
+            prevMultiYearLabel: 'Rentang tahun sebelumnya',
+            nextMultiYearLabel: 'Rentang tahun berikutnya',
+            switchToMonthViewLabel: 'Pilih tanggal',
+            switchToMultiYearViewLabel: 'Pilih bulan dan tahun'
+          });
+          labels.formatYearRange = (start, end) => `${start}–${end}`;
+        }
+        return labels;
+      },
+      deps: [I18nService]
+    }
+  ]
 })
 export class SharedMaterialModule {}

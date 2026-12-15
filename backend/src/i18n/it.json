@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "L'utente non ha le autorizzazioni necessarie per lo schema: ",
     "exclude_code": "La condizione di dominio è stata ignorata dal RABC a causa di una politica di esclusione (rabc_exclude_code applicato)."
   },
+  "patient_messages": {
+    "request_subject": "Conferma di ricezione della richiesta di esame (MHCS)",
+    "greeting": "Gentile {name},",
+    "request_received": "La sua <strong>richiesta di esame</strong> è stata ricevuta.",
+    "request_id": "ID della richiesta",
+    "requester_id": "ID del richiedente",
+    "report_subject": "Referto radiologico (MHCS)",
+    "report_attached": "In allegato trova il <strong>referto radiologico</strong> dell’esame del <strong>{date}</strong>.",
+    "report_filename": "Referto_radiologico.pdf",
+    "automatic_notice": "Questa email è automatica. Non rispondere.",
+    "signature_hash_mismatch": "L’hash di integrità (SHA-2) di almeno una firma non coincide.",
+    "signatures_not_found": "Le firme a cui fa riferimento il referto non sono state trovate."
+  },
   "ris": {
     "operation_not_allowed": "Operazione NON consentita. Il dominio indicato nel JWT NON permette l'operazione richiesta.",
     "empty_domain_JWT": "Per verificare un riferimento di dominio, il parametro 'filter' NON può essere vuoto.",

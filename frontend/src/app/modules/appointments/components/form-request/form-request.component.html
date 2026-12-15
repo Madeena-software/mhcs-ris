@@ -29,7 +29,7 @@
                 <mat-label>{{ 'USERS.FORM.PERSON_TAB.DOC_TYPE_PLACEHOLDER' | i18n }}</mat-label>
                 <mat-select formControlName="doc_type" (selectionChange)="onSetDocument(true)">
                   <div *ngFor="let currentDocTypeKey of documentTypesKeys">
-                    <mat-option value="{{ currentDocTypeKey }}">{{ ('DOCUMENT_TYPES.' + currentDocTypeKey) | i18n }}</mat-option>
+                    <mat-option value="{{ currentDocTypeKey }}">{{ currentDocTypeKey | documentType : form.get('patient.doc_country_code')?.value }}</mat-option>
                   </div>
                 </mat-select>
               </mat-form-field>

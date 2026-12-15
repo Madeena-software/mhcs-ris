@@ -1,22 +1,22 @@
 {
     "appSettings": {
-        "language": "en",
+        "language": "id",
         "backend_url": "/sirius-api/",
         "rabc_exclude_code": "exclude_code",
         "file_max_size": 10,
         "default_page_sizes": [10, 25, 50, 100],
         "check_in_default_size": 1000,
-        "default_country": "858",
-        "default_country_isoCode": "UY",
-        "default_country_name": "Uruguay",
-        "default_state_isoCode": "MO",
-        "default_state_name": "Montevideo",
-        "default_city_name": "Montevideo",
+        "default_country": "360",
+        "default_country_isoCode": "ID",
+        "default_country_name": "Indonesia",
+        "default_state_isoCode": "",
+        "default_state_name": "",
+        "default_city_name": "",
         "default_doc_type": "1",
-        "default_utc": "UTC-3"
+        "default_utc": "+0700"
     },
 
-    "passKeywords": ["eucalipto", "pino", "roble", "cedro", "romero", "ficus", "cactus", "tacuara", "manzano", "higuera", "tero", "carpincho", "mulita", "yacare", "cardenal", "golondrina", "benteveo", "chaja", "jaguar", "dorado"],
+    "passKeywords": ["anggrek", "bambu", "belimbing", "cendana", "delima", "durian", "garuda", "jambu", "kaktus", "kelapa", "kenari", "komodo", "lontar", "mangga", "melati", "merak", "nanas", "pandan", "rambutan", "teratai"],
 
     "documentsParsers": {
         "858.1": {
@@ -47,7 +47,7 @@
     },
     
     "FullCalendarOptions": {
-        "locale": "en",
+        "locale": "id",
         "schedulerLicenseKey": "GPL-My-Project-Is-Open-Source",
         "timeZone": "local",
         "allDaySlot": false,
@@ -102,8 +102,8 @@
             "shouldNotGroupWhenFull": true
         },
         "language": {
-            "ui": "en",
-            "content": "en"
+            "ui": "id",
+            "content": "id"
         }
     }
 }

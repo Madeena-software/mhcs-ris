@@ -61,7 +61,20 @@
         "not_have_schema_permissions": "ユーザーは次のスキーマに必要な権限を持っていません: ",
         "exclude_code": "除外ポリシー (rabc_exclude_code) により、ドメイン条件が RABC から除外されました。"
     },
-    "ris": {
+    "patient_messages": {
+    "request_subject": "検査依頼の受付確認 (MHCS)",
+    "greeting": "{name} 様",
+    "request_received": "<strong>検査依頼</strong>を受け付けました。",
+    "request_id": "依頼ID",
+    "requester_id": "依頼者ID",
+    "report_subject": "放射線検査報告書 (MHCS)",
+    "report_attached": "<strong>{date}</strong>に実施した検査の<strong>放射線検査報告書</strong>を添付します。",
+    "report_filename": "放射線検査報告書.pdf",
+    "automatic_notice": "このメールは自動送信です。返信はご遠慮ください。",
+    "signature_hash_mismatch": "少なくとも1件の署名の整合性ハッシュ (SHA-2) が一致しません。",
+    "signatures_not_found": "報告書が参照する署名が見つかりませんでした。"
+  },
+  "ris": {
         "operation_not_allowed": "操作は許可されていません。JWT に指定されたドメインはこの操作を許可していません。",
         "empty_domain_JWT": "ドメイン参照を確認するには、filter パラメータを空にできません。",
         "duplicated_person": "登録しようとしている人物はすでにデータベースに存在します。",

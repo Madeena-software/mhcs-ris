@@ -21,6 +21,8 @@ import { ISO_3166, objectKeys } from '@env/environment';                        
 export class SigninComponent implements OnInit {
   public country_codes: any = ISO_3166;
   public documentTypesKeys: string[] = objectKeys.documentTypesKeys;
+  public docCountry = this.sharedProp.mainSettings.appSettings.default_country;
+  public docType = this.sharedProp.mainSettings.appSettings.default_doc_type;
 
   //Re-define method in component to use in HTML view:
   public getKeys: any;

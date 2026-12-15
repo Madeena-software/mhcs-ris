@@ -82,7 +82,7 @@
               <small>{{ 'APPOINTMENTS.FORM_INSERT.PATIENT.DOCUMENTS' | i18n }}</small><br/>
               <span *ngFor="let current of this.sharedProp.current_patient.person.documents" >
                 <span matTooltip="{{ country_codes[current.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[current.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;
-                <span matTooltip="{{ ('DOCUMENT_TYPES.' + current.doc_type) | i18n }}">
+                <span matTooltip="{{ current.doc_type | documentType : current.doc_country_code }}">
                   <span>{{ current.document }}</span>
                 </span>
                 <br/>

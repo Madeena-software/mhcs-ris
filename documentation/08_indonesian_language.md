@@ -5,7 +5,8 @@ respective `id.json` dictionaries through the existing language loaders.
 
 ## Configuration
 
-In `frontend/src/assets/main-settings.json`, set these existing fields:
+The checked-in standalone frontend settings use Indonesian. To configure
+an existing standalone settings file, edit these fields:
 
 ```json
 {
@@ -17,9 +18,9 @@ In `frontend/src/assets/main-settings.json`, set these existing fields:
 
 This is a partial example: edit the fields in the existing configuration and
 retain the other settings. The report editor's existing Indonesian translation
-asset is included in the Angular build and test scripts. For an Indonesian-only
-deployment, also set `<html lang="id">` in `frontend/src/index.html` so assistive
-technology identifies the document language correctly.
+asset is included in the Angular build and test scripts. The frontend sets the
+document language from the loaded dictionary. Indonesian mode uses `id` for
+FullCalendar and `id-ID` for Angular formatting and Material date pickers.
 
 In the backend's configured `main.settings.yaml`, set:
 
@@ -28,10 +29,8 @@ language: 'id'
 ```
 
 Rebuild/redeploy the frontend and restart the backend after configuration changes.
-The checked-in default remains English. Language settings are deployment-wide;
-this change does not introduce a per-user language picker. Existing Angular date
-formatting remains configured as `es-AR` in `app.module.ts`; the FullCalendar locale
-is configured independently as shown above.
+Language settings apply to the deployment. Other Docker locales retain their
+existing regional defaults unless configured explicitly.
 
 For Docker/Coolify deployments, set the existing environment variable
 `SIRIUS_LANGUAJE=id` on both the frontend and backend (the spelling is part of the
@@ -39,6 +38,15 @@ existing configuration interface). Their startup templates populate the frontend
 language, FullCalendar locale, CKEditor language, and backend response language
 from this variable. Build the frontend and backend from this branch: the upstream
 `opendicom/sirius-*` images do not include these repository changes.
+
+The Indonesian Docker defaults are country `360` / `ID` / Indonesia, document
+type `1` (KTP for Indonesia), blank province and city, and a WIB display offset.
+For a site-specific address default, set `SIRIUS_FRONTEND_DEFAULT_STATE_ISOCODE`,
+`SIRIUS_FRONTEND_DEFAULT_STATE_NAME`, and `SIRIUS_FRONTEND_DEFAULT_CITY_NAME`.
+Set `SIRIUS_FRONTEND_DEFAULT_UTC` to `+0700` for WIB, `+0800` for WITA, or
+`+0900` for WIT where the app uses that display setting. FullCalendar still uses
+the browser's local time zone. Existing deployment variables take precedence,
+so check for retained Uruguay and Montevideo overrides when switching to `id`.
 
 ## Scope and verification
 
@@ -56,7 +64,8 @@ templates, handlers, and PDF/email assembly:
 
 | Context | Indonesian wording | Reason and implementation evidence |
 | --- | --- | --- |
-| Sign-in `document` input | Nomor identitas | `auth/components/signin` expects a typed identity number; this is not a file upload. Do not restrict it to KTP: the system also supports passports and other identity documents. |
+| Sign-in `document` input | Nomor identitas | `auth/components/signin` accepts the number for the selected type, including KTP and passports. |
+| National ID from Indonesia | KTP (NIK) | Shown for country `360` and document type `1`. Foreign national IDs and legacy civic credentials have their own labels and keep their stored codes. |
 | Patient `documents` table cells | Dokumen identitas | Identity records are separate from uploaded attachments, which remain `Berkas lampiran`. |
 | Medical locker | Beban kerja pelaporan | `performing/components/medical-locker/locker` groups assigned reports by doctor and workflow state; it is not physical storage. Its first tab is `Laporan yang Ditugaskan`. |
 | Scheduling slots and shifts | Slot jadwal pemeriksaan / ketersediaan alat | `slots/components/form` selects service, equipment, date, and time. These are equipment availability windows, not staff duty shifts. |

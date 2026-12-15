@@ -198,24 +198,23 @@ module.exports = async (req, res, currentSchema, operation) => {
                         const patient_complete_name = patient_names + ' ' + patient_surnames;
 
                         //Build mail body (message):
-                        const body_message = '<p>' + 
-                            '<strong>Estimado/a ' + patient_complete_name + ',</strong><br/>' +
-                            '<br/>Su <strong>solicitud de estudio</strong> ha sido recibida de forma exitosa.<br/>' + 
-                            '<ul>' + 
-                                '<li>ID de solicitud: <strong>' + data._id + '</strong></li>' + 
-                                '<li>ID de solicitante: <strong>' + data.referring.organization + '</strong></li>' + 
+                        const messages = currentLang.patient_messages;
+                        const greeting = messages.greeting.replace('{name}', () => patient_complete_name);
+                        const body_message =
+                            '<p><strong>' + greeting + '</strong><br/><br/>' +
+                            messages.request_received + '</p>' +
+                            '<ul>' +
+                                '<li>' + messages.request_id + ': <strong>' + data._id + '</strong></li>' +
+                                '<li>' + messages.requester_id + ': <strong>' + data.referring.organization + '</strong></li>' +
                             '</ul>' +
-                            '<br/>' + 
-                            '<small><i>Este es un correo automático, por favor no responda a esta dirección.</i></small>' + 
-                            '<br/><br/>' + 
-                        '</p>';
+                            '<p><small><i>' + messages.automatic_notice + '</i></small></p>';
 
                         //Send proof of appointment request:
                         await mailServices.sendEmail(
                             req, res,
                             log_element,
                             data.patient.email,
-                            'Comprobante de solicitud de estudio (Sirius RIS)',
+                            messages.request_subject,
                             body_message,
                             undefined,
                             false

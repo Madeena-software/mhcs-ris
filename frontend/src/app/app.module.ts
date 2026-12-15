@@ -17,8 +17,11 @@ import { AppInitializer } from '@app/app-initializer';
 //---------------------------------------------------------------------------------------------------------------------------//
 import { LOCALE_ID } from '@angular/core';
 import es from '@angular/common/locales/es';
+import id from '@angular/common/locales/id';
 import { registerLocaleData } from '@angular/common';
+import { I18nService } from '@shared/services/i18n.service';
 registerLocaleData(es);
+registerLocaleData(id);
 //---------------------------------------------------------------------------------------------------------------------------//
 
 //---------------------------------------------------------------------------------------------------------------------------//
@@ -115,7 +118,7 @@ import { BillingModule } from '@modules/billing/billing.module';
     AppInitializer,
     { provide: APP_INITIALIZER, useFactory: (appInitializer: AppInitializer) => appInitializer.initializeApp(), multi: true, deps: [AppInitializer] },
     { provide: HTTP_INTERCEPTORS, useClass: HttpInterceptorService, multi: true },
-    { provide: LOCALE_ID, useValue: 'es-AR' },
+    { provide: LOCALE_ID, useFactory: (i18n: I18nService) => i18n.language === 'id' ? 'id-ID' : 'es-AR', deps: [I18nService] },
   ],
   bootstrap: [AppComponent]
 })

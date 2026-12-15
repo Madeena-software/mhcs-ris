@@ -73,7 +73,7 @@
         <td class="documents" mat-cell *matCellDef="let element">
           <span *ngIf="element.patient">
             <span *ngIf="element.patient.doc_country_code"><span matTooltip="{{ country_codes[element.patient.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[element.patient.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;</span>
-            <span matTooltip="{{ ('DOCUMENT_TYPES.' + element.patient.doc_type) | i18n }}">
+            <span matTooltip="{{ element.patient.doc_type | documentType : element.patient.doc_country_code }}">
               <span innerHTML="{{ element.patient.document | highlighter : sharedProp.filter }}"></span>
             </span>
           </span>

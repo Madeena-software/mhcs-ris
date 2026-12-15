@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "The user does not have the necessary permissions on the schema: ",
     "exclude_code": "Domain condition was avoided from RABC by exclusion policy (rabc_exclude_code was applied)"
   },
+  "patient_messages": {
+    "request_subject": "Examination request confirmation (MHCS)",
+    "greeting": "Dear {name},",
+    "request_received": "Your <strong>examination request</strong> has been received.",
+    "request_id": "Request ID",
+    "requester_id": "Requester ID",
+    "report_subject": "Radiology report (MHCS)",
+    "report_attached": "Attached is the <strong>radiology report</strong> for your examination on <strong>{date}</strong>.",
+    "report_filename": "Radiology_Report.pdf",
+    "automatic_notice": "This is an automated email. Please do not reply.",
+    "signature_hash_mismatch": "The integrity hash (SHA-2) of at least one signature does not match.",
+    "signatures_not_found": "The signatures referenced by the report were not found."
+  },
   "ris": {
     "operation_not_allowed": "Operation NOT allowed, the domain indicated from the JWT does NOT allow the desired operation.",
     "empty_domain_JWT": "To check for a domain reference, the filter parameter can NOT be empty.",

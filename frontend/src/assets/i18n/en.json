@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "Welcome to Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "Welcome to MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "Study results"
   },
   "START_PAGE": {
-    "WELCOME": "Welcome to Sirius RIS",
+    "WELCOME": "Welcome to MHCS",
     "WELCOME_TO": "Welcome to",
     "ABOUT_TITLE": "About",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "is an open-source radiology information system built using the following technologies.",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "System settings",
     "DESCRIPTION_PRE": "The settings below affect records throughout the data flow and the application's behaviour",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "If you are not sure about an operation, we recommend consulting qualified personnel.",
     "ORGANIZATIONS": "Organizations",
     "BRANCHES": "Branches",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "Configured",
       "BRANDING_LABEL_TITLE": "Product name",
       "BRANDING_LABEL_PLACEHOLDER": "E.g.: MySystem RIS",
-      "BRANDING_LABEL_HINT": "Replaces \"Sirius RIS\" as the product name in the interface",
+      "BRANDING_LABEL_HINT": "Replaces \"MHCS\" as the product name in the interface",
       "BRANDING_LOGOS_TITLE": "Custom logos",
       "BRANDING_LOGO_HORIZONTAL": "Horizontal Logo",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Navbar / Toolbar",
@@ -2132,7 +2132,8 @@
     "6": "Visa",
     "7": "Temporary document",
     "8": "Internal registration number",
-    "100": "Anonymous document"
+    "100": "Anonymous document",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "Superuser",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " of ",
       "ERROR_PDF_GENERATION": "There was a problem trying to generate the PDF with the specified _id. ",
       "ERROR_INVALID_ID": "The specified _id is not valid (It is not an ObjectId).",
-      "EMAIL_SUBJECT": "Appointment Confirmation (Sirius RIS)",
+      "EMAIL_SUBJECT": "Appointment Confirmation (MHCS)",
       "EMAIL_SALUTATION": "Dear ",
       "EMAIL_APPOINTMENT_CONFIRMED": "Your appointment has been successfully booked.",
       "EMAIL_APPOINTMENT_DATA": "Booking details:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Appointment_Confirmation.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "Appointment Confirmation (Sirius RIS)",
+      "EMAIL_SUBJECT": "Appointment Confirmation (MHCS)",
       "EMAIL_SALUTATION": "Dear ",
       "EMAIL_REPORT_SENT": "We are sending you <strong>attached</strong> to this email the <strong>medical report</strong> of the study performed on the date <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>.",

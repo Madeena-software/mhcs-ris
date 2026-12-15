@@ -3,7 +3,10 @@
     <img [src]="customLogo" alt="Signin">
   </ng-container>
   <ng-template #defaultSigninLogo>
-    <img src="../../../../assets/img/logo_vertical.png" alt="Signin">
+    <div class="mhcs-brand mhcs-auth-brand">
+      <img src="assets/img/madeena-icon.svg" width="88" height="88" alt="">
+      <span *ngIf="!lastWhiteLabeling?.label">MHCS</span>
+    </div>
   </ng-template>
   <div *ngIf="lastWhiteLabeling?.label" class="signin-org-label">{{ lastWhiteLabeling.label }}</div>
 
@@ -30,7 +33,7 @@
   <div class="document-section" *ngIf="sharedProp.mainSettings.appSettings != undefined">
     <mat-form-field appearance="fill" class="medium">
       <mat-label>{{ 'AUTH.DOCUMENT_COUNTRY' | i18n }}</mat-label>
-      <mat-select name="doc_country_code" [(ngModel)]="sharedProp.mainSettings.appSettings.default_country" required >
+      <mat-select name="doc_country_code" [(ngModel)]="docCountry" required >
         <div *ngFor="let currentCode of getKeys(country_codes, true)">
           <mat-option value="{{ currentCode }}"><span class="flag-icon flag-icon-{{ country_codes[currentCode].alpha_2 | lowercase }}"></span>&nbsp;&nbsp;&nbsp;{{ country_codes[currentCode].name }}</mat-option>
         </div>
@@ -39,9 +42,9 @@
 
     <mat-form-field appearance="fill" class="medium">
       <mat-label>{{ 'AUTH.DOCUMENT_TYPE' | i18n }}</mat-label>
-      <mat-select name="doc_type" [(ngModel)]="sharedProp.mainSettings.appSettings.default_doc_type" required >
+      <mat-select name="doc_type" [(ngModel)]="docType" required >
         <div *ngFor="let currentDocTypeKey of documentTypesKeys">
-          <mat-option value="{{ currentDocTypeKey }}">{{ ('DOCUMENT_TYPES.' + currentDocTypeKey) | i18n }}</mat-option>
+          <mat-option value="{{ currentDocTypeKey }}">{{ currentDocTypeKey | documentType : docCountry }}</mat-option>
         </div>
       </mat-select>
     </mat-form-field>

@@ -25,7 +25,7 @@
               <mat-label>{{ 'DOCUMENTS_ADMINISTRATION.FORM.DOC_TYPE_PLACEHOLDER' | i18n }}</mat-label>
               <mat-select formControlName="doc_type" (selectionChange)="onDocumentChange(i, true)">
                 <div *ngFor="let currentDocTypeKey of documentTypesKeys">
-                  <mat-option [value]="currentDocTypeKey">{{ ('DOCUMENT_TYPES.' + currentDocTypeKey) | i18n }}</mat-option>
+                  <mat-option [value]="currentDocTypeKey">{{ currentDocTypeKey | documentType : doc.get('doc_country_code')?.value }}</mat-option>
                 </div>
               </mat-select>
             </mat-form-field>
@@ -90,7 +90,7 @@
                 <small>{{ 'APPOINTMENTS.FORM_INSERT.PATIENT.DOCUMENTS' | i18n }}</small><br/>
                 <span *ngFor="let current of this.user_data.person.documents" >
                   <span matTooltip="{{ country_codes[current.doc_country_code].name }}" class="flag-icon flag-icon-{{ country_codes[current.doc_country_code].alpha_2 | lowercase }}"></span>&nbsp;
-                  <span matTooltip="{{ ('DOCUMENT_TYPES.' + current.doc_type) | i18n }}">
+                  <span matTooltip="{{ current.doc_type | documentType : current.doc_country_code }}">
                     <span>{{ current.document }}</span>
                   </span>
                   <br/>

@@ -61,6 +61,19 @@
     "not_have_schema_permissions": "用户没有访问该数据结构所需的权限：",
     "exclude_code": "由于排除策略（rabc_exclude_code），域条件已从 RABC 中忽略。"
   },
+  "patient_messages": {
+    "request_subject": "检查申请接收确认 (MHCS)",
+    "greeting": "{name}，您好：",
+    "request_received": "我们已收到您的<strong>检查申请</strong>。",
+    "request_id": "申请编号",
+    "requester_id": "申请人编号",
+    "report_subject": "放射检查报告 (MHCS)",
+    "report_attached": "随信附上您于<strong>{date}</strong>接受检查的<strong>放射检查报告</strong>。",
+    "report_filename": "放射检查报告.pdf",
+    "automatic_notice": "此邮件由系统自动发送，请勿回复。",
+    "signature_hash_mismatch": "至少一个签名的完整性哈希 (SHA-2) 不匹配。",
+    "signatures_not_found": "未找到报告所引用的签名。"
+  },
   "ris": {
     "operation_not_allowed": "操作不被允许。JWT 中指定的域不允许执行此操作。",
     "empty_domain_JWT": "要检查域引用，filter 参数不能为空。",

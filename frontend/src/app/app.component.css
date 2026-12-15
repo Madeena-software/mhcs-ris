@@ -7,8 +7,7 @@
   color: var(--header-txt-color);
   background-color: var(--header-bg-color);
   border-bottom: 3px solid;
-    -o-border-image: linear-gradient(to right, #743ad5 0%, #d53a9d 100%);
-       border-image: linear-gradient(to right, #743ad5 0%, #d53a9d 100%);
+  border-image: var(--mhcs-gradient);
   border-image-slice: 1;
 }
 
@@ -18,6 +17,13 @@
   margin-right: 10px;
   cursor: pointer;
 }
+
+.nav-mhcs-brand {
+  margin-right: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
 .nav-brand-label {
   font-size: 1.1rem;
   font-weight: 300;

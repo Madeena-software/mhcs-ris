@@ -1,7 +1,7 @@
 {
   "APP": {
-    "TITLE": "Sirius RIS",
-    "WELCOME": "Добро пожаловать в Sirius RIS"
+    "TITLE": "MHCS",
+    "WELCOME": "Добро пожаловать в MHCS"
   },
   "ADVANCED_SEARCH": {
     "LIST": {
@@ -1138,10 +1138,10 @@
     "PATIENT_RESULTS": "Результаты исследований"
   },
   "START_PAGE": {
-    "WELCOME": "Добро пожаловать в Sirius RIS",
+    "WELCOME": "Добро пожаловать в MHCS",
     "WELCOME_TO": "Добро пожаловать в",
     "ABOUT_TITLE": "О программе",
-    "ABOUT_BRAND": "Sirius RIS",
+    "ABOUT_BRAND": "MHCS",
     "ABOUT_TEXT": "это радиологическая информационная система с открытым исходным кодом, разработанная с использованием следующих технологий.",
     "TECH_ANGULAR": "Angular",
     "TECH_RXJS": "RxJS",
@@ -1175,7 +1175,7 @@
   "SETTINGS": {
     "TITLE": "Настройки системы",
     "DESCRIPTION_PRE": "Следующие настройки влияют на записи во всем потоке данных и на режим работы приложения",
-    "DESCRIPTION_BRAND": "Sirius RIS",
+    "DESCRIPTION_BRAND": "MHCS",
     "DESCRIPTION_ADVICE": "Если вы не уверены в выполняемых действиях, рекомендуем проконсультироваться с квалифицированным персоналом для выполнения этой задачи.",
     "ORGANIZATIONS": "Организации",
     "BRANCHES": "Филиалы",
@@ -1380,7 +1380,7 @@
       "BRANDING_CONFIGURED": "Настроено",
       "BRANDING_LABEL_TITLE": "Название продукта",
       "BRANDING_LABEL_PLACEHOLDER": "Например: MySystem RIS",
-      "BRANDING_LABEL_HINT": "Заменяет \"Sirius RIS\" в качестве названия продукта в интерфейсе",
+      "BRANDING_LABEL_HINT": "Заменяет \"MHCS\" в качестве названия продукта в интерфейсе",
       "BRANDING_LOGOS_TITLE": "Пользовательские логотипы",
       "BRANDING_LOGO_HORIZONTAL": "Горизонтальный логотип",
       "BRANDING_LOGO_HORIZONTAL_USAGE": "Navbar / Toolbar",
@@ -2132,7 +2132,8 @@
     "6": "Виза",
     "7": "Временный документ",
     "8": "Внутренний регистрационный номер",
-    "100": "Анонимный документ"
+    "100": "Анонимный документ",
+    "KTP": "KTP (NIK)"
   },
   "USER_ROLES": {
     "1": "Суперпользователь",
@@ -2307,7 +2308,7 @@
       "PAGE_SEPARATOR": " из ",
       "ERROR_PDF_GENERATION": "Возникла проблема при попытке создать PDF с указанным _id. ",
       "ERROR_INVALID_ID": "Указанный _id не является действительным (не является ObjectId).",
-      "EMAIL_SUBJECT": "Подтверждение приема (Sirius RIS)",
+      "EMAIL_SUBJECT": "Подтверждение приема (MHCS)",
       "EMAIL_SALUTATION": "Уважаемый/ая ",
       "EMAIL_APPOINTMENT_CONFIRMED": "Ваш прием успешно забронирован.",
       "EMAIL_APPOINTMENT_DATA": "Данные бронирования:",
@@ -2320,7 +2321,7 @@
       "DOWNLOAD_FILENAME": "Podtverzhdenie_Priema.pdf"
     },
     "REPORT": {
-      "EMAIL_SUBJECT": "Подтверждение приема (Sirius RIS)",
+      "EMAIL_SUBJECT": "Подтверждение приема (MHCS)",
       "EMAIL_SALUTATION": "Уважаемый/ая ",
       "EMAIL_REPORT_SENT": "Мы отправляем вам <strong>в приложении</strong> к этому письму <strong>медицинский отчет</strong> об исследовании, проведенном <strong>",
       "EMAIL_DATE_SUFFIX": "</strong>.",

@@ -1,60 +1,78 @@
+.mhcs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mhcs-font-heading);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.mhcs-auth-brand {
+  flex-direction: column;
+  color: var(--opposite-color-01);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
 /*----------------------------------------------------------------------------------------------------------------------*/
 /* DEFINE CSS THEMES: */
 /*----------------------------------------------------------------------------------------------------------------------*/
 /* LIGHT THEME: */
 .light-theme {
+  --mhcs-link: #095c9b;
+  --mhcs-secondary-fill: #006d80;
   /* global : */
-  --base-color-01: #fff;
-  --base-color-02: #dddddd94;
-  --base-color-03: #f6f6f6;
-  --base-color-04: #e5e5e5ad;
-  --base-color-05: #eaeaef;
-  --opposite-color-01: #1e1e2f;
-  --opposite-color-02: #5d5d79;
+  --base-color-01: var(--mhcs-white);
+  --base-color-02: #eef5fa;
+  --base-color-03: #f3f7fa;
+  --base-color-04: #e3eef6;
+  --base-color-05: #dce9f3;
+  --opposite-color-01: var(--mhcs-black);
+  --opposite-color-02: #344959;
   --opposite-color-03: rgba(0, 0, 0, 0.678);
-  --oposite-color-04: #8e91a9c6;
-  --soft-color-01: #5d5d79c4;
-  --soft-color-02: #8888a68d;
-  --soft-color-03: #e5e5e555;
-  --soft-color-04: #4e4e792a;
-  --base-icon-color: #666689f0;
+  --opposite-color-04: #8193a0;
+  --soft-color-01: #5f7484;
+  --soft-color-02: #8298aa;
+  --soft-color-03: #dce9f3;
+  --soft-color-04: #d9e7f2;
+  --base-icon-color: #486071;
 
   /* login: */
-  --login-form-bg-color: #eaeaefa6;
-  --login-document-bg-color: #eaeaef;
+  --login-form-bg-color: var(--base-color-03);
+  --login-document-bg-color: var(--base-color-04);
 
   /* header: */
-  --header-bg-color: #404070;
-  --header-txt-color: #ddd;
+  --header-bg-color: #0b4877;
+  --header-txt-color: var(--mhcs-white);
 
   /* sidenav: */
-  --sidenav-bg-color: #f6f6f6;
-  --sidenav-txt-color: #27293d;
+  --sidenav-bg-color: var(--base-color-03);
+  --sidenav-txt-color: var(--opposite-color-01);
 
   /* lists: */
-  --list-txt-color: #1e1e2fd4;
-  --list-header-color: #6b6b7d;
-  --list-color-alt: #e8e8e87b;
-  --list-color-hover: #e8e8e877;
-  --list-border-color: #c9c8c8;
-  --list-xsl-bg-color: #e5e5e5;
-  --list-domain-color: #eaeaef;
-  --list-stripped-color: #dadadda6;
+  --list-txt-color: #253641;
+  --list-header-color: #455a69;
+  --list-color-alt: #edf4f9;
+  --list-color-hover: #dfedf7;
+  --list-border-color: #c6d6e1;
+  --list-xsl-bg-color: #e8f1f8;
+  --list-domain-color: var(--base-color-04);
+  --list-stripped-color: var(--base-color-02);
 
   /* forms: */
   --form-field-bg-color: rgba(0,0,0,.1);
   --form-field-disabled-bg-color: rgba(0,0,0,.05);
   --form-disabled-txt-color: rgba(0,0,0,.5);
-  --form-documents-bg-color: rgb(224, 217, 217);
+  --form-documents-bg-color: var(--base-color-04);
 
   /* pager: */
-  --pager-active-color: #414153e0;
-  --pager-disabled-color: #41415353;
+  --pager-active-color: #314b61;
+  --pager-disabled-color: #a0b2c0;
 
   /* calendar: */
-  --calendar-header-bg-color: #eaeaef;
-  --calendar-cell-border-color: #4d4f6521;
-  --calendar-disabled-col-bg-color: #2021340a;
+  --calendar-header-bg-color: var(--base-color-04);
+  --calendar-cell-border-color: #c6d6e1;
+  --calendar-disabled-col-bg-color: var(--base-color-02);
 
   /* specific styles: */
   --earth-planet-opacity: 0.05;
@@ -62,17 +80,17 @@
   --sirius-opacity: 0.15;
   --mat-divider-color: rgba(0,0,0,0.12);
   --mat-tab-label-color: #000;
-  --current-wrap-bg-color: #eaeaef;
-  --report-control-bg-color: #dedee2;
-  --report-control-txt-color: #5d5d79;
+  --current-wrap-bg-color: var(--base-color-04);
+  --report-control-bg-color: var(--base-color-05);
+  --report-control-txt-color: #344959;
   --report-control-txt-finished: #a581e0;
   --petct-dose-mbq-bg-color: #188869;
   --petct-dose-mci-bg-color: #b55659;
   --petct-recomended-dose-color: #eaeaef;
-  --settings-bg-color: #21223307;
-  --settings-btn-bg-color: #27293d11;
-  --report-rewiew-bg-color: #eaeaef;
-  --chart-bg-color: #eaeaef;
+  --settings-bg-color: var(--base-color-03);
+  --settings-btn-bg-color: var(--base-color-04);
+  --report-rewiew-bg-color: var(--base-color-04);
+  --chart-bg-color: var(--base-color-03);
 
   /* theme colors: */
   --pink: #d53a9d;
@@ -110,58 +128,60 @@
 
 /* DARK THEME: */
 .dark-theme {
+  --mhcs-link: #8ed0fa;
+  --mhcs-secondary-fill: #11566c;
   /* global : */
-  --base-color-01: #1e1e2f;
-  --base-color-02: #2d2d47;
-  --base-color-03: #27293d;
-  --base-color-04: #232338;
-  --base-color-05: #3d3f51;
-  --opposite-color-01: #ddd;
-  --opposite-color-02: #fff;
+  --base-color-01: var(--mhcs-black);
+  --base-color-02: #202b34;
+  --base-color-03: #1b252d;
+  --base-color-04: #16212a;
+  --base-color-05: #2d3c47;
+  --opposite-color-01: #edf5f8;
+  --opposite-color-02: var(--mhcs-white);
   --opposite-color-03: rgba(255, 255, 255, 0.678);
-  --oposite-color-04: #444657;
-  --soft-color-01: #4e4e79;
-  --soft-color-02: #54546b;
-  --soft-color-03: #4d4f65;
-  --soft-color-04: #4e4e7968;
-  --base-icon-color: #b0bec5;
+  --opposite-color-04: #8298a6;
+  --soft-color-01: #668091;
+  --soft-color-02: #8298a6;
+  --soft-color-03: #354752;
+  --soft-color-04: #2d3c47;
+  --base-icon-color: #a8c3d3;
 
   /* login: */
-  --login-form-bg-color: #27293d;
-  --login-document-bg-color: #242538;
+  --login-form-bg-color: var(--base-color-03);
+  --login-document-bg-color: var(--base-color-04);
 
   /* header: */
-  --header-bg-color: #27293d;
-  --header-txt-color: #ddd;
+  --header-bg-color: var(--base-color-04);
+  --header-txt-color: var(--opposite-color-01);
 
   /* sidenav: */
-  --sidenav-bg-color: #2d2d47;
-  --sidenav-txt-color: #ddd;
+  --sidenav-bg-color: var(--base-color-03);
+  --sidenav-txt-color: var(--opposite-color-01);
 
   /* lists: */
-  --list-txt-color: #fff;
-  --list-header-color: #bebfc5;
-  --list-color-alt: #2e304b94;
-  --list-color-hover: #2b2d42;
-  --list-border-color: #393a51;
-  --list-xsl-bg-color: #27293d;
-  --list-domain-color: #2e3043;
-  --list-stripped-color: #2a2c3f;
+  --list-txt-color: var(--opposite-color-01);
+  --list-header-color: #b4c6d0;
+  --list-color-alt: var(--base-color-04);
+  --list-color-hover: #263742;
+  --list-border-color: #394b57;
+  --list-xsl-bg-color: var(--base-color-03);
+  --list-domain-color: var(--base-color-02);
+  --list-stripped-color: var(--base-color-04);
 
   /* forms: */
   --form-field-bg-color: rgba(255,255,255,.1);
   --form-field-disabled-bg-color: rgba(255,255,255,.05);
   --form-disabled-txt-color: rgba(255,255,255,.5);
-  --form-documents-bg-color: rgba(56,59,86,1);
+  --form-documents-bg-color: var(--base-color-05);
 
   /* pager: */
   --pager-active-color: rgba(255, 255, 255, 0.678);
-  --pager-disabled-color: #414153;
+  --pager-disabled-color: #637784;
 
   /* calendar: */
-  --calendar-header-bg-color: #2e304b;
-  --calendar-cell-border-color: #4d4f65;
-  --calendar-disabled-col-bg-color: #202134be;
+  --calendar-header-bg-color: var(--base-color-02);
+  --calendar-cell-border-color: #394b57;
+  --calendar-disabled-col-bg-color: var(--base-color-04);
 
   /* specific styles: */
   --earth-planet-opacity: 0.5;
@@ -169,17 +189,17 @@
   --sirius-opacity: 1;
   --mat-divider-color: rgba(255,255,255,0.12);
   --mat-tab-label-color: #fff;
-  --current-wrap-bg-color: #2e304b;
-  --report-control-bg-color: #4e4e79;
+  --current-wrap-bg-color: var(--base-color-02);
+  --report-control-bg-color: var(--base-color-05);
   --report-control-txt-color: #fff;
   --report-control-txt-finished: #c4acea;
   --petct-dose-mbq-bg-color: #188869;
   --petct-dose-mci-bg-color: #b55659;
   --petct-recomended-dose-color: #43466e79;
-  --settings-bg-color: #212233cb;
-  --settings-btn-bg-color: #27293d;
-  --report-rewiew-bg-color: #2d2d47;
-  --chart-bg-color: #2d2f46;
+  --settings-bg-color: var(--base-color-04);
+  --settings-btn-bg-color: var(--base-color-03);
+  --report-rewiew-bg-color: var(--base-color-03);
+  --chart-bg-color: var(--base-color-03);
 
   /* theme colors: */
   --pink: #d53a9d;
@@ -223,7 +243,8 @@
 html, body { height: 100%; }
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--mhcs-font-body);
+  accent-color: var(--mhcs-blue);
   background-color: var(--base-color-01);
   color: var(--opposite-color-01);
 }
@@ -283,11 +304,11 @@ body {
 }
 
 .underline-ok-alt {
-  border-bottom: 2px solid var(--pink);
+  border-bottom: 2px solid var(--mhcs-link);
 }
 
 .underline-fail-alt {
-  border-bottom: 2px solid var(--purple);
+  border-bottom: 2px solid var(--mhcs-blue);
 }
 
 .text-left{
@@ -807,9 +828,9 @@ mark {
   position: sticky;
   top: 0;
   z-index: 2;
-  background-color: #3d3f51;
+  background-color: var(--base-color-05);
   padding: 8px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--mat-divider-color);
 }
 
 .reporting-user-search input {
@@ -854,6 +875,10 @@ mark {
   background-color: var(--opposite-color-02) !important;
 }
 
+.mat-form-field.mat-focused:not(.mat-form-field-invalid) .mat-form-field-ripple {
+  background-color: var(--mhcs-link) !important;
+}
+
 .mat-form-field-invalid .mat-form-field-underline, .mat-form-field-invalid .mat-form-field-ripple {
   background-color: var(--orange-intense) !important;
 }
@@ -892,7 +917,7 @@ mark {
 
 /* Datepicker */
 .mat-calendar{
-  background-color: #27293d !important;
+  background-color: var(--base-color-03) !important;
 }
 
 /* Disable horizontal scroll in tabs */
@@ -964,9 +989,6 @@ mark {
   background-color: var(--gray-default);
 }
 
-.mat-flat-button.mat-primary, .mat-raised-button.mat-primary, .mat-fab.mat-primary, .mat-mini-fab.mat-primary {
-  background-color: var(--pink-intense-alt);
-}
 /*----------------------------------------------------------------------------------------------------------------------*/
 
 
@@ -1015,7 +1037,7 @@ mark {
 }
 
 .ck-form__header {
-  background-color: #303242 !important;
+  background-color: var(--base-color-04) !important;
   border-bottom: none !important;
 }
 
@@ -1030,7 +1052,7 @@ mark {
 }
 
 .ck-input_focused {
-  border-bottom: 3px solid var(--pink) !important;
+  border-bottom: 3px solid var(--mhcs-link) !important;
   box-shadow: none !important;
 }
 
@@ -1039,7 +1061,7 @@ mark {
 }
 
 .ck-button-find {
-  background-color: var(--purple-opacity) !important;
+  background-color: var(--mhcs-secondary-fill) !important;
 }
 
 .ck-label {

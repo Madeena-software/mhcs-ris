@@ -5210,7 +5210,7 @@ async function checkSHA2Report(sha2_report, medical_signatures){
                 if(signaturesData[key].sha2 !== sha2_report){
                     result = {
                         success: false,
-                        message: 'No coincide el hash de integridad (SHA-2) de al menos una de las firmas.'
+                        message: currentLang.patient_messages.signature_hash_mismatch
                     };
                 }
             }));
@@ -5219,7 +5219,7 @@ async function checkSHA2Report(sha2_report, medical_signatures){
             //No data (empty result):
             result = {
                 success: false,
-                message: 'No se hallaron las firmas referenciadas al informe.'
+                message: currentLang.patient_messages.signatures_not_found
             };
         }
     })
@@ -5227,7 +5227,7 @@ async function checkSHA2Report(sha2_report, medical_signatures){
         //Send DB error:
         result = {
             success: false,
-            message: 'Error durante la consulta a la base de datos: ' + err
+            message: currentLang.db.query_error + ' ' + err
         };
     });
 
