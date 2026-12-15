@@ -1,5 +1,20 @@
 # Worklog
 
+## 2026-12-15 UTC — DICOM viewer availability check
+
+- Model — Not available.
+- Implemented under `.agents/tasks/wezen-viewer-timeout.md` at
+  `f9d3d54c202f0f0ee1aa939e33a1b7d90e8896e1`.
+- Bound the Wezen HTTP request and response body to 10 seconds so the
+  interactive viewer can surface a timeout. Upstream errors now finish with
+  HTTP 502. Empty study lookups and valid empty manifests keep their
+  no-image responses.
+- `node --test tests/wezen-study-token.test.js` passed all five scenarios
+  against a loopback Wezen server with synthetic study, parser and JWT
+  fixtures. The timeout test shortens the timer and asserts the configured
+  10-second value. The 35 deployment helper tests passed. Live verification
+  remains pending.
+
 ## 2026-12-02 UTC — Ponytail audit operational cleanup
 
 - Governing task: `.agents/tasks/ponytail-audit-cleanup.md` at

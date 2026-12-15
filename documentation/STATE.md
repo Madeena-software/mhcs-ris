@@ -1,6 +1,14 @@
 # Project state
 
-Updated: 2026-12-02 UTC
+Updated: 2026-12-15 UTC
+
+## DICOM viewer availability check
+
+- Local implementation awaits review under `.agents/tasks/wezen-viewer-timeout.md`
+  at `f9d3d54c202f0f0ee1aa939e33a1b7d90e8896e1`. The Wezen check has a
+  10-second deadline and returns HTTP 504 on timeout or HTTP 502 on upstream
+  failure. Loopback verification used synthetic study, parser and JWT fixtures.
+  Live integration timing is pending.
 
 ## Canonical production deployment (self-hosted runner)
 

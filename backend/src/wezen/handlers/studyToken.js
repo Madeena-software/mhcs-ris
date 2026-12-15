@@ -15,18 +15,13 @@ const performing = require('../../modules/performing/schemas');
 
 //Set regexObjectId to validate:
 const regexObjectId = /^[0-9a-fA-F]{24}$/;
+const viewerAccessTypes = ['ohif', 'weasis', 'dicom.zip'];
+// The viewer waits for this preflight before it can open.
+const wezenTimeoutMs = 10_000;
 
 module.exports = async (req, res) => {
-    //Get authenticated user information (Decoded JWT):
-    const userAuth = {
-        _id: req.decoded.sub,
-        domain: req.decoded.session.domain,
-        role: req.decoded.session.role,
-        concession: req.decoded.session.concession
-    };
-
-    //Check request fields:
-    if(req.query.fk_performing !== undefined && req.query.fk_performing !== null && req.query.fk_performing !== '' && regexObjectId.test(req.query.fk_performing) && req.query.accessType !== undefined && req.query.accessType !== null && req.query.accessType !== ''){
+    const { fk_performing, accessType } = req.query;
+    if(typeof fk_performing === 'string' && regexObjectId.test(fk_performing) && viewerAccessTypes.includes(accessType)){
         //Set performing aggregate (same as find performing handler but with match _id and custom project):
         const aggregate = [
             //Appointment (Lookup & Unwind):
@@ -282,103 +277,76 @@ module.exports = async (req, res) => {
             }},
             
             //Add performing _id match condition in performing aggregate:
-            { '$match' : { _id: new mongoose.Types.ObjectId(req.query.fk_performing) } }
+            { '$match' : { _id: new mongoose.Types.ObjectId(fk_performing) } }
         ];
 
-        //Send DEBUG Message:
-        mainServices.sendConsoleMessage('DEBUG', '\nwezen find aggregation [processed condition]: ' + JSON.stringify(aggregate));
+        let studyUID;
+        try {
+            const [study] = await performing.Model.aggregate(aggregate).exec();
+            studyUID = study?.appointment?.study_iuid;
+        } catch (err) {
+            return mainServices.sendError(res, currentLang.db.query_error, err);
+        }
 
-        //Check performing:
-        await performing.Model.aggregate(aggregate)
-        .exec()
-        .then(async (performingData) => {
-            //Check if have results:
-            if(performingData){
-                //Set token time expiration (5 minutes):
-                const first_time_exp = '5m';
+        if(!studyUID){
+            return res.status(200).send({ success: false, message: 'wezen: ' + currentLang.db.query_no_data });
+        }
 
-                //Create payload:
-                const payload = {
-                    sub: userAuth._id.toString(),          //Identify the subject of the token.
-                    iat: (Date.now() / 1000),              //Token creation date.
-                    //exp: (Declared in expiresIn)         //Token expiration date.
-                    aud: 'wezen'
+        let token;
+        try {
+            token = jwt.sign({
+                sub: req.decoded.sub.toString(),
+                iat: Date.now() / 1000,
+                aud: 'wezen'
+            }, mainSettings.AUTH_JWT_SECRET, { expiresIn: '5m' });
+        } catch {
+            return res.status(500).send({ success: false, message: 'wezen - studyToken | ' + currentLang.jwt.sign_error });
+        }
+
+        // Request only the first instance and use the lightweight Weasis manifest.
+        const checkPath = 'http://' + mainSettings.wezen.host + ':' + mainSettings.wezen.port + '/studyToken?accessType=weasis.xml&token=' + token + '&StudyInstanceUID=' + studyUID + '&max=1';
+        const signal = AbortSignal.timeout(wezenTimeoutMs);
+        let manifest;
+        try {
+            const xml = await mainServices.httpClientGETRequest(checkPath, {
+                signal,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
                 }
-
-                //Create JWT for Wezen > Wado (Sirius Proxy):
-                jwt.sign(payload, mainSettings.AUTH_JWT_SECRET, { expiresIn: first_time_exp }, async (err, token) => {
-                    if(err){
-                        res.status(500).send({ success: false, message: 'wezen - studyToken | ' + currentLang.jwt.sign_error, error: err });
-
-                        //Send error:
-                        mainServices.sendError(res, 'wezen - studyToken | ' + currentLang.jwt.sign_error, err);
-
-                        return;
-                    }
-
-                    // Check that the Study IUID has at least one instance in the PACS (Study):
-                    // It is checked with the path studyToken, accessType=weasis and max=1.
-                    // accessType=weasis : because it is the cheapest manifest to generate.
-                    // max=1 : to stop at the first instance found.
-                    const checkPath = 'http://' + mainSettings.wezen.host + ':' + mainSettings.wezen.port + '/studyToken?accessType=weasis.xml&token=' + token + '&StudyInstanceUID=' + performingData[0].appointment.study_iuid + '&max=1';
-                    
-                    //Set headers:
-                    const options = {
-                        headers: {
-                            'Authorization': `Bearer ${token}`,
-                            'Content-Type': 'application/json'
-                        }
-                    };
-
-                    //Send Check HTTP Request:
-                    await mainServices.httpClientGETRequest(checkPath, options, async (wezenResponse) => {
-                        //Parse XML String response to JSON:
-                        await mainServices.XMLStringToJSON(wezenResponse, (objResponse) => {
-
-                            //Check if exist Patient property in current response object (Has studies or not):
-                            if(objResponse.hasOwnProperty('manifest') && objResponse.manifest.hasOwnProperty('arcQuery') && objResponse.manifest.arcQuery[0].hasOwnProperty('Patient')){
-                                //Initializate wezen path:
-                                let wezenPath = '';
-                                
-                                //Check and set accessType:
-                                switch(req.query.accessType){
-                                    case 'ohif':
-                                        //Set viewer external path (ip_server):
-                                        wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.sirius_frontend.port + '/dcm-viewer/viewer/dicomjson?url=http%3A%2F%2F' + mainSettings.ip_server + '%3A' + mainSettings.wezen.port + '%2FstudyToken%3FaccessType%3Dohif%26token%3D' + token + '%26StudyInstanceUID%3D' + performingData[0].appointment.study_iuid;
-                                        break;
-
-                                    case 'weasis':
-                                        //Set weasis manifiest path (ip_server):
-                                        wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/studyToken?accessType=weasis.xml&token=' + token + '&StudyInstanceUID=' + performingData[0].appointment.study_iuid + '&proxyURI=http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/wado';
-                                        break;
-                                    
-                                    case 'dicom.zip':
-                                        //Set DICOM download external path (ip_server):
-                                        wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/studyToken?accessType=dicom.zip&token=' + token + '&StudyInstanceUID=' + performingData[0].appointment.study_iuid;
-                                        break;
-                                }
-                                
-                                //Send successfully response:
-                                res.status(200).send({ success : true, path: wezenPath });
-                            } else {
-                                //No data on PACS (empty result on PACS):
-                                res.status(200).send({ success: false, message: 'wezen | pacs: ' + currentLang.db.query_no_data });
-                            } 
-                        });
-                    });
-                });
-            } else {
-                //No data (empty result):
-                res.status(200).send({ success: false, message: 'wezen: ' + currentLang.db.query_no_data });
+            });
+            const result = await mainServices.XMLStringToJSON(xml);
+            manifest = result?.manifest;
+            if(manifest !== '' && (!manifest || typeof manifest !== 'object')){
+                throw new Error('Invalid Wezen manifest');
             }
-        })
-        .catch((err) => {
-            //Send error:
-            mainServices.sendError(res, currentLang.db.query_error, err);
-        });
-    } else {
-        //Bad request:
-        res.status(400).send({ success: false, message: currentLang.http.bad_request });
+        } catch {
+            const status = signal.aborted ? 504 : 502;
+            const message = signal.aborted ? 'Wezen study lookup timed out.' : 'Wezen study lookup failed.';
+            mainServices.sendConsoleMessage('WARN', message);
+            return res.status(status).send({ success: false, message });
+        }
+
+        if(!Object.hasOwn(manifest.arcQuery?.[0] ?? {}, 'Patient')){
+            return res.status(200).send({ success: false, message: 'wezen | pacs: ' + currentLang.db.query_no_data });
+        }
+
+        let wezenPath;
+        switch(accessType){
+            case 'ohif':
+                wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.sirius_frontend.port + '/dcm-viewer/viewer/dicomjson?url=http%3A%2F%2F' + mainSettings.ip_server + '%3A' + mainSettings.wezen.port + '%2FstudyToken%3FaccessType%3Dohif%26token%3D' + token + '%26StudyInstanceUID%3D' + studyUID;
+                break;
+            case 'weasis':
+                wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/studyToken?accessType=weasis.xml&token=' + token + '&StudyInstanceUID=' + studyUID + '&proxyURI=http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/wado';
+                break;
+            case 'dicom.zip':
+                wezenPath = 'http://' + mainSettings.ip_server + ':' + mainSettings.wezen.port + '/studyToken?accessType=dicom.zip&token=' + token + '&StudyInstanceUID=' + studyUID;
+                break;
+        }
+
+        return res.status(200).send({ success: true, path: wezenPath });
     }
+
+    return res.status(400).send({ success: false, message: currentLang.http.bad_request });
 }
 //--------------------------------------------------------------------------------------------------------------------//

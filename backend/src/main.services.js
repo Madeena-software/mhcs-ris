@@ -11,7 +11,6 @@ const mongoose      = require('mongoose');
 const argon2        = require('argon2');
 const moment        = require('moment');
 const multer        = require('multer');
-const http          = require('http');
 const xml2js        = require('xml2js');
 
 //Import app modules:
@@ -434,59 +433,22 @@ function setStorage(){
 //--------------------------------------------------------------------------------------------------------------------//
 // HTTP CLIENT GET REQUEST:
 //--------------------------------------------------------------------------------------------------------------------//
-async function httpClientGETRequest(path = '', options = {}, callback = () => {}){
-    //Create HTTP request:
-    const request = http.get(path, options, (externalResponse) => {
+async function httpClientGETRequest(path, options){
+    const response = await fetch(path, { ...options, redirect: 'manual' });
+    if(response.status !== 200){
+        await response.body?.cancel();
+        throw new Error('Upstream HTTP status: ' + response.status);
+    }
 
-        //Check status code:
-        if (externalResponse.statusCode !== 200) {
-            //Send DEBUG console message:
-            sendConsoleMessage('DEBUG', 'Wezen return status code: ' + externalResponse.statusCode, externalResponse);
-            externalResponse.resume();
-            return;
-        }
-        
-        //Handle response data:
-        let data = '';
-    
-        //Set chunks of data:
-        externalResponse.on('data', (chunk) => {
-            data += chunk;
-        });
-    
-        //On close response:
-        externalResponse.on('close', () => {
-            //Execute callback with complete data:
-            callback(data);
-        });
-        
-        //Handle external errors:
-        request.on('error', (err) => {
-            //Send WARN console message:
-            sendConsoleMessage('WARN', 'Wezen error message: ' + err.message);
-        });
-    });
+    return response.text();
 }
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
 // XML STRING TO JSON:
 //--------------------------------------------------------------------------------------------------------------------//
-async function XMLStringToJSON(xml, callback = () => {}){
-    //Create parser:
-    const parser = new xml2js.Parser();
-    
-    //Parse XML a JSON:
-    parser.parseString(xml, (err, result) => {
-        //Handle errors:
-        if (err) {
-            //Send DEBUG console message:
-            sendConsoleMessage('DEBUG', 'Error parsing XML: ' + err);
-        } else {
-            //Execute callback with complete data:
-            callback(result);
-        }
-    });
+function XMLStringToJSON(xml){
+    return xml2js.parseStringPromise(xml);
 }
 //--------------------------------------------------------------------------------------------------------------------//
 

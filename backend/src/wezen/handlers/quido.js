@@ -62,11 +62,11 @@ module.exports = async (req, res) => {
             }
         };
 
-        //Send HTTP Request:
-        await mainServices.httpClientGETRequest(quidoPath, options, async (wezenResponse) => {
-            //Test:
-            console.log(wezenResponse);
-        });
+        try {
+            await mainServices.httpClientGETRequest(quidoPath, options);
+        } catch {
+            res.status(502).send({ success: false, message: 'Wezen study lookup failed.' });
+        }
     });
 }
 //--------------------------------------------------------------------------------------------------------------------//
