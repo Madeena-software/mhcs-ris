@@ -104,7 +104,7 @@
     "mail_wrong_file": "Nama berkas atau base64 yang ditentukan salah.",
     "missing_information_log": "Informasi untuk entri log belum lengkap.",
     "procedure_not_found": "Tidak ditemukan prosedur dengan _id yang ditentukan.",
-    "modalitiy_not_found": "Tidak ditemukan modalitas dengan nilai kode yang ditentukan.",
+    "modalitiy_not_found": "Tidak ditemukan modalitas dengan kode yang ditentukan.",
     "flow_state_error": "Terjadi kesalahan saat memperbarui tahap alur permintaan.",
     "validate": {
       "delete_code_required": "Untuk menghapus item, Anda harus menentukan kode penghapusan yang valid.",

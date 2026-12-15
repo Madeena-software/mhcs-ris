@@ -1266,16 +1266,16 @@
       "SHEET_NAME": "modalitas",
       "ACTIONS": "Tindakan",
       "LOGS_TOOLTIP": "Log elemen",
-      "CODE_MEANING": "Makna",
-      "CODE_VALUE": "Nilai",
+      "CODE_MEANING": "Nama",
+      "CODE_VALUE": "Kode",
       "STATUS": "Status",
       "WAITING_RESULTS": "Mohon tunggu, belum ada hasil.",
       "EXPORT": "EKSPOR DAFTAR"
     },
     "FORM": {
       "TITLE": "Formulir modalitas",
-      "CODE_MEANING_PLACEHOLDER": "Masukkan makna",
-      "CODE_VALUE_PLACEHOLDER": "Masukkan nilai kode"
+      "CODE_MEANING_PLACEHOLDER": "Masukkan nama",
+      "CODE_VALUE_PLACEHOLDER": "Masukkan kode"
     }
   },
   "CHECK-IN-BOARDS": {
