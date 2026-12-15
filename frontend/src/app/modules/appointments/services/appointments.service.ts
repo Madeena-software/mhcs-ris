@@ -348,7 +348,7 @@ export class AppointmentsService {
       appointmentSaveData = {
         imaging: {
           organization  : this.sharedProp.current_imaging.organization._id,
-          branch        : this.sharedProp.current_imaging.branch._id,
+          ...(this.sharedProp.current_imaging.branch ? { branch: this.sharedProp.current_imaging.branch._id } : {}),
           service       : this.sharedProp.current_imaging.service._id
         }
       };
@@ -357,7 +357,7 @@ export class AppointmentsService {
       appointmentSaveData = {
         imaging: {
           organization  : this.sharedProp.current_imaging.organization._id,
-          branch        : this.sharedProp.current_imaging.branch._id,
+          ...(this.sharedProp.current_imaging.branch ? { branch: this.sharedProp.current_imaging.branch._id } : {}),
           service       : this.sharedProp.current_imaging.service._id
         },
         fk_patient    : this.sharedProp.current_patient._id,
@@ -404,7 +404,7 @@ export class AppointmentsService {
     const reportingSplitted = mergedValues.reporting_domain.split('.');
     mergedValues['reporting'] = {
       organization  : reportingSplitted[0],
-      branch        : reportingSplitted[1],
+      ...(reportingSplitted[1] ? { branch: reportingSplitted[1] } : {}),
       service       : reportingSplitted[2]
     };
 

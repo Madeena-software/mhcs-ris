@@ -2947,9 +2947,11 @@ async function addDomainCondition(req, res, domainType, completeDomain){
     const method    = req.path.slice(1);      //Slice to remove '/' (first character).
 
     // A service without a branch cannot inherit access to branch-scoped records.
-    const calendarRead = ['find', 'findOne'].includes(method) && ['appointments', 'appointments_drafts'].includes(schema);
-    if(domainType === 'services' && !completeDomain.branch && !calendarRead &&
-        !['organizations', 'services', 'equipments', 'slots'].includes(schema)){
+    if(domainType === 'services' && !completeDomain.branch && !completeDomain.organization){ return false; }
+    const bookingRead = ['find', 'findOne'].includes(method) && ['procedures', 'procedure_categories'].includes(schema);
+    const bookingFile = schema === 'files' && ['find', 'findOne', 'insert'].includes(method);
+    if(domainType === 'services' && !completeDomain.branch && !bookingRead && !bookingFile &&
+        !['organizations', 'services', 'equipments', 'slots', 'appointments', 'appointments_drafts'].includes(schema)){
         return false;
     }
 
@@ -3235,7 +3237,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             } else if(domainType == 'services'){
                                 //Add domain condition (Limited permission):
                                 //If the user is logged in with the service domain, he will be able to see the procedures of the branch, not of the organization (there are no procedures per service).
-                                req.query.filter.and['domain.branch'] = completeDomain.branch;
+                                req.query.filter.and['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter.and['domain.organization'] = completeDomain.organization; }
                             }
 
                         } else {
@@ -3251,7 +3254,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             } else if(domainType == 'services'){
                                 //Add domain condition (Limited permission):
                                 //If the user is logged in with the service domain, he will be able to see the procedures of the branch, not of the organization (there are no procedures per service).
-                                req.query.filter['domain.branch'] = completeDomain.branch;
+                                req.query.filter['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter['domain.organization'] = completeDomain.organization; }
                             }
                         }
                         break;
@@ -3274,7 +3278,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             } else if(domainType == 'services'){
                                 //Add domain condition (Limited permission):
                                 //If the user is logged in with the service domain, he will be able to see the procedure categories of the branch, not of the organization (there are no procedure categories per service).
-                                req.query.filter.and['domain.branch'] = completeDomain.branch;
+                                req.query.filter.and['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter.and['domain.organization'] = completeDomain.organization; }
                             }
 
                         } else {
@@ -3290,7 +3295,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             } else if(domainType == 'services'){
                                 //Add domain condition (Limited permission):
                                 //If the user is logged in with the service domain, he will be able to see the procedure categories of the branch, not of the organization (there are no procedure categories per service).
-                                req.query.filter['domain.branch'] = completeDomain.branch;
+                                req.query.filter['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter['domain.organization'] = completeDomain.organization; }
                             }
                         }
                         break;
@@ -3308,7 +3314,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 
                             } else if(domainType == 'branches' || domainType == 'services'){
                                 //Add domain condition:
-                                req.query.filter.and['domain.branch'] = completeDomain.branch;
+                                req.query.filter.and['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter.and['domain.organization'] = completeDomain.organization; }
                             }
                         } else {
                             //Switch by domain type: 
@@ -3318,7 +3325,8 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 
                             } else if(domainType == 'branches' || domainType == 'services'){
                                 //Add domain condition:
-                                req.query.filter['domain.branch'] = completeDomain.branch;
+                                req.query.filter['domain.branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter['domain.organization'] = completeDomain.organization; }
                             }
                         }
                         break;
@@ -3884,11 +3892,16 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 
                     case 'files':
                         //Current cases to eval:
-                        if(domainType == 'organizations' && req.body.domain.organization !== domain){
+                        if(!req.body.domain){
+                            operationResult = false;
+                        } else if(domainType == 'organizations' && req.body.domain.organization !== domain){
                             operationResult = false; /* Operation rejected */
                         } else if(domainType == 'branches' && req.body.domain.branch !== domain){
                             operationResult = false; /* Operation rejected */
-                        } else if(domainType == 'services' && referencedFile.domain.organization != completeDomain.organization){
+                        } else if(domainType == 'services' && (
+                            req.body.domain.organization != completeDomain.organization ||
+                            (req.body.domain.branch ?? null) != (completeDomain.branch ?? null)
+                        )){
                             operationResult = false; /* Operation rejected */
                         }
                         break;
@@ -4246,6 +4259,14 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 
                     case 'appointments':
                     case 'appointments_drafts':
+                        if(req.body.imaging && (
+                            (domainType === 'organizations' && req.body.imaging.organization !== domain) ||
+                            (domainType === 'branches' && req.body.imaging.branch !== domain) ||
+                            (domainType === 'services' && req.body.imaging.service !== domain)
+                        )){
+                            return false;
+                        }
+
                         //Get Domain Reference:
                         const referencedAppointment = await getDomainReference(schema, req.body._id, { 'imaging' : 1 });
 
@@ -4615,34 +4636,36 @@ async function setStudyIUID(req, res) {
                 suffix = '.' + organization_data.suffix;
             }
 
-            //Search in Branches:
-            await branches.Model.findById(req.body.imaging.branch, { country_code: 1, structure_id: 1, suffix: 1 })
-            .exec()
-            .then((branch_data) => {
-                //Check if have results:
-                if(branch_data){
-                    //Check branch country_code:
-                    if(branch_data.country_code !== undefined && branch_data.country_code !== null && branch_data.country_code !== ''){
-                        //Override organization country_code with branch country_code:
-                        country_code = branch_data.country_code;
-                    }
+            if(req.body.imaging.branch){
+                //Search in Branches:
+                await branches.Model.findById(req.body.imaging.branch, { country_code: 1, structure_id: 1, suffix: 1 })
+                .exec()
+                .then((branch_data) => {
+                    //Check if have results:
+                    if(branch_data){
+                        //Check branch country_code:
+                        if(branch_data.country_code !== undefined && branch_data.country_code !== null && branch_data.country_code !== ''){
+                            //Override organization country_code with branch country_code:
+                            country_code = branch_data.country_code;
+                        }
 
-                    //Check branch structure_id:
-                    if(branch_data.structure_id !== undefined && branch_data.structure_id !== null && branch_data.structure_id !== ''){
-                        //Override organization structure_id with branch structure_id:
-                        structure_id = branch_data.structure_id;
-                    }
+                        //Check branch structure_id:
+                        if(branch_data.structure_id !== undefined && branch_data.structure_id !== null && branch_data.structure_id !== ''){
+                            //Override organization structure_id with branch structure_id:
+                            structure_id = branch_data.structure_id;
+                        }
 
-                    //Check branch suffix:
-                    if(branch_data.suffix !== undefined && branch_data.suffix !== null && branch_data.suffix !== ''){
-                        suffix = suffix + '.' + branch_data.suffix;
+                        //Check branch suffix:
+                        if(branch_data.suffix !== undefined && branch_data.suffix !== null && branch_data.suffix !== ''){
+                            suffix = suffix + '.' + branch_data.suffix;
+                        }
                     }
-                }
-            })
-            .catch((err) => {
-                //Send error:
-                mainServices.sendError(res, currentLang.db.query_error, err);
-            });
+                })
+                .catch((err) => {
+                    //Send error:
+                    mainServices.sendError(res, currentLang.db.query_error, err);
+                });
+            }
 
             // Set Accession number [OBR-18] (00080050):
             // 16 chars max.

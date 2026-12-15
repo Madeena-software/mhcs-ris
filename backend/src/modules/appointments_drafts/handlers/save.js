@@ -8,17 +8,20 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 
 //Import Module Services:
 const moduleServices = require('../../modules.services');
+const validateOwner = require('../../booking-owner');
 
 module.exports = async (req, res, currentSchema, operation) => {
+    if(!await validateOwner(req, res, currentSchema, operation)){ return; }
+
     //----------------------------------------------------------------------------------------------------------------//
     // Set referenced elements (FKs - Check existence):
     //----------------------------------------------------------------------------------------------------------------//
     let referencedElements = [];
 
     //Imaging
-    if(req.body.imaging.organization){ referencedElements.push([ req.body.imaging.organization, 'organizations' ]); }
-    if(req.body.imaging.branch){ referencedElements.push([ req.body.imaging.branch, 'branches' ]); }
-    if(req.body.imaging.service){ referencedElements.push([ req.body.imaging.service, 'services' ]); }
+    if(req.body.imaging?.organization){ referencedElements.push([ req.body.imaging?.organization, 'organizations' ]); }
+    if(req.body.imaging?.branch){ referencedElements.push([ req.body.imaging?.branch, 'branches' ]); }
+    if(req.body.imaging?.service){ referencedElements.push([ req.body.imaging?.service, 'services' ]); }
 
     //Schema:
     if(req.body.fk_patient){ referencedElements.push([ req.body.fk_patient, 'users' ]); }

@@ -105,7 +105,7 @@ export class FormInsertComponent implements OnInit {
     sharedProp.elementSetter('appointments');
 
     //Set sugested reporting:
-    const sugestedReporting = this.sharedProp.current_imaging.organization._id + '.' + this.sharedProp.current_imaging.branch._id + '.' + this.sharedProp.current_imaging.service._id;
+    const sugestedReporting = this.sharedProp.current_imaging.organization._id + '.' + (this.sharedProp.current_imaging.branch?._id || '') + '.' + this.sharedProp.current_imaging.service._id;
 
     //Set contrast values (PET-CT cases):
     let use_contrast = false;

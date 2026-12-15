@@ -97,7 +97,7 @@ export class FormComponent implements OnInit {
 
             //Send data to the form:
             this.setReactiveForm({
-              domain          : res.data[0].domain.organization + '.' + res.data[0].domain.branch,
+              domain          : res.data[0].domain.organization + '.' + (res.data[0].domain.branch || ''),
               name            : res.data[0].name,
               fk_procedures : new FormControl({ value: [] }, Validators.required),
             });
@@ -117,21 +117,20 @@ export class FormComponent implements OnInit {
     }
   }
 
-  onChangeBranch(event: any, updateData: any = false){
-    //Initialize fk_branch:
-    let fk_branch = '';
+  hasBranches(organization: string): boolean{
+    return this.availableBranches?.some((branch: any) => branch.fk_organization === organization);
+  }
 
-    //Check update data case:
-    if(updateData == false){
-      fk_branch = event.value.split('.')[1];
-    } else {
-      fk_branch = updateData.domain.branch;
-    }
+  onChangeBranch(event: any, updateData: any = false){
+    const [organization, branch] = updateData
+      ? [updateData.domain.organization, updateData.domain.branch]
+      : event.value.split('.');
 
     //Find procedures for selected branch:
     const paramsProcedures = {
       'filter[status]': true,
-      'filter[domain.branch]': fk_branch
+      'filter[domain.organization]': organization,
+      ...(branch ? { 'filter[domain.branch]': branch } : {})
     };
 
     //Set available procedures:
@@ -139,7 +138,7 @@ export class FormComponent implements OnInit {
       //Check data:
       if(resProcedures.data){
         //Set available procedures:
-        this.availableProcedures = resProcedures.data;
+        this.availableProcedures = branch ? resProcedures.data : resProcedures.data.filter((item: any) => !item.domain?.branch);
 
         //Enable fk_procedures input:
         this.form.controls['fk_procedures'].enable();
@@ -154,7 +153,7 @@ export class FormComponent implements OnInit {
       const domain = this.form.value.domain.split('.');
       this.form.value.domain = {
         organization  : domain[0],
-        branch        : domain[1]
+        ...(domain[1] ? { branch: domain[1] } : {})
       }
 
       //Save data:
@@ -191,7 +190,7 @@ export class FormComponent implements OnInit {
     });
 
     //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
+    this.sharedFunctions.find('branches', {}, (res) => {
       this.availableBranches = res.data;
     });
   }

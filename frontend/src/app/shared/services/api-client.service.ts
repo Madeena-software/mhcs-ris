@@ -52,13 +52,13 @@ export class ApiClientService {
   //--------------------------------------------------------------------------------------------------------------------//
   // SEND FILE REQUEST:
   //--------------------------------------------------------------------------------------------------------------------//
-  sendFileRequest(path: string, selectedFile: any, organization: string, branch: string, name: string | undefined = undefined): Observable<any>{
+  sendFileRequest(path: string, selectedFile: any, organization: string, branch: string | undefined, name: string | undefined = undefined): Observable<any>{
     //Create multipart form:
     const multipartForm = new FormData();
 
     //Set multipart form values:
     multipartForm.append('domain[organization]', organization);
-    multipartForm.append('domain[branch]', branch);
+    if(branch){ multipartForm.append('domain[branch]', branch); }
     multipartForm.append('uploaded_file', selectedFile, selectedFile.name);
 
     //Check name:

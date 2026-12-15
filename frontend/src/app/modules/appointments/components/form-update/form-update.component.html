@@ -145,14 +145,14 @@
       <hr class="dashed"/><br/>
 
       <span *ngIf="this.sharedProp.current_imaging">
-        <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.branch && this.sharedProp.current_imaging.service && this.sharedProp.current_modality">
+        <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.service && this.sharedProp.current_modality">
           <h3 class="details-title">{{ 'APPOINTMENTS.FORM_INSERT.STUDY.TITLE' | i18n }}</h3>
 
           <div class="current-wrap">
             <!-- imaging -->
             <div class="current-info">
               <small>{{ 'APPOINTMENTS.FORM_INSERT.STUDY.DOMAIN_HIERARCHY' | i18n }}</small><br/>
-              <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + this.sharedProp.current_imaging.branch.short_name + ' ► ' + this.sharedProp.current_imaging.service.name }}</span>
+              <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + (this.sharedProp.current_imaging.branch ? this.sharedProp.current_imaging.branch.short_name + ' ► ' : '') + this.sharedProp.current_imaging.service.name }}</span>
             </div>
 
             <div class="clear"></div>

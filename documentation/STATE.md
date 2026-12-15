@@ -7,9 +7,10 @@ Updated: 2026-12-15 UTC
 - Both master forms require a hospital. A hospital with branches also requires
   a branch, while a hospital without branches owns the records directly.
   Existing records derive their hospital from the branch.
-- Slot forms and the calendar support hospital-owned services directly.
-  Booking appointments through the procedure selection flow still requires
-  the dependent appointment-domain work.
+- Slot forms, the calendar, procedure setup, and appointment booking support
+  hospital-owned services directly. Local Chromium fixtures verified the
+  hospital-owned booking flow into a draft and final appointment. Live
+  deployment and downstream reporting workflows remain unverified.
 
 ## Appointment requests
 

@@ -143,7 +143,7 @@ export class FormComponent implements OnInit {
 
             //Send data to the form:
             this.setReactiveForm({
-              domain                      : res.data[0].domain.organization + '.' + res.data[0].domain.branch,
+              domain                      : res.data[0].domain.organization + '.' + (res.data[0].domain.branch || ''),
               fk_modality                 : res.data[0].fk_modality,
               name                        : res.data[0].name,
               code                        : res.data[0].code,
@@ -197,25 +197,24 @@ export class FormComponent implements OnInit {
     }
   }
 
-  onChangeBranch(event: any, updateData: any = false): void {
-    //Initialize fk_branch:
-    let fk_branch = '';
+  hasBranches(organization: string): boolean{
+    return this.availableBranches?.some((branch: any) => branch.fk_organization === organization);
+  }
 
+  onChangeBranch(event: any, updateData: any = false): void {
     //Reset selected equipments and durations:
     this.selectedEquipments = {};
     this.selectedDurations = {};
 
-    //Check update data case:
-    if(updateData == false){
-      fk_branch = event.value.split('.')[1];
-    } else {
-      fk_branch = updateData.domain.branch;
-    }
+    const [organization, branch] = updateData
+      ? [updateData.domain.organization, updateData.domain.branch]
+      : event.value.split('.');
 
     //Find equipments for selected branch:
     const paramsEquipments = {
       'filter[status]': true,
-      'filter[fk_branch]': fk_branch
+      'filter[fk_organization]': organization,
+      ...(branch ? { 'filter[fk_branch]': branch } : {})
     };
 
     //Set available equipments:
@@ -223,7 +222,7 @@ export class FormComponent implements OnInit {
       //Check data:
       if(resEquipments.data){
         //Set available equipments:
-        this.availableEquipments = resEquipments.data;
+        this.availableEquipments = branch ? resEquipments.data : resEquipments.data.filter((item: any) => !item.fk_branch);
 
         //Enable equipments input:
         this.form.controls['equipments'].enable();
@@ -345,7 +344,7 @@ export class FormComponent implements OnInit {
       const domain = procedureSaveData.domain.split('.');
       procedureSaveData.domain = {
         organization  : domain[0],
-        branch        : domain[1]
+        ...(domain[1] ? { branch: domain[1] } : {})
       }
 
       //Data normalization - Booleans types (mat-option cases):
@@ -418,7 +417,7 @@ export class FormComponent implements OnInit {
     });
 
     //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
+    this.sharedFunctions.find('branches', {}, (res) => {
       this.availableBranches = res.data;
     });
 

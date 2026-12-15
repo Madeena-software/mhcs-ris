@@ -4,11 +4,16 @@
     <div class="input-wrapper divider"> <!-- start fxLayout wrapper -->
       <h4>{{ 'PROCEDURE_CATEGORIES.FORM.BRANCH_LABEL' | i18n }}</h4>
       <mat-form-field appearance="fill" class="large">
-        <mat-label>{{ 'PROCEDURE_CATEGORIES.FORM.BRANCH_PLACEHOLDER' | i18n }}</mat-label>
+        <mat-label>{{ 'COMMON.ORGANIZATION_LABEL' | i18n }}</mat-label>
         <mat-select formControlName="domain" (selectionChange)="onChangeBranch($event)" placeholder="{{ 'PROCEDURE_CATEGORIES.FORM.BRANCH_SELECT' | i18n }}">
+          <ng-container *ngFor="let organization of availableOrganizations">
+            <mat-option *ngIf="availableBranches && !hasBranches(organization._id)" [value]="organization._id + '.'">
+              {{ organization.short_name }}
+            </mat-option>
+          </ng-container>
           <div *ngFor="let currentBranch of availableBranches">
             <div *ngFor="let currentOrganization of availableOrganizations">
-              <mat-option *ngIf="currentBranch.fk_organization == currentOrganization._id" value="{{ currentOrganization._id + '.' + currentBranch._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }}</mat-option>
+              <mat-option *ngIf="currentBranch.fk_organization == currentOrganization._id && (form_action === 'update' || currentBranch.status)" value="{{ currentOrganization._id + '.' + currentBranch._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }}</mat-option>
             </div>
           </div>
         </mat-select>

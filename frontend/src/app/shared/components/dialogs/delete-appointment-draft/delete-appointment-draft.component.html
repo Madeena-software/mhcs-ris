@@ -108,7 +108,7 @@
   <!-- imaging -->
   <div class="current-info">
     <small>{{ 'DIALOGS.DELETE_APPOINTMENT_DRAFT.ORG_BRANCH_SERVICE' | i18n }}</small><br/>
-    <span class="current-firts">{{ data.imaging.organization.short_name + ' ► ' + data.imaging.branch.short_name + ' ► ' + data.imaging.service.name }}</span>
+    <span class="current-firts">{{ data.imaging.organization.short_name + ' ► ' + (data.imaging.branch ? data.imaging.branch.short_name + ' ► ' : '') + data.imaging.service.name }}</span>
   </div>
 
   <div class="clear"></div>

@@ -13,7 +13,7 @@ const currentLang   = require('../../main.languages')(mainSettings.language);   
 //Define Imaging Sub-Schema:
 const subSchemaImaging = new mongoose.Schema({
     organization:   { type: mongoose.ObjectId, required: true },
-    branch:         { type: mongoose.ObjectId, required: true },
+    branch:         { type: mongoose.ObjectId },
     service:        { type: mongoose.ObjectId, required: true }
 },
 { _id : false });
@@ -30,7 +30,7 @@ const subSchemaReferring = new mongoose.Schema({
 //Define Reporting Sub-Schema:
 const subSchemaReporting = new mongoose.Schema({
     organization:   { type: mongoose.ObjectId, required: true },
-    branch:         { type: mongoose.ObjectId, required: true },
+    branch:         { type: mongoose.ObjectId },
     service:        { type: mongoose.ObjectId, required: true },
     fk_reporting:   { type: [mongoose.ObjectId] } //Not required | all doctors with domain reporting.
 },
@@ -195,6 +195,7 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "imaging.organization" (ObjectId).'),
     
     body('imaging.branch')
+        .optional()
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "imaging.branch" (ObjectId).'),
@@ -241,6 +242,7 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "reporting.organization" (ObjectId).'),
     
     body('reporting.branch')
+        .optional()
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "reporting.branch" (ObjectId).'),

@@ -18,14 +18,14 @@
             <h4>{{ 'COMMON.SERVICE_LABEL' | i18n }}:</h4>
             <mat-form-field appearance="fill" class="large">
               <mat-label>{{ 'COMMON.SERVICE_LABEL' | i18n }}</mat-label>
-              <mat-select formControlName="domain" (closed)="onChangeService()" placeholder="{{ 'APPOINTMENTS.SELECT_PROCEDURE.SERVICE_PLACEHOLDER' | i18n }}">
-                <div *ngFor="let currentService of availableServices">
-                  <div *ngFor="let currentBranch of availableBranches">
-                    <div *ngFor="let currentOrganization of availableOrganizations">
-                      <mat-option (click)="setBranch({ '_id': currentOrganization._id, 'short_name': currentOrganization.short_name }, { '_id': currentBranch._id, 'short_name': currentBranch.short_name }, { '_id': currentService._id, 'name': currentService.name }, currentService.fk_modality)" *ngIf="currentBranch.fk_organization == currentOrganization._id && currentService.fk_branch == currentBranch._id" value="{{ currentOrganization._id + '.' + currentBranch._id + '.' + currentService._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ► {{ currentService.name }}</mat-option>
-                    </div>
-                  </div>
-                </div>
+              <mat-select formControlName="domain" (selectionChange)="onServiceSelection($event.value)" placeholder="{{ 'APPOINTMENTS.SELECT_PROCEDURE.SERVICE_PLACEHOLDER' | i18n }}">
+                <ng-container *ngFor="let service of availableServices">
+                  <mat-option *ngIf="service.organization?.status && (!service.fk_branch || service.branch?.status)"
+                      [value]="service.fk_organization + '.' + (service.fk_branch || '') + '.' + service._id">
+                    {{ service.organization.short_name }} ►
+                    <ng-container *ngIf="service.branch">{{ service.branch.short_name }} ► </ng-container>{{ service.name }}
+                  </mat-option>
+                </ng-container>
               </mat-select>
             </mat-form-field>
       

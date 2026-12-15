@@ -8,12 +8,15 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 
 //Import Module Services:
 const moduleServices = require('../../modules.services');
+const validateOwner = require('../../booking-owner');
 
 module.exports = async (req, res, currentSchema) => {
+    if(!await validateOwner(req, res, currentSchema, 'insert')){ return; }
+
     //Set referenced elements (FKs - Check existence):
     let referencedElements = [];
-    if(req.body.domain.organization){ referencedElements.push([ req.body.domain.organization, 'organizations' ]); }
-    if(req.body.domain.branch){ referencedElements.push([ req.body.domain.branch, 'branches' ]); }
+    if(req.body.domain?.organization){ referencedElements.push([ req.body.domain?.organization, 'organizations' ]); }
+    if(req.body.domain?.branch){ referencedElements.push([ req.body.domain?.branch, 'branches' ]); }
 
     //Set base64 upload file in the request:
     await moduleServices.setBase64Files(req, 'insert');

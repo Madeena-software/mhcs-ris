@@ -228,3 +228,9 @@
 - Model: Not available.
 - Change: Individual slots, batch slot creation, and the calendar use the service's hospital and optional branch. Slot writes check the selected service and equipment against that domain.
 - Verification: Angular template compilation and the development build (`b709a8c05910e7e3`) passed. Chromium with a local API fixture sent both hospital-owned and branch-owned slot payloads and the expected hospital calendar query. Backend assertions with model stubs covered both ownership paths, mismatches, and partial updates. JavaScript syntax and Git whitespace checks passed. No live database or CI was used.
+
+## 2026-12-15 UTC — Hospital-owned appointment booking
+
+- Model: Not available.
+- Change: Procedure configuration, draft selection, and final booking now support a hospital-owned service without a branch. Scope validation checks the hospital and branch against referenced services, procedures, and slots. Study identifiers use the hospital configuration when there is no branch. The booking form, attachment metadata, and confirmation PDF accept the absent branch.
+- Verification: Angular template compilation and development build (`ed17349af62357d1`) passed. Chromium and an isolated API fixture verified selecting the hospital service, procedure category and procedure, saving a draft, and sending the final booking with branchless imaging and reporting domains. Backend model stubs verified both ownership paths, cross-scope rejection, and Study IUID generation. JavaScript syntax and Git whitespace checks passed. Live data, attachment transfer, PDF output, and downstream clinical/reporting workflows were not exercised.

@@ -22,8 +22,6 @@ export class SelectProcedureComponent implements OnInit {
   public documentTypesKeys      : string[] = objectKeys.documentTypesKeys;
 
   //Set references objects:
-  public availableOrganizations : any;
-  public availableBranches      : any;
   public availableServices      : any;
   public availableCategories    : any;
   public fkProceduresIN         : string[] = [];
@@ -106,14 +104,14 @@ export class SelectProcedureComponent implements OnInit {
     //Check names and _ids:
     if(
       organization._id !== undefined && regexObjectId.test(organization._id) && organization.short_name !== undefined && organization.short_name !== '' &&
-      branch._id !== undefined && regexObjectId.test(branch._id) && branch.short_name !== undefined && branch.short_name !== '' &&
+      (!branch || (regexObjectId.test(branch._id) && branch.short_name)) &&
       service._id !== undefined && regexObjectId.test(service._id) && service.name !== undefined && service.name !== '' &&
       modality !== undefined && modality !== '' && regexObjectId.test(modality)
     ){
       //Set current imaging:
       this.sharedProp.current_imaging = {
         organization: organization,
-        branch: branch,
+        ...(branch ? { branch } : {}),
         service: service
       };
 
@@ -122,26 +120,42 @@ export class SelectProcedureComponent implements OnInit {
     }
   }
 
+  onServiceSelection(value: string): void{
+    const service = this.availableServices.find((item: any) => item._id === value.split('.')[2]);
+    if(!service){ return; }
+    this.setBranch(service.organization, service.branch, { _id: service._id, name: service.name }, service.fk_modality);
+    this.form.get('id_category')?.setValue('');
+    this.form.get('id_category')?.disable();
+    this.form.get('fk_procedure')?.setValue('');
+    this.form.get('fk_procedure')?.disable();
+    this.availableCategories = [];
+    this.availableProcedures = [];
+    this.fkProceduresIN = [];
+    this.onChangeService();
+  }
+
   onChangeService(): void{
+    const branch = this.sharedProp.current_imaging.branch?._id;
     //Check modality and organization and branch _ids:
     if(
       this.sharedProp.current_imaging.organization._id !== undefined && regexObjectId.test(this.sharedProp.current_imaging.organization._id) &&
-      this.sharedProp.current_imaging.branch._id !== undefined && regexObjectId.test(this.sharedProp.current_imaging.branch._id) &&
+      (!branch || regexObjectId.test(branch)) &&
       this.sharedProp.current_modality !== '' && regexObjectId.test(this.sharedProp.current_modality)
     ){
       //Set params:
       const params = {
         'filter[and][domain.organization]': this.sharedProp.current_imaging.organization._id,
-        'filter[and][domain.branch]': this.sharedProp.current_imaging.branch._id,
+        ...(branch ? { 'filter[and][domain.branch]': branch } : {}),
         'filter[and][procedures.fk_modality]': this.sharedProp.current_modality
       };
 
       //Set available procedures:
       this.sharedFunctions.find('procedure_categories', params, (res) => {
         //Check data:
-        if(res.data.length > 0){
+        const results = branch ? res.data : (res.data || []).filter((item: any) => !item.domain?.branch);
+        if(results?.length > 0){
           //Set available procedures:
-          this.availableCategories = res.data;
+          this.availableCategories = results;
 
           //Enable category input:
           this.form.controls['id_category'].enable();
@@ -170,16 +184,17 @@ export class SelectProcedureComponent implements OnInit {
   }
 
   onChangeCategory(): void {
+    const branch = this.sharedProp.current_imaging.branch?._id;
     //Check modality and organization and branch _ids:
     if(
       this.sharedProp.current_imaging.organization._id !== undefined && regexObjectId.test(this.sharedProp.current_imaging.organization._id) &&
-      this.sharedProp.current_imaging.branch._id !== undefined && regexObjectId.test(this.sharedProp.current_imaging.branch._id) &&
+      (!branch || regexObjectId.test(branch)) &&
       this.sharedProp.current_modality !== '' && regexObjectId.test(this.sharedProp.current_modality)
     ){
       //Set params:
       let params : any = {
         'filter[and][domain.organization]': this.sharedProp.current_imaging.organization._id,
-        'filter[and][domain.branch]': this.sharedProp.current_imaging.branch._id,
+        ...(branch ? { 'filter[and][domain.branch]': branch } : {}),
         'filter[and][fk_modality]': this.sharedProp.current_modality,
         'filter[and][status]': true
       };
@@ -194,9 +209,10 @@ export class SelectProcedureComponent implements OnInit {
       //Set available procedures:
       this.sharedFunctions.find('procedures', params, (res) => {
         //Check data:
-        if(res.data.length > 0){
+        const results = branch ? res.data : (res.data || []).filter((item: any) => !item.domain?.branch);
+        if(results?.length > 0){
           //Set available procedures:
-          this.availableProcedures = res.data;
+          this.availableProcedures = results;
 
           //Enable procedure input:
           this.form.controls['fk_procedure'].enable();
@@ -255,16 +271,6 @@ export class SelectProcedureComponent implements OnInit {
   findReferences(){
     //Initialize params:
     const params = { 'filter[status]': true };
-
-    //Find organizations:
-    this.sharedFunctions.find('organizations', params, (res) => {
-      this.availableOrganizations = res.data;
-    });
-
-    //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
-      this.availableBranches = res.data;
-    });
 
     //Find services:
     this.sharedFunctions.find('services', params, (res) => {

@@ -100,11 +100,8 @@ export class PdfService {
                 //Start and End datetime:
                 datetime = this.sharedFunctions.datetimeFulCalendarFormater(new Date(res.data[0].start), new Date(res.data[0].end));
 
-                //Check appointment footer:
-                let appointment_footer: any = '';
-                if(res.data[0].imaging.branch.appointment_footer !== undefined && res.data[0].imaging.branch.appointment_footer !== null && res.data[0].imaging.branch.appointment_footer !== ''){
-                  appointment_footer = htmlToPdfmake(res.data[0].imaging.branch.appointment_footer);
-                }
+                const footer = res.data[0].imaging.branch?.appointment_footer;
+                const appointment_footer = footer ? htmlToPdfmake(footer) : '';
 
                 //Convert HTML to PDF Make syntax:
                 if(res.data[0].procedure.preparation !== undefined && res.data[0].procedure.preparation !== '' && res.data[0].procedure.preparation.length > 0){
@@ -144,7 +141,7 @@ export class PdfService {
                         body: [
                           [{ text: this.i18n.instant('PDF.APPOINTMENT.PERFORMANCE_SECTION'), colSpan: 4, style: 'header_table' }, {}, {}, {}],
                           [{ text: this.i18n.instant('PDF.APPOINTMENT.ORGANIZATION'), style: 'label_table' }, res.data[0].imaging.organization.short_name, { text: this.i18n.instant('PDF.APPOINTMENT.APPOINTMENT_DATE'), style: 'label_table' }, datetime.dateDay + '/' + datetime.dateMonth + '/' + datetime.dateYear ],
-                          [{ text: this.i18n.instant('PDF.APPOINTMENT.BRANCH'), style: 'label_table' }, res.data[0].imaging.branch.short_name, { text: this.i18n.instant('PDF.APPOINTMENT.APPOINTMENT_TIME'), style: 'label_table' }, datetime.startHours + ':' + datetime.startMinutes + ' hs'],
+                          [{ text: this.i18n.instant('PDF.APPOINTMENT.BRANCH'), style: 'label_table' }, res.data[0].imaging.branch?.short_name || '—', { text: this.i18n.instant('PDF.APPOINTMENT.APPOINTMENT_TIME'), style: 'label_table' }, datetime.startHours + ':' + datetime.startMinutes + ' hs'],
                           [{ text: this.i18n.instant('PDF.APPOINTMENT.SERVICE'), style: 'label_table' }, res.data[0].imaging.service.name, { text: this.i18n.instant('PDF.APPOINTMENT.PROCEDURE'), style: 'label_table' }, res.data[0].procedure.name]
                         ]
                       }
@@ -732,8 +729,9 @@ export class PdfService {
       this.organizationLogo = 'data:image/png;base64,' + imaging.organization.base64_logo;
     }
 
-    if(imaging.branch.base64_logo !== undefined && imaging.branch.base64_logo !== null && imaging.branch.base64_logo !== '' && this.regexBase64.test(imaging.branch.base64_logo)){
-      this.branchLogo = 'data:image/png;base64,' + imaging.branch.base64_logo;
+    const branchLogo = imaging.branch?.base64_logo;
+    if(branchLogo && this.regexBase64.test(branchLogo)){
+      this.branchLogo = 'data:image/png;base64,' + branchLogo;
     }
 
     //Two logos (organization and branch):

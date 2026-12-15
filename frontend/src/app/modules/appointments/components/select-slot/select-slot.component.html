@@ -91,13 +91,13 @@
         <h2 class="form-title text-center underline-fail-alt">{{ 'APPOINTMENTS.FORM_INSERT.STUDY.TITLE' | i18n }}</h2><br/>
 
         <span *ngIf="this.sharedProp.current_imaging">
-          <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.branch && this.sharedProp.current_imaging.service && currentModality">
+          <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.service && currentModality">
 
             <div class="current-wrap">
               <!-- imaging and modality -->
               <div class="current-info">
                 <small>{{ 'APPOINTMENTS.FORM_INSERT.STUDY.DOMAIN_HIERARCHY' | i18n }}</small><br/>
-                <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + this.sharedProp.current_imaging.branch.short_name + ' ► ' + this.sharedProp.current_imaging.service.name }}</span>
+                <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + (this.sharedProp.current_imaging.branch ? this.sharedProp.current_imaging.branch.short_name + ' ► ' : '') + this.sharedProp.current_imaging.service.name }}</span>
               </div>
 
               <div class="clear"></div>

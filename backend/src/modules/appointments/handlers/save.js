@@ -8,32 +8,35 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 
 //Import Module Services:
 const moduleServices = require('../../modules.services');
+const validateOwner = require('../../booking-owner');
 
 module.exports = async (req, res, currentSchema, operation) => {
+    if(!await validateOwner(req, res, currentSchema, operation)){ return; }
+
     //----------------------------------------------------------------------------------------------------------------//
     // Set referenced elements (FKs - Check existence):
     //----------------------------------------------------------------------------------------------------------------//
     let referencedElements = [];
 
     //Imaging
-    if(req.body.imaging.organization){ referencedElements.push([ req.body.imaging.organization, 'organizations' ]); }
-    if(req.body.imaging.branch){ referencedElements.push([ req.body.imaging.branch, 'branches' ]); }
-    if(req.body.imaging.service){ referencedElements.push([ req.body.imaging.service, 'services' ]); }
+    if(req.body.imaging?.organization){ referencedElements.push([ req.body.imaging?.organization, 'organizations' ]); }
+    if(req.body.imaging?.branch){ referencedElements.push([ req.body.imaging?.branch, 'branches' ]); }
+    if(req.body.imaging?.service){ referencedElements.push([ req.body.imaging?.service, 'services' ]); }
 
     //Referring:
-    if(req.body.referring.organization){ referencedElements.push([ req.body.referring.organization, 'organizations' ]); }
-    if(req.body.referring.branch){ referencedElements.push([ req.body.referring.branch, 'branches' ]); }
-    if(req.body.referring.service){ referencedElements.push([ req.body.referring.service, 'services' ]); }
-    if(req.body.referring.fk_referring){ referencedElements.push([ req.body.referring.fk_referring, 'users' ]); }
+    if(req.body.referring?.organization){ referencedElements.push([ req.body.referring?.organization, 'organizations' ]); }
+    if(req.body.referring?.branch){ referencedElements.push([ req.body.referring?.branch, 'branches' ]); }
+    if(req.body.referring?.service){ referencedElements.push([ req.body.referring?.service, 'services' ]); }
+    if(req.body.referring?.fk_referring){ referencedElements.push([ req.body.referring?.fk_referring, 'users' ]); }
 
     //Reporting:
-    if(req.body.reporting.organization){ referencedElements.push([ req.body.reporting.organization, 'organizations' ]); }
-    if(req.body.reporting.branch){ referencedElements.push([ req.body.reporting.branch, 'branches' ]); }
-    if(req.body.reporting.service){ referencedElements.push([ req.body.reporting.service, 'services' ]); }
+    if(req.body.reporting?.organization){ referencedElements.push([ req.body.reporting?.organization, 'organizations' ]); }
+    if(req.body.reporting?.branch){ referencedElements.push([ req.body.reporting?.branch, 'branches' ]); }
+    if(req.body.reporting?.service){ referencedElements.push([ req.body.reporting?.service, 'services' ]); }
     //Set referenced elements (FKs - Check existence) [Arrays case]:
-    if(req.body.reporting.fk_reporting){
-        for(let currentKey in req.body.reporting.fk_reporting){
-            referencedElements.push([ req.body.reporting.fk_reporting[currentKey], 'users' ]);
+    if(req.body.reporting?.fk_reporting){
+        for(let currentKey in req.body.reporting?.fk_reporting){
+            referencedElements.push([ req.body.reporting?.fk_reporting[currentKey], 'users' ]);
         }
     }
 

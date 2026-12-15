@@ -35,7 +35,7 @@ export class FileManagerService {
         'files/insert',
         <File>event.target.files[0],
         this.sharedProp.current_imaging.organization._id,
-        this.sharedProp.current_imaging.branch._id,
+        this.sharedProp.current_imaging.branch?._id,
         type
       ).subscribe({
       next: async (res) => {
