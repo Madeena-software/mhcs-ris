@@ -814,14 +814,29 @@ mark {
   background: var(--base-color-02);
 }
 
-.mat-menu-content, .mat-select-panel, .mat-autocomplete-panel, .mat-expansion-panel {
-  background-color: #3d3f51;
-  color: var(--opposite-color-02);
+.light-theme .mat-menu-panel,
+.dark-theme .mat-menu-panel,
+.mat-menu-content,
+.mat-select-panel,
+.mat-autocomplete-panel,
+.mat-expansion-panel {
+  background-color: var(--base-color-03);
+  color: var(--opposite-color-01);
+}
+
+.light-theme .mat-menu-item:not([disabled]),
+.dark-theme .mat-menu-item:not([disabled]) {
+  color: var(--opposite-color-01);
+}
+
+.light-theme .mat-menu-item:not([disabled]) .mat-icon-no-color,
+.dark-theme .mat-menu-item:not([disabled]) .mat-icon-no-color {
+  color: var(--base-icon-color);
 }
 
 .mat-selected {
-  background-color: #353644 !important;
-  color: var(--opposite-color-02) !important;
+  background-color: var(--base-color-05) !important;
+  color: var(--opposite-color-01) !important;
 }
 
 .reporting-user-search {
