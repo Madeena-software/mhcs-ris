@@ -207,3 +207,12 @@
 - Live checks: `/`, `/assets/main-settings.json`, `/assets/i18n/id.json`, and `/sirius-api/` return HTTP 200. App/calendar/editor language is `id`; contextual labels match the reviewed dictionary. An empty sign-in request returns Indonesian validation text. Seed superuser password initialization, successful Indonesian sign-in, and an authenticated `/users/find` database read passed. Login details were saved in `/home/ubuntu/.config/coolify/mhcs-ris-access.json` with mode 0600; no credential values are recorded here.
 - Final checks: Generated secrets are absent from all three image metadata/history records. All previously existing applications still report healthy. Cleaned up only verified orphan processes from the earlier canceled local build.
 - Limits: No rendered browser checks, native clinical review, PACS/Wezen provisioning, public domain, or scheduled backup job. Automatic Git-push deployments are disabled. Recovery instructions and resource identifiers are in the deployment guide.
+
+## 2026-12-15 UTC — Optional performing branch on appointment requests
+
+- Model: Not available.
+- Request: Allow creating and editing an appointment request without a performing branch. Task published at `4af88f2be26cf6253ee39afb595d695514dbc432`.
+- Change: The form requires a performing organization, offers its branches plus a no-branch option, and clears the branch when the organization changes. A blank branch is omitted from the imaging payload. The existing update path replaces the imaging object, so the saved branch can be removed through the same form.
+- Verification: Angular template compilation and locale structure checks passed. Focused checks using Angular forms passed for required organization, create without a branch, existing branch selection, branch removal, and switching organizations. The existing update middleware and handler produced the expected whole-object update with a database stub. No live database was used.
+- Browser verification: The development build passed (`e1e7ef09e0deb10f`). Chromium with a local API fixture verified opening an existing branch, clearing and reopening the request, organization-specific filtering, switching organizations, submitting with a branch, requiring the organization, and creating without a branch.
+- Limit: The production build was interrupted before completion. `git diff --check` passed.

@@ -2,6 +2,14 @@
 
 Updated: 2026-12-15 UTC
 
+## Appointment requests
+
+- The request form requires a performing organization and accepts an optional
+  branch from that organization. Users can clear a branch when editing an
+  existing request. Local implementation is ready for review under
+  [the governing task](../.agents/tasks/optional-appointment-request-branch.md)
+  at `4af88f2be26cf6253ee39afb595d695514dbc432`.
+
 ## DICOM viewer availability check
 
 - Local implementation awaits review under `.agents/tasks/wezen-viewer-timeout.md`

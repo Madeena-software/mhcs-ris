@@ -247,9 +247,9 @@
           "EXTRA": "Medico",
           "VALIDATION_ERROR_TOOLTIP": "Sono presenti errori di convalida in questa scheda"
         },
-        "IMAGING_LABEL": "Filiale",
-        "IMAGING_PLACEHOLDER": "Seleziona la filiale esecutrice dello studio",
-        "IMAGING_SELECT": "Seleziona la filiale",
+        "IMAGING_ORGANIZATION": "Organizzazione esecutrice",
+        "IMAGING_LABEL": "Filiale (facoltativa)",
+        "IMAGING_NO_BRANCH": "Nessuna filiale",
         "REFERRING_LABEL": "Organizzazione richiedente",
         "REFERRING_PLACEHOLDER": "Organizzazione richiedente",
         "REFERRING_SELECT": "Seleziona l'organizzazione richiedente",

@@ -247,9 +247,9 @@
           "EXTRA": "Arzt",
           "VALIDATION_ERROR_TOOLTIP": "Es gibt Validierungsfehler auf dieser Registerkarte"
         },
-        "IMAGING_LABEL": "Filiale",
-        "IMAGING_PLACEHOLDER": "Filiale der Studie durchführen",
-        "IMAGING_SELECT": "Filiale auswählen",
+        "IMAGING_ORGANIZATION": "Durchführende Organisation",
+        "IMAGING_LABEL": "Filiale (optional)",
+        "IMAGING_NO_BRANCH": "Keine Filiale",
         "REFERRING_LABEL": "Anfordernde Organisation",
         "REFERRING_PLACEHOLDER": "Anfordernde Organisation",
         "REFERRING_SELECT": "Anfordernde Organisation auswählen",

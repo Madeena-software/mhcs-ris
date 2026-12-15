@@ -74,10 +74,10 @@ export class FormRequestComponent implements OnInit {
     const extra     = data.extra     || {};
 
     return {
-      //Imaging institution (Organization and Branch are set together, same as the equipments branch input):
+      //Imaging institution:
       imaging: this.formBuilder.group({
         organization  : [ (imaging.organization && imaging.organization._id) ? imaging.organization._id : (imaging.organization || ''), [Validators.required] ],
-        branch        : [ (imaging.branch && imaging.branch._id) ? imaging.branch._id : (imaging.branch || ''), [Validators.required] ]
+        branch        : [ (imaging.branch && imaging.branch._id) ? imaging.branch._id : (imaging.branch || '') ]
       }),
 
       //Referring institution (Organization only):
@@ -463,13 +463,8 @@ export class FormRequestComponent implements OnInit {
     this.form.get('patient.email')?.setValue('');
   }
 
-  //Set imaging organization from the selected branch (Same behaviour as the equipments branch input):
-  onImagingBranchChange(branch_id: string): void{
-    const currentBranch = (this.availableBranches || []).find((current: any) => current._id === branch_id);
-
-    if(currentBranch){
-      this.form.get('imaging.organization')?.setValue(currentBranch.fk_organization);
-    }
+  onImagingOrganizationChange(): void{
+    this.form.get('imaging.branch')?.setValue('');
   }
 
   onSubmit(){
@@ -527,7 +522,7 @@ export class FormRequestComponent implements OnInit {
         saveData.extra = '';
       }
 
-      if(saveData.imaging.branch == ''){ delete saveData.imaging.branch; }
+      if(!saveData.imaging.branch){ delete saveData.imaging.branch; }
 
       //Save data:
       this.sharedFunctions.save(this.form_action, this.sharedProp.element, this._id, saveData, this.keysWithValues, (res) => {

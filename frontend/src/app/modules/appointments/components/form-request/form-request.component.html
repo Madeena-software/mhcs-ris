@@ -131,17 +131,25 @@
       <div fxLayout="row wrap" fxLayoutAlign="start start">
         <!-- performing + requesting institutions -->
         <div class="input-wrapper divider" fxFlex="50" style="min-width: 260px;">
-          <!-- imaging (organization + branch set together) -->
           <div formGroupName="imaging">
-            <h4>{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_LABEL' | i18n }}:</h4>
+            <h4>{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_ORGANIZATION' | i18n }}:</h4>
             <mat-form-field appearance="fill" class="large">
-              <mat-label>{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_PLACEHOLDER' | i18n }}</mat-label>
-              <mat-select formControlName="branch" placeholder="{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_SELECT' | i18n }}" (selectionChange)="onImagingBranchChange($event.value)">
-                <div *ngFor="let currentBranch of availableBranches">
-                  <div *ngFor="let currentOrganization of availableOrganizations">
-                    <mat-option *ngIf="currentBranch.fk_organization == currentOrganization._id" value="{{ currentBranch._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ({{ currentBranch.name }})</mat-option>
-                  </div>
-                </div>
+              <mat-label>{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_ORGANIZATION' | i18n }}</mat-label>
+              <mat-select #imagingOrganization formControlName="organization" (selectionChange)="onImagingOrganizationChange()">
+                <mat-option *ngFor="let organization of availableOrganizations" [value]="organization._id">
+                  {{ organization.short_name }} ({{ organization.name }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="large">
+              <mat-label>{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_LABEL' | i18n }}</mat-label>
+              <mat-select formControlName="branch">
+                <mat-option value="">{{ 'APPOINTMENTS.FORM_REQUEST.FORM.IMAGING_NO_BRANCH' | i18n }}</mat-option>
+                <ng-container *ngFor="let branch of availableBranches">
+                  <mat-option *ngIf="branch.fk_organization === imagingOrganization.value" [value]="branch._id">
+                    {{ branch.short_name }} ({{ branch.name }})
+                  </mat-option>
+                </ng-container>
               </mat-select>
             </mat-form-field>
           </div>

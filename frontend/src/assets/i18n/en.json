@@ -247,9 +247,9 @@
           "EXTRA": "Physician",
           "VALIDATION_ERROR_TOOLTIP": "There are validation errors under this tab"
         },
-        "IMAGING_LABEL": "Branch",
-        "IMAGING_PLACEHOLDER": "Select the branch performing the study",
-        "IMAGING_SELECT": "Select the branch",
+        "IMAGING_ORGANIZATION": "Performing organization",
+        "IMAGING_LABEL": "Branch (optional)",
+        "IMAGING_NO_BRANCH": "No branch",
         "REFERRING_LABEL": "Requesting organization",
         "REFERRING_PLACEHOLDER": "Requesting organization",
         "REFERRING_SELECT": "Select the requesting organization",

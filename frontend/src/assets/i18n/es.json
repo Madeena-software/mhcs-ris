@@ -247,9 +247,9 @@
           "EXTRA": "Médico",
           "VALIDATION_ERROR_TOOLTIP": "Existen errores de validación bajo esta pestaña"
         },
-        "IMAGING_LABEL": "Sucursal",
-        "IMAGING_PLACEHOLDER": "Seleccione la sucursal realizadora del estudio",
-        "IMAGING_SELECT": "Seleccione la sucursal",
+        "IMAGING_ORGANIZATION": "Organización realizadora",
+        "IMAGING_LABEL": "Sucursal (opcional)",
+        "IMAGING_NO_BRANCH": "Sin sucursal",
         "REFERRING_LABEL": "Organización solicitante",
         "REFERRING_PLACEHOLDER": "Organización solicitante",
         "REFERRING_SELECT": "Seleccione la organización solicitante",

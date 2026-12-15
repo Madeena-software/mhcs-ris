@@ -247,9 +247,9 @@
           "EXTRA": "Médecin",
           "VALIDATION_ERROR_TOOLTIP": "Il y a des erreurs de validation sous cet onglet"
         },
-        "IMAGING_LABEL": "Filiale",
-        "IMAGING_PLACEHOLDER": "Sélectionnez la filiale réalisatrice de l'étude",
-        "IMAGING_SELECT": "Sélectionnez la filiale",
+        "IMAGING_ORGANIZATION": "Organisation réalisatrice",
+        "IMAGING_LABEL": "Filiale (facultative)",
+        "IMAGING_NO_BRANCH": "Sans filiale",
         "REFERRING_LABEL": "Organisation demanderesse",
         "REFERRING_PLACEHOLDER": "Organisation demanderesse",
         "REFERRING_SELECT": "Sélectionnez l'organisation demanderesse",

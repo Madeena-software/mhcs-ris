@@ -247,9 +247,9 @@
           "EXTRA": "Dokter",
           "VALIDATION_ERROR_TOOLTIP": "Terdapat kesalahan validasi pada tab ini"
         },
-        "IMAGING_LABEL": "Cabang",
-        "IMAGING_PLACEHOLDER": "Pilih cabang pelaksana pemeriksaan",
-        "IMAGING_SELECT": "Pilih cabang",
+        "IMAGING_ORGANIZATION": "Organisasi Pelaksana",
+        "IMAGING_LABEL": "Cabang Pelaksana (opsional)",
+        "IMAGING_NO_BRANCH": "Tanpa cabang",
         "REFERRING_LABEL": "Organisasi pemohon",
         "REFERRING_PLACEHOLDER": "Organisasi pemohon",
         "REFERRING_SELECT": "Pilih organisasi pemohon",

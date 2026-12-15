@@ -247,9 +247,9 @@
           "EXTRA": "Médico",
           "VALIDATION_ERROR_TOOLTIP": "Existem erros de validação nesta aba"
         },
-        "IMAGING_LABEL": "Filial",
-        "IMAGING_PLACEHOLDER": "Filial realizadora do estudo",
-        "IMAGING_SELECT": "Selecione a filial",
+        "IMAGING_ORGANIZATION": "Organização executora",
+        "IMAGING_LABEL": "Filial (opcional)",
+        "IMAGING_NO_BRANCH": "Sem filial",
         "REFERRING_LABEL": "Organização requisitante",
         "REFERRING_PLACEHOLDER": "Organização requisitante",
         "REFERRING_SELECT": "Selecione a organização requisitante",

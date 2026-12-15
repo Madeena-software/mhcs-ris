@@ -247,9 +247,9 @@
           "EXTRA": "医師",
           "VALIDATION_ERROR_TOOLTIP": "このタブに検証エラーがあります"
         },
-        "IMAGING_LABEL": "支店",
-        "IMAGING_PLACEHOLDER": "依頼された検査を実施する支店を選択してください",
-        "IMAGING_SELECT": "支店を選択してください",
+        "IMAGING_ORGANIZATION": "検査実施組織",
+        "IMAGING_LABEL": "支店（任意）",
+        "IMAGING_NO_BRANCH": "支店なし",
         "REFERRING_LABEL": "依頼元組織",
         "REFERRING_PLACEHOLDER": "依頼元組織",
         "REFERRING_SELECT": "依頼元組織を選択してください",
