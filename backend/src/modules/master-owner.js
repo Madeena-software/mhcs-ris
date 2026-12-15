@@ -68,8 +68,9 @@ module.exports = async (req, res, currentSchema, operation, moduleServices) => {
         }
     }
 
-    req.body.fk_organization = organization;
-    if(operation === 'update'){
+    if(operation === 'insert'){
+        req.body.fk_organization = organization;
+    } else if(req.body.fk_organization !== undefined || req.body.fk_branch !== undefined || clearBranch){
         req.validatedResult.set = { ...req.validatedResult.set, fk_organization: organization };
     }
     return { organization, branch };
