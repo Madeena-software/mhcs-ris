@@ -7,8 +7,6 @@
 
 <!-- All users default init -->
 <ng-template #elseBlockPatient>
-  <br/><br/>
-
   <div class="welcome_header">
     <ng-container *ngIf="sharedFunctions.getLogoDataURI(sharedProp.userLogged?.permissions?.[0]?.white_labeling?.base64_logo_welcome) as customLogo; else defaultWelcomeLogo">
       <img class="welcome_logo" [src]="customLogo" alt="Logo">
@@ -16,19 +14,8 @@
     <ng-template #defaultWelcomeLogo>
       <img class="welcome_logo mhcs-welcome-logo" src="assets/img/madeena-icon.svg" width="150" height="150" alt="">
     </ng-template>
-    <br/><br/>
     <h1 *ngIf="sharedProp.userLogged?.permissions?.[0]?.white_labeling?.label">{{ 'START_PAGE.WELCOME_TO' | i18n }} {{ sharedProp.userLogged.permissions[0].white_labeling.label }}</h1>
     <h1 *ngIf="!sharedProp.userLogged?.permissions?.[0]?.white_labeling?.label">{{ 'START_PAGE.WELCOME' | i18n }}</h1>
-  </div>
-
-  <br/>
-
-  <div class="welcome_cards">
-    <div class="welcome_card slim" mat-menu-item><mat-icon>speed</mat-icon> {{ 'START_PAGE.CARD_SIMPLE' | i18n }}</div>
-    <div class="welcome_card slim" mat-menu-item><mat-icon>verified_user</mat-icon> {{ 'START_PAGE.CARD_ROBUST' | i18n }}</div>
-    <div class="welcome_card slim" mat-menu-item><mat-icon>visibility</mat-icon> <strong>{{ 'START_PAGE.CARD_OPAQUE_STRONG' | i18n }}</strong> {{ 'START_PAGE.CARD_OPAQUE_TEXT' | i18n }}</div>
-    <div class="welcome_card slim" mat-menu-item><mat-icon>badge</mat-icon> {{ 'START_PAGE.CARD_IDENTITY_LEAD' | i18n }} <strong>{{ 'START_PAGE.CARD_IDENTITY_STRONG1' | i18n }}</strong> | <strong>{{ 'START_PAGE.CARD_IDENTITY_STRONG2' | i18n }}</strong></div>
-    <div class="welcome_card slim" mat-menu-item><mat-icon>account_tree</mat-icon> {{ 'START_PAGE.CARD_PRIVILEGES_LEAD' | i18n }} <strong>{{ 'START_PAGE.CARD_PRIVILEGES_STRONG' | i18n }}</strong> {{ 'START_PAGE.CARD_PRIVILEGES_TAIL' | i18n }}</div>
   </div>
 
   <img class="earth_planet" src="../../../../assets/img/earth_planet_purple.png" alt="Earth planet">

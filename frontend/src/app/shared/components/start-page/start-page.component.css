@@ -1,12 +1,20 @@
 /*----------------------------------------------------------------------------------------------------------------------*/
 /* WELCOME PAGE */
 /*----------------------------------------------------------------------------------------------------------------------*/
-.welcome_header{
+.welcome_header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: calc(100vh - 220px);
+  padding: 24px 16px;
   text-align: center;
   color: var(--opposite-color-01);
 }
 
 h1 {
+  margin: 0;
   font-size: 33px;
 }
 
@@ -18,37 +26,6 @@ h1 {
 
 .mhcs-welcome-logo {
   opacity: 1;
-}
-
-.welcome_cards {
-  max-width: 720px;
-  margin: 20px auto 0;
-  padding: 0 16px;
-}
-
-.welcome_card {
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0 auto 14px;
-  z-index: 1;
-  color: var(--opposite-color-01);
-  background-color: var(--base-color-03);
-  opacity: 0.8;
-  border-left: 2px solid var(--green-highlighted);
-  padding: 25px;
-  border-radius: 5px;
-}
-
-.welcome_card .mat-icon {
-  color: var(--base-icon-color);
-}
-
-.mat-menu-item:hover {
-  background-color: var(--base-color-03) !important;
-}
-
-.slim{
-  padding: 6px 25px 6px 25px !important;
 }
 
 .earth_planet {
