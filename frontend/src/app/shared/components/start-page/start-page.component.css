@@ -10,15 +10,6 @@ h1 {
   font-size: 33px;
 }
 
-a {
-  color: var(--mhcs-link);
-  text-decoration: none;
-}
-
-.link-alt {
-  color: var(--opposite-color-02);
-}
-
 .welcome_logo {
   max-width: 150px !important;
   max-height: 100% !important;
@@ -29,11 +20,16 @@ a {
   opacity: 1;
 }
 
+.welcome_cards {
+  max-width: 720px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+}
+
 .welcome_card {
-  float: left;
-  width: 35%;
-  margin-left: 10%;
-  margin-top: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 14px;
   z-index: 1;
   color: var(--opposite-color-01);
   background-color: var(--base-color-03);
@@ -51,13 +47,8 @@ a {
   background-color: var(--base-color-03) !important;
 }
 
-ul {
-  padding-left: 12px !important;
-}
-
 .slim{
   padding: 6px 25px 6px 25px !important;
-  margin-left: 3% !important;
 }
 
 .earth_planet {
