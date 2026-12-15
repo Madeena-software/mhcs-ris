@@ -12,7 +12,8 @@ const currentLang   = require('../../main.languages')(mainSettings.language);   
 
 //Define Schema:
 const Schema = new mongoose.Schema({
-    fk_branch:      { type: mongoose.ObjectId, required: true },
+    fk_organization:{ type: mongoose.ObjectId },
+    fk_branch:      { type: mongoose.ObjectId },
     fk_modality:    { type: mongoose.ObjectId, required: true },
     fk_equipments:  { type: [mongoose.ObjectId], required: true },
     name:           { type: String, required: true },
@@ -35,14 +36,21 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = [];
+const AllowedUnsetValues = ['fk_branch'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
 // VALIDATION RULES (EXPRESS-VALIDATOR):
 //--------------------------------------------------------------------------------------------------------------------//
 const Validator = [
+    body('fk_organization')
+        .optional()
+        .trim()
+        .isMongoId()
+        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_organization" (ObjectId).'),
+
     body('fk_branch')
+        .optional()
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_branch" (ObjectId).'),

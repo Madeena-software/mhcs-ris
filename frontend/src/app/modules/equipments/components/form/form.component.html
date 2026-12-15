@@ -2,15 +2,21 @@
   <div fxLayout="row" fxLayoutAlign="start start">
 
     <div class="input-wrapper divider"> <!-- start fxLayout wrapper -->
-      <h4>{{ 'EQUIPMENTS.FORM.BRANCH_LABEL' | i18n }}</h4>
       <mat-form-field appearance="fill" class="large">
+        <mat-label>{{ 'COMMON.ORGANIZATION_LABEL' | i18n }}</mat-label>
+        <mat-select formControlName="fk_organization" (selectionChange)="onChangeOrganization()">
+          <mat-option *ngFor="let organization of availableOrganizations" [value]="organization._id">
+            {{ organization.short_name }} ({{ organization.name }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="organizationBranches.length" appearance="fill" class="large">
         <mat-label>{{ 'EQUIPMENTS.FORM.BRANCH_PLACEHOLDER' | i18n }}</mat-label>
-        <mat-select formControlName="fk_branch" placeholder="{{ 'EQUIPMENTS.FORM.BRANCH_SELECT' | i18n }}">
-          <div *ngFor="let currentBranch of availableBranches">
-            <div *ngFor="let currentOrganization of availableOrganizations">
-              <mat-option *ngIf="currentBranch.fk_organization == currentOrganization._id" value="{{ currentBranch._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ({{ currentBranch.name }})</mat-option>
-            </div>
-          </div>
+        <mat-select formControlName="fk_branch">
+          <mat-option *ngFor="let branch of organizationBranches" [value]="branch._id" [disabled]="form_action !== 'update' && !branch.status">
+            {{ branch.short_name }} ({{ branch.name }})
+          </mat-option>
         </mat-select>
       </mat-form-field>
 

@@ -1099,38 +1099,11 @@ export class SharedFunctionsService {
         break;
 
       case 'service':
-        //Initialize fk_branch:
-        let fk_branch = '';
-
-        const obsDomain = this.findRxJS('services', { 'filter[_id]': domain, 'proj[fk_branch]': 1 }).pipe(
-          //Check first result (find service):
-          map((res: any) => {
-            //Check operation status:
-            if(res.success === true){
-              fk_branch = res.data[0].fk_branch;
-            }
-
-            //Return response:
-            return res;
-          }),
-
-          //Filter that only success cases continue:
-          filter((res: any) => res.success === true),
-
-          //Search branch to obtain fk_organization (Return observable):
-          mergeMap(() => this.findRxJS('branches', { 'filter[_id]': fk_branch, 'proj[fk_organization]': 1 })),
-        );
-
-        //Observe content (Subscribe):
-        obsDomain.subscribe({
-          next: (res) => {
-            if(res.success === true){
-              //Execute callback:
-              callback(res.data[0].fk_organization);
-            }
+        this.find('services', { 'filter[_id]': domain, 'proj[fk_organization]': 1 }, (res) => {
+          if(res.success && res.data?.[0]?.fk_organization){
+            callback(res.data[0].fk_organization);
           }
         });
-
         break;
     }
   }

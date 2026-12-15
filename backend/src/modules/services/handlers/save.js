@@ -8,11 +8,19 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 
 //Import Module Services:
 const moduleServices = require('../../modules.services');
+const resolveMasterOwner = require('../../master-owner');
 
 module.exports = async (req, res, currentSchema, operation) => {
+    let owner;
+    try {
+        owner = await resolveMasterOwner(req, res, currentSchema, operation, moduleServices);
+    } catch (err) {
+        return mainServices.sendError(res, currentLang.db.query_error, err);
+    }
+    if(!owner){ return; }
+
     //Set referenced elements (FKs - Check existence):
-    let referencedElements = [];
-    if(req.body.fk_branch){ referencedElements.push([ req.body.fk_branch, 'branches' ]); }
+    let referencedElements = [[owner.organization, 'organizations']];
     if(req.body.fk_modality){ referencedElements.push([ req.body.fk_modality, 'modalities' ]); }
 
     //Set referenced elements (FKs - Check existence) [Arrays case]:

@@ -2,6 +2,13 @@
 
 Updated: 2026-12-15 UTC
 
+## Service and equipment ownership
+
+- Both master forms require a hospital. A hospital with branches also requires
+  a branch, while a hospital without branches owns the records directly.
+  Existing records derive their hospital from the branch. Organization-only
+  scheduling requires the dependent scheduling changes.
+
 ## Appointment requests
 
 - The request form requires a performing organization and accepts an optional

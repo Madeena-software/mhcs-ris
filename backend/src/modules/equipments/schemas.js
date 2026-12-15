@@ -13,7 +13,8 @@ const currentLang   = require('../../main.languages')(mainSettings.language);   
 //Define Schema:
 const Schema = new mongoose.Schema({
     fk_modalities:  { type: [mongoose.ObjectId], required: true },
-    fk_branch:      { type: mongoose.ObjectId, required: true },
+    fk_organization:{ type: mongoose.ObjectId },
+    fk_branch:      { type: mongoose.ObjectId },
     name:           { type: String, required: true },
     serial_number:  { type: String },
     AET:            { type: String },
@@ -32,7 +33,7 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = ['serial_number', 'AET'];
+const AllowedUnsetValues = ['fk_branch', 'serial_number', 'AET'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
@@ -48,7 +49,14 @@ const Validator = [
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_modalities.*" (ObjectId).'),
 
+    body('fk_organization')
+        .optional()
+        .trim()
+        .isMongoId()
+        .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_organization" (ObjectId).'),
+
     body('fk_branch')
+        .optional()
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "fk_branch" (ObjectId).'),

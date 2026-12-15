@@ -2,15 +2,22 @@
   <div fxLayout="row" fxLayoutAlign="start start">
 
     <div class="input-wrapper divider"> <!-- start fxLayout wrapper -->
-      <h4>{{ 'SERVICES.FORM.BRANCH_H4' | i18n }}</h4>
       <mat-form-field appearance="fill" class="large">
-        <mat-label>{{ 'SERVICES.FORM.BRANCH_LABEL' | i18n }}</mat-label>
-        <input #inputBranch type="text" matInput formControlName="fk_branch_input" (keyup)="filterBranches($event)" [matAutocomplete]="autoBranch" placeholder="{{ 'SERVICES.FORM.BRANCH_PLACEHOLDER' | i18n }}">
-        <mat-autocomplete #autoBranch="matAutocomplete">
-          <mat-option (onSelectionChange)="selectBranch(currentBranch)" *ngFor="let currentBranch of filteredBranches" [value]="getBranchLabel(currentBranch)">
-            <span [innerHTML]="getBranchLabel(currentBranch) | highlighter : inputBranch.value"></span>
+        <mat-label>{{ 'COMMON.ORGANIZATION_LABEL' | i18n }}</mat-label>
+        <mat-select formControlName="fk_organization" (selectionChange)="onChangeOrganization()">
+          <mat-option *ngFor="let organization of availableOrganizations" [value]="organization._id">
+            {{ organization.short_name }} ({{ organization.name }})
           </mat-option>
-        </mat-autocomplete>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="organizationBranches.length" appearance="fill" class="large">
+        <mat-label>{{ 'SERVICES.FORM.BRANCH_LABEL' | i18n }}</mat-label>
+        <mat-select formControlName="fk_branch" (selectionChange)="onChangeBranch()">
+          <mat-option *ngFor="let branch of organizationBranches" [value]="branch._id" [disabled]="form_action !== 'update' && !branch.status">
+            {{ branch.short_name }} ({{ branch.name }})
+          </mat-option>
+        </mat-select>
       </mat-form-field>
 
       <h4>{{ 'SERVICES.FORM.NAME_H4' | i18n }}</h4>

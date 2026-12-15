@@ -18,11 +18,10 @@ import { I18nService } from '@shared/services/i18n.service';                    
 export class FormComponent implements OnInit {
   //Set references objects:
   public availableOrganizations: any;
-  public availableBranches: any;
+  public availableBranches: any[] | undefined;
+  public organizationBranches: any[] = [];
   public availableModalities: any;
 
-  //Filtered list used by the branch matAutocomplete:
-  public filteredBranches: any[] = [];
   public availableEquipments: any;
 
   //Initialize selected modalities array:
@@ -67,8 +66,8 @@ export class FormComponent implements OnInit {
 
     //Set Reactive Form (First time):
     this.setReactiveForm({
-      fk_branch       : [ '', [Validators.required] ],
-      fk_branch_input : [ '' ], //Visible text input for branch matAutocomplete.
+      fk_organization : ['', Validators.required],
+      fk_branch       : [''],
       name            : [ '', [Validators.required] ],
       fk_equipments   : new FormControl({ value: '', disabled: true }, Validators.required),
       fk_modality     : new FormControl({ value: '', disabled: true }, Validators.required),
@@ -98,24 +97,21 @@ export class FormComponent implements OnInit {
 
           //Check operation status:
           if(res.success === true){
-            //Find references (disabled inputs):
-            this.onChangeBranch(false, res.data[0]);
-
             //Send data to the form:
             this.setReactiveForm({
-              fk_branch       : res.data[0].fk_branch,
-              fk_branch_input : [ '' ],
-              fk_modality     : res.data[0].fk_modality,
+              fk_organization : [res.data[0].fk_organization || '', Validators.required],
+              fk_branch       : [res.data[0].fk_branch || ''],
+              fk_modality     : [res.data[0].fk_modality || '', Validators.required],
               name            : res.data[0].name,
-              fk_equipments   : new FormControl({ value: [] }, Validators.required),
+              fk_equipments   : [[], Validators.required],
               status          : [ `${res.data[0].status}` ] //Use back tip notation to convert string
             });
 
             //Send data to FormControl elements (Arrays - Mat-Select Multiple):
             this.form.controls['fk_equipments'].setValue(res.data[0].fk_equipments);
 
-            //Set visible branch text (matAutocomplete):
-            this.setBranchInput();
+            this.refreshOrganizationBranches();
+            this.findEquipment(res.data[0]);
 
             //Get property keys with values:
             this.keysWithValues = this.sharedFunctions.getKeys(this.form.value, false, true);
@@ -130,37 +126,35 @@ export class FormComponent implements OnInit {
     }
   }
 
-  onChangeBranch(event: any, updateData: any = false): void {
-    //Initialize fk_branch:
-    let fk_branch = '';
+  onChangeOrganization(): void{
+    this.form.get('fk_branch')?.setValue('');
+    this.refreshOrganizationBranches();
+    this.onChangeBranch();
+  }
 
-    //Check update data case:
-    if(updateData == false){
-      fk_branch = event.value;
-    } else {
-      fk_branch = updateData.fk_branch;
-    }
+  onChangeBranch(): void{
+    this.resetEquipmentsAndModality();
+    this.findEquipment();
+  }
 
-    //Find equipments for selected branch:
-    const paramsEquipments = {
+  findEquipment(updateData?: any): void{
+    const organization = this.form.get('fk_organization')?.value;
+    const branch = this.form.get('fk_branch')?.value;
+    if(!organization || (!branch && (!this.availableBranches || this.organizationBranches.length))){ return; }
+
+    const params = {
       'filter[status]': true,
-      'filter[fk_branch]': fk_branch
+      'filter[fk_organization]': organization,
+      ...(branch ? { 'filter[fk_branch]': branch } : {})
     };
 
-    //Set available equipments:
-    this.sharedFunctions.find('equipments', paramsEquipments, (resEquipments) => {
-      //Check data:
-      if(resEquipments.data){
-        //Set available equipments:
-        this.availableEquipments = resEquipments.data;
+    this.sharedFunctions.find('equipments', params, (res) => {
+      if(this.form.get('fk_organization')?.value !== organization || this.form.get('fk_branch')?.value !== branch){ return; }
+      if(res.data){
+        this.availableEquipments = branch ? res.data : res.data.filter((equipment: any) => !equipment.fk_branch);
+        this.form.get('fk_equipments')?.enable();
 
-        //Enable equipments input:
-        this.form.controls['fk_equipments'].enable();
-
-        //Find modalities (only in update case):
-        if(updateData){
-          this.findModalities(updateData);
-        }
+        if(updateData){ this.findModalities(updateData); }
       }
     });
   }
@@ -186,38 +180,41 @@ export class FormComponent implements OnInit {
   }
 
   onChangeEquipment(): void {
-    //Check selected modalities:
-    if(this.selectedModalities.length > 0){
-      //Find corresponding modalities:
-      let paramsModalities: any = {};
-      if(this.selectedModalities.length == 1){
-        paramsModalities = { 'filter[and][_id]' : this.selectedModalities };
-      } else {
-        paramsModalities = { 'filter[in][_id]' : this.selectedModalities };
-      }
-
-      //Find modalities:
-      this.sharedFunctions.find('modalities', paramsModalities, (resModalities) => {
-        //Check data:
-        if(resModalities.data){
-          //Set available modalities:
-          this.availableModalities = resModalities.data;
-
-          //Enable modality input:
-          this.form.controls['fk_modality'].enable();
-        }
-      });
+    const selectedModalities = this.selectedModalities;
+    if(selectedModalities.length === 0){
+      this.availableModalities = [];
+      this.form.get('fk_modality')?.setValue('');
+      this.form.get('fk_modality')?.disable();
+      return;
     }
+
+    //Find corresponding modalities:
+    let paramsModalities: any = {};
+    if(this.selectedModalities.length == 1){
+      paramsModalities = { 'filter[and][_id]' : this.selectedModalities };
+    } else {
+      paramsModalities = { 'filter[in][_id]' : this.selectedModalities };
+    }
+
+    //Find modalities:
+    this.sharedFunctions.find('modalities', paramsModalities, (resModalities) => {
+      if(this.selectedModalities !== selectedModalities){ return; }
+      //Check data:
+      if(resModalities.data){
+        //Set available modalities:
+        this.availableModalities = resModalities.data;
+
+        //Enable modality input:
+        this.form.controls['fk_modality'].enable();
+      }
+    });
   }
 
   onSubmit(){
     //Validate fields:
-    if(this.form.valid){
+    if(this.availableBranches && this.form.valid && this.form.get('fk_modality')?.enabled && this.form.get('fk_equipments')?.enabled){
       //Data normalization - Booleans types (mat-option cases):
       if(typeof this.form.value.status != "boolean"){ this.form.value.status = this.form.value.status.toLowerCase() == 'true' ? true : false; }
-
-      //Remove visible matAutocomplete text (Blocked attribute by the backend):
-      delete this.form.value.fk_branch_input;
 
       //Save data:
       this.sharedFunctions.save(this.form_action, this.sharedProp.element, this._id, this.form.value, this.keysWithValues, (res) => {
@@ -250,50 +247,26 @@ export class FormComponent implements OnInit {
     //Find organizations:
     this.sharedFunctions.find('organizations', params, (res) => {
       this.availableOrganizations = res.data;
-
-      //Refresh visible branch text (Labels depend on organizations):
-      this.setBranchInput();
     });
 
-    //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
+    //Include inactive branches when deciding whether a branch is required.
+    this.sharedFunctions.find('branches', {}, (res) => {
       this.availableBranches = res.data;
-      this.filteredBranches = res.data || [];
-
-      //Set visible branch text (Update case, if the form data arrived first):
-      this.setBranchInput();
+      this.refreshOrganizationBranches();
+      if(this.form_action === 'update' && !this.form.get('fk_branch')?.value){
+        this.findEquipment({ fk_equipments: this.form.get('fk_equipments')?.value });
+      } else if(this.form_action === 'insert'){
+        this.findEquipment();
+      }
     });
   }
 
-  //--------------------------------------------------------------------------------------------------------------------//
-  // FILTER BRANCHES (matAutocomplete):
-  //--------------------------------------------------------------------------------------------------------------------//
-  getBranchLabel(currentBranch: any): string{
-    //Guard against missing item:
-    if(!currentBranch){ return ''; }
-
-    const currentOrganization = (this.availableOrganizations || []).find((currentOrg: any) => currentOrg._id == currentBranch.fk_organization);
-    return `${currentOrganization ? currentOrganization.short_name + ' ► ' : ''}${currentBranch.short_name} (${currentBranch.name})`;
-  }
-
-  filterBranches(event: any){
-    //Set filter value and to upper case:
-    const filterValue = event.srcElement.value.toUpperCase();
-
-    //Filter branches by their built label:
-    this.filteredBranches = (this.availableBranches || []).filter((currentBranch: any) => this.getBranchLabel(currentBranch).toUpperCase().includes(filterValue));
-  }
-
-  selectBranch(currentBranch: any){
-    //Set hidden ObjectId control (Sent to the backend) and visible input text (matAutocomplete):
-    this.form.get('fk_branch')?.setValue(currentBranch._id);
-    this.form.get('fk_branch_input')?.setValue(this.getBranchLabel(currentBranch));
-
-    //Reset equipments and modality (They depend on the selected branch):
-    this.resetEquipmentsAndModality();
-
-    //Find equipments for selected branch:
-    this.onChangeBranch({ value: currentBranch._id });
+  refreshOrganizationBranches(): void{
+    const organization = this.form.get('fk_organization')?.value;
+    this.organizationBranches = (this.availableBranches || []).filter(branch => branch.fk_organization === organization);
+    const branchControl = this.form.get('fk_branch');
+    branchControl?.setValidators(this.organizationBranches.length ? Validators.required : null);
+    branchControl?.updateValueAndValidity();
   }
 
   resetEquipmentsAndModality(){
@@ -301,21 +274,14 @@ export class FormComponent implements OnInit {
     this.selectedEquipments = {};
     this.selectedModalities = [];
     this.availableModalities = [];
+    this.availableEquipments = [];
+    this.form.get('fk_equipments')?.disable();
 
     //Clear values and disable modality input until new equipments are selected:
     this.form.get('fk_equipments')?.setValue([]);
     this.form.get('fk_modality')?.setValue('');
     this.form.get('fk_modality')?.disable();
   }
-
-  setBranchInput(){
-    //Find the selected branch and set the visible input text:
-    const selectedBranch = (this.availableBranches || []).find((currentBranch: any) => currentBranch._id == this.form.value.fk_branch);
-    if(selectedBranch){
-      this.form.get('fk_branch_input')?.setValue(this.getBranchLabel(selectedBranch));
-    }
-  }
-  //--------------------------------------------------------------------------------------------------------------------//
 
   //Find modalities only update case:
   async findModalities(updateData: any){

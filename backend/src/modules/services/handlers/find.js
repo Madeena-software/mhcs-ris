@@ -37,10 +37,15 @@ module.exports = async (req, res, currentSchema) => {
             as: 'branch',
         }},
 
+        //Resolve the owner for new records and legacy records with only a branch.
+        { $addFields: {
+            fk_organization: { $ifNull: ['$fk_organization', { $arrayElemAt: ['$branch.fk_organization', 0] }] }
+        }},
+
         //Organizations lookup:
         { $lookup: {
             from: 'organizations',
-            localField: 'branch.fk_organization',
+            localField: 'fk_organization',
             foreignField: '_id',
             as: 'organization',
         }},

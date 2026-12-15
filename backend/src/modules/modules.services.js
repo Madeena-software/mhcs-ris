@@ -1169,6 +1169,8 @@ async function checkReferences(_id, schemaName, ForeignKeys, res){
 
         case 'organizations':
             affectedCollections.push('branches');
+            affectedCollections.push('services');
+            affectedCollections.push('equipments');
             affectedCollections.push('slots');
             affectedCollections.push('procedures');
             affectedCollections.push('procedure_categories');
@@ -2126,6 +2128,7 @@ function adjustDataTypes(filter, schemaName, asPrefix = ''){
             filter = adjustCondition(filter, (filter) => {
                 if(filter[asPrefix + '_id'] != undefined){ filter[asPrefix + '_id'] = new mongoose.Types.ObjectId(filter[asPrefix + '_id']); };
                 if(filter[asPrefix + 'fk_branch'] != undefined){ filter[asPrefix + 'fk_branch'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_branch']); };
+                if(filter[asPrefix + 'fk_organization'] != undefined){ filter[asPrefix + 'fk_organization'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_organization']); };
                 if(filter[asPrefix + 'fk_modality'] != undefined){ filter[asPrefix + 'fk_modality'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_modality']); };
                 if(filter[asPrefix + 'fk_equipments'] != undefined){ filter[asPrefix + 'fk_equipments'] = filter[asPrefix + 'fk_equipments'][0] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_equipments']); }
                 if(filter[asPrefix + 'status'] != undefined){ filter[asPrefix + 'status'] = mainServices.stringToBoolean(filter[asPrefix + 'status']); };
@@ -2146,6 +2149,7 @@ function adjustDataTypes(filter, schemaName, asPrefix = ''){
                 if(filter[asPrefix + '_id'] != undefined){ filter[asPrefix + '_id'] = new mongoose.Types.ObjectId(filter[asPrefix + '_id']); };
                 if(filter[asPrefix + 'fk_modalities'] != undefined){ filter[asPrefix + 'fk_modalities'] = filter[asPrefix + 'fk_modalities'][0] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_modalities']); }
                 if(filter[asPrefix + 'fk_branch'] != undefined){ filter[asPrefix + 'fk_branch'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_branch']); };
+                if(filter[asPrefix + 'fk_organization'] != undefined){ filter[asPrefix + 'fk_organization'] = new mongoose.Types.ObjectId(filter[asPrefix + 'fk_organization']); };
                 if(filter[asPrefix + 'status'] != undefined){ filter[asPrefix + 'status'] = mainServices.stringToBoolean(filter[asPrefix + 'status']); };
                 return filter;
             });
@@ -2942,6 +2946,12 @@ async function addDomainCondition(req, res, domainType, completeDomain){
     const schema    = req.baseUrl.slice(1);   //Slice to remove '/' (first character).
     const method    = req.path.slice(1);      //Slice to remove '/' (first character).
 
+    // A service without a branch cannot inherit access to branch-scoped records.
+    if(domainType === 'services' && !completeDomain.branch &&
+        !['organizations', 'services', 'equipments'].includes(schema)){
+        return false;
+    }
+
     //Initializate operation result:
     let operationResult = true;
 
@@ -3052,7 +3062,7 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             //Switch by domain type: 
                             if(domainType == 'organizations'){
                                 //Add domain condition:
-                                req.query.filter.and['branch.fk_organization'] = domain;
+                                req.query.filter.and['fk_organization'] = domain;
 
                             } else if(domainType == 'branches'){
                                 //Add domain condition:
@@ -3067,7 +3077,7 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             //Switch by domain type: 
                             if(domainType == 'organizations'){
                                 //Add domain condition:
-                                req.query.filter['branch.fk_organization'] = domain;
+                                req.query.filter['fk_organization'] = domain;
 
                             } else if(domainType == 'branches'){
                                 //Add domain condition:
@@ -3081,6 +3091,7 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                         break;
 
                     case 'equipments':
+                        if(domainType !== 'organizations' && !completeDomain.branch && !completeDomain.organization){ return false; }
                         //Check whether it has operator or not:
                         if(haveOperator){
                             //Add AND operator in case only this OR operator (Prevent: Cannot set properties of undefined):
@@ -3089,22 +3100,24 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                             //Switch by domain type: 
                             if(domainType == 'organizations'){
                                 //Add domain condition:
-                                req.query.filter.and['branch.fk_organization'] = domain;
+                                req.query.filter.and['fk_organization'] = domain;
 
                             } else if(domainType == 'branches' || domainType == 'services'){
                                 //Add domain condition:
-                                req.query.filter.and['fk_branch'] = completeDomain.branch;
+                                req.query.filter.and['fk_branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter.and['fk_organization'] = completeDomain.organization; }
                             }
                             
                         } else {
                             //Switch by domain type: 
                             if(domainType == 'organizations'){
                                 //Add domain condition:
-                                req.query.filter['branch.fk_organization'] = domain;
+                                req.query.filter['fk_organization'] = domain;
 
                             } else if(domainType == 'branches' || domainType == 'services'){
                                 //Add domain condition:
-                                req.query.filter['fk_branch'] = completeDomain.branch;
+                                req.query.filter['fk_branch'] = completeDomain.branch ?? null;
+                                if(!completeDomain.branch){ req.query.filter['fk_organization'] = completeDomain.organization; }
                             }
                         }
                         break;
@@ -4746,12 +4759,16 @@ async function getCompleteDomain(domain, type){
             completeDomain['service'] = new mongoose.Types.ObjectId(domain);
 
             //Find domain service to obtain fk_branch://Search in Branches:
-            await services.Model.findById(domain, { fk_branch: 1 })
+            await services.Model.findById(domain, { fk_branch: 1, fk_organization: 1 })
             .exec()
             .then(async (service_data) => {
 
                 //Check if have results:
                 if(service_data){
+                    if(service_data.fk_organization){
+                        completeDomain['organization'] = service_data.fk_organization;
+                    }
+                    if(!service_data.fk_branch){ return; }
 
                     //Set branch _id with fk_branch as ObjectId type:
                     completeDomain['branch'] = new mongoose.Types.ObjectId(service_data.fk_branch);

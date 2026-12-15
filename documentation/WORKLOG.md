@@ -216,3 +216,9 @@
 - Verification: Angular template compilation and locale structure checks passed. Focused checks using Angular forms passed for required organization, create without a branch, existing branch selection, branch removal, and switching organizations. The existing update middleware and handler produced the expected whole-object update with a database stub. No live database was used.
 - Browser verification: The development build passed (`e1e7ef09e0deb10f`). Chromium with a local API fixture verified opening an existing branch, clearing and reopening the request, organization-specific filtering, switching organizations, submitting with a branch, requiring the organization, and creating without a branch.
 - Limit: The production build was interrupted before completion. `git diff --check` passed.
+
+## 2026-12-15 UTC — Hospital ownership in service and equipment master data
+
+- Model: Not available.
+- Change: Required hospital ownership on both forms, required a matching branch when the hospital has any branches, and supported direct hospital ownership without a branch record. Existing records still resolve their hospital through their branch. Indonesian settings and related labels use “Organisasi/Rumah Sakit”.
+- Verification: Angular template compilation, locale validation, JavaScript syntax, form assertions, ownership checks with model stubs, and `git diff --check` passed. Live integration and the dependent organization-only scheduling changes are separate.

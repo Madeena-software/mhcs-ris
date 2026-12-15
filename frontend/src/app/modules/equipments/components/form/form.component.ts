@@ -18,7 +18,8 @@ import { I18nService } from '@shared/services/i18n.service';                    
 export class FormComponent implements OnInit {
   //Set references objects:
   public availableOrganizations: any;
-  public availableBranches: any;
+  public availableBranches: any[] | undefined;
+  public organizationBranches: any[] = [];
   public availableModalities: any;
 
   //Define Formgroup (Reactive form handling):
@@ -59,7 +60,8 @@ export class FormComponent implements OnInit {
 
     //Set Reactive Form (First time):
     this.setReactiveForm({
-      fk_branch     : ['', [Validators.required]],
+      fk_organization : ['', Validators.required],
+      fk_branch       : [''],
       fk_modalities : new FormControl({ value: [] }, Validators.required),
       name          : ['', [Validators.required]],
       serial_number : [''],
@@ -92,7 +94,8 @@ export class FormComponent implements OnInit {
           if(res.success === true){
             //Send data to the form:
             this.setReactiveForm({
-              fk_branch     : res.data[0].fk_branch,
+              fk_organization : [res.data[0].fk_organization || '', Validators.required],
+              fk_branch       : [res.data[0].fk_branch || ''],
               fk_modalities : new FormControl({ value: [] }, Validators.required),
               name          : res.data[0].name,
               serial_number : res.data[0].serial_number,
@@ -102,6 +105,8 @@ export class FormComponent implements OnInit {
 
             //Send data to FormControl elements (Arrays - Mat-Select Multiple):
             this.form.controls['fk_modalities'].setValue(res.data[0].fk_modalities);
+
+            this.refreshOrganizationBranches();
 
             //Get property keys with values:
             this.keysWithValues = this.sharedFunctions.getKeys(this.form.value, false, true);
@@ -118,7 +123,7 @@ export class FormComponent implements OnInit {
 
   onSubmit(){
     //Validate fields:
-    if(this.form.valid){
+    if(this.availableBranches && this.form.valid){
       //Data normalization - Booleans types (mat-option cases):
       if(typeof this.form.value.status != "boolean"){ this.form.value.status = this.form.value.status.toLowerCase() == 'true' ? true : false; }
 
@@ -155,15 +160,29 @@ export class FormComponent implements OnInit {
       this.availableOrganizations = res.data;
     });
 
-    //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
+    //Include inactive branches when deciding whether a branch is required.
+    this.sharedFunctions.find('branches', {}, (res) => {
       this.availableBranches = res.data;
+      this.refreshOrganizationBranches();
     });
 
     //Find modalities:
     this.sharedFunctions.find('modalities', params, (res) => {
       this.availableModalities = res.data;
     });
+  }
+
+  onChangeOrganization(): void{
+    this.form.get('fk_branch')?.setValue('');
+    this.refreshOrganizationBranches();
+  }
+
+  refreshOrganizationBranches(): void{
+    const organization = this.form.get('fk_organization')?.value;
+    this.organizationBranches = (this.availableBranches || []).filter(branch => branch.fk_organization === organization);
+    const branchControl = this.form.get('fk_branch');
+    branchControl?.setValidators(this.organizationBranches.length ? Validators.required : null);
+    branchControl?.updateValueAndValidity();
   }
 
 }
