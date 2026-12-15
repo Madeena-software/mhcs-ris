@@ -1,5 +1,6 @@
 ---
 title: Update default RIS branding to MHCS
+version: 1.1
 status: validated-published
 ---
 
@@ -22,8 +23,9 @@ paired with the product name MHCS rendered as text.
 
 The Figma guideline specifies blue `#1375C0`, cyan `#00D7F8`, black
 `#101010`, white, Sora ExtraBold for headings, IBM Plex Sans Medium for
-subheadings and Inter for body copy. The in-app MHCS lockup uses the approved Figma icon and retains the existing
-application layout and theme support.
+subheadings and Inter for body copy. The owner requested these colors and
+fonts throughout both existing application themes. The in-app MHCS lockup
+uses the approved Figma icon.
 
 ## Scope
 
@@ -31,8 +33,12 @@ application layout and theme support.
   authorization screens, toolbar, welcome page, footer and browser tab.
 - Update translated product labels and appointment and report email subjects
   that still show the old default brand.
-- Apply the Madeena palette to branded elements integrated with the existing
-  application theme.
+- Apply Madeena colors to light and dark surfaces, navigation and Angular
+  Material primary and accent controls. Preserve clinical status colors and
+  their distinctions, existing theme selection and radiology dark-mode behavior.
+- Use Sora ExtraBold for main headings, IBM Plex Sans Medium for subheadings,
+  and Inter for body and controls. Bundle licensed font assets locally, with
+  glyph fallback for supported languages the fonts do not cover.
 - Preserve organization-specific names and logos through the existing
   white-label settings. Preserve upstream attribution and technical contracts
   for APIs, stored data, package and container identifiers, and operations.
@@ -40,19 +46,24 @@ application layout and theme support.
 ## Acceptance and verification
 
 - Default screens show MHCS with approved locally bundled Figma assets and
-  readable branding in supported themes.
+  readable branding in supported themes. Light and dark themes use the Madeena
+  palette and typography, including Material controls and dialogs.
 - Organization-specific branding still takes precedence wherever it does today.
 - Browser title and icon show the approved branding. Localized labels and email
   subjects use MHCS across supported locale dictionaries.
 - Run the frontend build, locale dictionary validation and `git diff --check`.
-  Inspect the rendered sign-in, toolbar and welcome page, including organization
-  overrides when suitable local data is available. Report any unverified cases.
+  Inspect the rendered sign-in, toolbar and welcome page in both themes. Check
+  effective Material colors, local font loading and organization overrides using
+  suitable local data. Report any unverified cases.
 
 ## Publication and stop conditions
 
 The owner confirmed the mark and explicitly authorized the local
-task-publication commit on 2026-12-15. Verify the baseline and resolve the
-exact task revision before implementing.
+task-publication commit on 2026-12-15. The same delivery objective now includes
+application colors and fonts at the owner’s request. The earlier revision
+`cb74a823f9a1bffbf13bef6b8fd4a3b60541f162` governed existing branding edits.
+The same implementation baseline applies. Resolve this revision before
+continuing the expanded implementation.
 Return to planning if the approved asset is unavailable or the branding requires
 changes to organization behavior. Implementation is scoped to working-tree edits
 and local verification. Commit of implementation, push and deployment require
