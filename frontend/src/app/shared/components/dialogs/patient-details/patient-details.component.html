@@ -67,7 +67,7 @@
 
   <div class="clear"></div>
 
-  <div class="current-wrap">
+  <div class="current-wrap" *ngIf="data.patient.email">
     <!-- email -->
     <div class="current-info">
       <small>{{ 'DIALOGS.PATIENT_DETAILS.EMAIL' | i18n }}</small><br/>

@@ -36,7 +36,7 @@ const subSchemaPatient = new mongoose.Schema({
     birth_date:         { type: Date, required: true },
     gender:             { type: Number, required: true },
     phone_numbers:      { type: [String] },
-    email:              { type: String, match: /.+\@.+\..+/ },  // Required only in sirius web module.
+    email:              { type: String, match: /.+\@.+\..+/, set: (v) => (v === '' ? undefined : v) },  // Optional (nullable/omitted when blank).
 },
 { _id : false });
 
@@ -88,7 +88,7 @@ const ForeignKeys = {
 };
 
 //Register allowed unset values:
-const AllowedUnsetValues = ['annotations'];
+const AllowedUnsetValues = ['annotations', 'extra'];
 //--------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------------------------------------------------------------------//
@@ -194,7 +194,7 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.phone_numbers.*" (min: 3, max: 20 [chars]).'),
 
     body('patient.email')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isEmail()
         .withMessage(currentLang.ris.schema_validator.isEmail + ' | "patient.email".')
@@ -265,26 +265,26 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "extra.study_id" (min: 1, max: 60 [chars]).'),
 
     body('extra.physician_id')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 1, max: 60 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "extra.physician_id" (min: 1, max: 60 [chars]).'),
 
     body('extra.physician_name')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 1, max: 60 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "extra.physician_name" (min: 1, max: 60 [chars]).')
         .toUpperCase(),
 
     body('extra.physician_prof_id')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 1, max: 60 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "extra.physician_prof_id" (min: 1, max: 60 [chars]).'),
 
     body('extra.physician_contact')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 1, max: 60 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "extra.physician_contact" (min: 1, max: 60 [chars]).'),

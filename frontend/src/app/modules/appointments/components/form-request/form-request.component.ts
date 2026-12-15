@@ -108,14 +108,14 @@ export class FormRequestComponent implements OnInit {
         birth_date        : [ patient.birth_date ? new Date(patient.birth_date.split('T')[0].replace(/-/g, '/')) : '', [Validators.required] ],
         gender            : [ (patient.gender !== undefined && patient.gender !== null) ? `${patient.gender}` : '', [Validators.required] ],
         'phone_numbers[0]': [ (patient.phone_numbers && patient.phone_numbers[0]) || '', [Validators.required] ],
-        email             : [ patient.email || '', [Validators.required] ]
+        email             : [ patient.email || '', [Validators.email] ]
       }),
 
       //Extra data (Physician):
       extra: this.formBuilder.group({
-        physician_id      : [ extra.physician_id || '', [Validators.required] ],
-        physician_name    : [ extra.physician_name || '', [Validators.required] ],
-        physician_contact : [ extra.physician_contact || '', [Validators.required] ]
+        physician_id      : [ extra.physician_id || '' ],
+        physician_name    : [ extra.physician_name || '' ],
+        physician_contact : [ extra.physician_contact || '' ]
       })
     };
   }
@@ -362,11 +362,13 @@ export class FormRequestComponent implements OnInit {
 
   //Check if the entered email already belongs to a registered person/patient (Same duplicate-check pattern as users/form and appointments/set-patient):
   onSetEmail(): void{
+    const enteredEmail = typeof this.form.value.patient.email === 'string' ? this.form.value.patient.email.trim() : '';
+
     //Check the email field is not empty:
-    if(this.form.value.patient.email != ''){
+    if(enteredEmail != ''){
       //Set user params:
       const user_params = {
-        'filter[email]'   : this.form.value.patient.email,
+        'filter[email]'   : enteredEmail,
         'proj[password]'  : 0
       };
 
@@ -512,12 +514,18 @@ export class FormRequestComponent implements OnInit {
 
       //Data normalization - Remove empty optional nested fields (Prevent validator errors on empty strings):
       ['doc_country_code', 'name_02', 'surname_02', 'email'].forEach((key) => {
-        if(saveData.patient[key] == ''){ delete saveData.patient[key]; }
+        if(typeof saveData.patient[key] === 'string'){ saveData.patient[key] = saveData.patient[key].trim(); }
+        if(!saveData.patient[key]){ delete saveData.patient[key]; }
       });
 
       ['physician_id', 'physician_name', 'physician_contact'].forEach((key) => {
-        if(saveData.extra[key] == ''){ delete saveData.extra[key]; }
+        if(typeof saveData.extra[key] === 'string'){ saveData.extra[key] = saveData.extra[key].trim(); }
+        if(!saveData.extra[key]){ delete saveData.extra[key]; }
       });
+
+      if(Object.keys(saveData.extra).length === 0){
+        saveData.extra = '';
+      }
 
       if(saveData.imaging.branch == ''){ delete saveData.imaging.branch; }
 

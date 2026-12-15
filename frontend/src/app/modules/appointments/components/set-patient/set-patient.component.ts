@@ -124,7 +124,7 @@ export class SetPatientComponent implements OnInit {
       user: this.formBuilder.group({
         'password'          : [ '', [Validators.required]],
         'password_repeat'   : [ '', [Validators.required]],
-        'email'             : [ '', [Validators.required]],
+        'email'             : [ '', [Validators.email]],
         'email_alt'         : [ '', [Validators.email]],
         'status'            : [ 'true', []],
 
@@ -370,11 +370,13 @@ export class SetPatientComponent implements OnInit {
   }
 
   onSetEmail(){
+    const enteredEmail = typeof this.form.value.user.email === 'string' ? this.form.value.user.email.trim() : '';
+
     //Check the email field is not empty:
-    if(this.form.value.user.email != ''){
+    if(enteredEmail != ''){
       //Set user params:
       const user_params = {
-        'filter[email]'   : this.form.value.user.email,
+        'filter[email]'   : enteredEmail,
         'proj[password]'  : 0
       };
 
@@ -425,6 +427,10 @@ export class SetPatientComponent implements OnInit {
                     //Set operations
                     this.personOperation = 'update';
                     this.userOperation = 'update';
+
+                    //Get property keys with values:
+                    this.personKeysWithValues = this.sharedFunctions.getKeys(this.form.value.person, false, true);
+                    this.userKeysWithValues = this.sharedFunctions.getKeys(this.form.value.user, false, true);
 
                   } else {
                     //Clear email input and focus on this:
@@ -502,6 +508,7 @@ export class SetPatientComponent implements OnInit {
     this.form.get('user.status')?.setValue('true');
     this.form.get('user.password')?.setValue('');
     this.form.get('user.password_repeat')?.setValue('');
+    this.form.get('user.email')?.setValue('');
     this.form.get('user.email_alt')?.setValue('');
   }
 
@@ -534,6 +541,10 @@ export class SetPatientComponent implements OnInit {
         //Create save object to preserve data types in form.value (Clone objects with spread operator):
         let personSaveData = { ...this.form.value.person };
         let userSaveData = { ...this.form.value.user} ;
+
+        //Trim optional email fields so whitespace-only values are omitted/unset cleanly:
+        if(typeof userSaveData.email === 'string'){ userSaveData.email = userSaveData.email.trim(); }
+        if(typeof userSaveData.email_alt === 'string'){ userSaveData.email_alt = userSaveData.email_alt.trim(); }
 
         //Data normalization - Booleans types (mat-option cases):
         if(typeof userSaveData.status != "boolean"){ userSaveData.status = userSaveData.status.toLowerCase() == 'true' ? true : false; }
@@ -691,27 +702,16 @@ export class SetPatientComponent implements OnInit {
             
             this.form.get('person.birth_date')?.setValue(new Date(this.sharedProp.current_appointment_request.patient.birth_date.split('T')[0].replace(/-/g, '/')));
             
-            //Patient email -> Specified only in Sirius Web Module:
-            this.form.get('user.email')?.setValue(this.sharedProp.current_appointment_request.patient.email);
-            //Check email in DB:
-            this.onSetEmail();
+            //Patient email (optional):
+            if(this.sharedProp.current_appointment_request.patient.email){
+              this.form.get('user.email')?.setValue(this.sharedProp.current_appointment_request.patient.email);
+              //Check email in DB:
+              this.onSetEmail();
+            }
           }
         });
       }
     }
-  }
-
-  setDefaultEmail(use_prefix: boolean = true){
-    let prefix = '';
-
-    //Check and set prefix:
-    if(use_prefix){
-      prefix = this.form.value.person.doc_country_code + '.' + this.form.value.person.doc_type + '.';
-    }
-
-    //Set default no email value:
-    const defaultEmail = prefix + this.form.value.person.document + '@' + this.sharedProp.userLogged.permissions[0].description.replaceAll(" ", "") + '.com';
-    this.form.get('user.email')?.setValue(defaultEmail);
   }
 
   async anonymizeUser(){
@@ -741,9 +741,6 @@ export class SetPatientComponent implements OnInit {
 
       //Set anonymized phone (Any value: Fibonacci secuence):
       this.form.get('person.phone_numbers[0]')?.setValue('01123581321');
-
-      //Set default email with anonymized document:
-      this.setDefaultEmail(false);
     });
   }
 

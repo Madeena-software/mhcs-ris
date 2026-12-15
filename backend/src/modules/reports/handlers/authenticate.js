@@ -125,23 +125,30 @@ module.exports = async (req, res, currentSchema) => {
                                                             type    : 'reports'
                                                         }
 
-                                                        //Set patient alternative email (sent as cc), if defined:
+                                                        //Set patient email recipients (primary email and optional cc):
+                                                        let patient_email = reportResult.report_complete_data.patient.email;
                                                         let patient_email_alt = undefined;
-                                                        if(reportResult.report_complete_data.patient.email_alt !== undefined && reportResult.report_complete_data.patient.email_alt !== ''){
-                                                            patient_email_alt = reportResult.report_complete_data.patient.email_alt;
+                                                        if(reportResult.report_complete_data.patient.email_alt !== undefined && reportResult.report_complete_data.patient.email_alt !== null && reportResult.report_complete_data.patient.email_alt !== ''){
+                                                            if(patient_email !== undefined && patient_email !== null && patient_email !== ''){
+                                                                patient_email_alt = reportResult.report_complete_data.patient.email_alt;
+                                                            } else {
+                                                                patient_email = reportResult.report_complete_data.patient.email_alt;
+                                                            }
                                                         }
 
-                                                        //Send authenticated report by email:
-                                                        await mailServices.sendEmail(
-                                                            req, res,
-                                                            log_element,
-                                                            reportResult.report_complete_data.patient.email,
-                                                            reportResult.report_complete_data.appointment.imaging.organization.name + ' - ' + messages.report_subject,
-                                                            body_message,
-                                                            attachments,
-                                                            false,
-                                                            patient_email_alt
-                                                        );
+                                                        //Send authenticated report by email only when a recipient email is available:
+                                                        if(patient_email !== undefined && patient_email !== null && patient_email !== ''){
+                                                            await mailServices.sendEmail(
+                                                                req, res,
+                                                                log_element,
+                                                                patient_email,
+                                                                reportResult.report_complete_data.appointment.imaging.organization.name + ' - ' + messages.report_subject,
+                                                                body_message,
+                                                                attachments,
+                                                                false,
+                                                                patient_email_alt
+                                                            );
+                                                        }
                                                         
                                                         //Set log element:
                                                         const element = {

@@ -279,27 +279,36 @@ export class PdfService {
                   if(res.data[0].patient.email_alt !== undefined && res.data[0].patient.email_alt !== null && res.data[0].patient.email_alt !== ''){
                     email_alt_destination = res.data[0].patient.email_alt;
                   }
+
+                  //If primary email is absent, fall back to alternative email as sole recipient:
+                  if((email_destination == undefined || email_destination == null || email_destination == '') && email_alt_destination){
+                    email_destination = email_alt_destination;
+                    email_alt_destination = undefined;
+                  }
                 }
 
-                //Get the PDF Document as base64 data:
-                pdfDocument.getBase64((base64Document: any) => {
-                  //Set mail options:
-                  const mailOptions = {
-                    to        : email_destination,
-                    email_alt : email_alt_destination,
-                    subject   : res.data[0].imaging.organization.name + ' - ' + this.i18n.instant('PDF.APPOINTMENT.EMAIL_SUBJECT'),
-                    message   : body_message,
-                    filename  : this.i18n.instant('PDF.APPOINTMENT.DOWNLOAD_FILENAME'),
-                    base64    : base64Document,
+                //Skip automatic email delivery when no recipient email is available:
+                if(email_destination !== undefined && email_destination !== null && email_destination !== ''){
+                  //Get the PDF Document as base64 data:
+                  pdfDocument.getBase64((base64Document: any) => {
+                    //Set mail options:
+                    const mailOptions = {
+                      to        : email_destination,
+                      email_alt : email_alt_destination,
+                      subject   : res.data[0].imaging.organization.name + ' - ' + this.i18n.instant('PDF.APPOINTMENT.EMAIL_SUBJECT'),
+                      message   : body_message,
+                      filename  : this.i18n.instant('PDF.APPOINTMENT.DOWNLOAD_FILENAME'),
+                      base64    : base64Document,
 
-                    //Log info (Not deductible from backend):
-                    element_id    : res.data[0]._id,
-                    element_type  : 'appointments'
-                  };
+                      //Log info (Not deductible from backend):
+                      element_id    : res.data[0]._id,
+                      element_type  : 'appointments'
+                    };
 
-                  //Send email:
-                  this.sendMail(mailOptions, open_document);
-                });
+                    //Send email:
+                    this.sendMail(mailOptions, open_document);
+                  });
+                }
               }
             },
             error: res => {
@@ -391,24 +400,27 @@ export class PdfService {
 
                     //Set mail destination:
                     if(email_destination == undefined || email_destination == null || email_destination == ''){
-                      email_destination = res.data[0].patient.email;
+                      email_destination = res.data[0].patient.email || res.data[0].patient.email_alt;
                     }
 
-                    //Set mail options:
-                    const mailOptions = {
-                      to            : email_destination,
-                      subject       : res.data[0].appointment.imaging.organization.name + ' - ' + this.i18n.instant('PDF.REPORT.EMAIL_SUBJECT'),
-                      message       : body_message,
-                      filename      : this.i18n.instant('PDF.REPORT.EMAIL_FILENAME'),
-                      base64        : res.data[0].authenticated.base64_report,
+                    //Skip automatic email delivery when no recipient email is available:
+                    if(email_destination !== undefined && email_destination !== null && email_destination !== ''){
+                      //Set mail options:
+                      const mailOptions = {
+                        to            : email_destination,
+                        subject       : res.data[0].appointment.imaging.organization.name + ' - ' + this.i18n.instant('PDF.REPORT.EMAIL_SUBJECT'),
+                        message       : body_message,
+                        filename      : this.i18n.instant('PDF.REPORT.EMAIL_FILENAME'),
+                        base64        : res.data[0].authenticated.base64_report,
 
-                      //Log info (Not deductible from backend):
-                      element_id    : res.data[0]._id,
-                      element_type  : 'reports'
-                    };
+                        //Log info (Not deductible from backend):
+                        element_id    : res.data[0]._id,
+                        element_type  : 'reports'
+                      };
 
-                    //Send email:
-                    this.sendMail(mailOptions, open_document);
+                      //Send email:
+                      this.sendMail(mailOptions, open_document);
+                    }
                   }
 
                 } else {

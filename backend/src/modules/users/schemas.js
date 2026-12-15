@@ -44,8 +44,8 @@ const preSchema = new mongoose.Schema({
     fk_person:          { type: mongoose.ObjectId },    // Human user
     username:           { type: String },               // Machine user
     password:           { type: String, required: true },
-    email:              { type: String, match: /.+\@.+\..+/ },  // Required only in frontend (Human user).
-    email_alt:          { type: String, match: /.+\@.+\..+/ },  // Alternative email (optional, used as additional recipient on automatic notifications).
+    email:              { type: String, match: /.+\@.+\..+/, set: (v) => (v === '' ? undefined : v) },  // Optional (nullable/omitted when blank).
+    email_alt:          { type: String, match: /.+\@.+\..+/, set: (v) => (v === '' ? undefined : v) },  // Alternative email (optional, used as additional recipient on automatic notifications).
     permissions:        { type: [subSchemaPermissions], required: true },
     professional:       { type: subSchemaProfessional },
     settings:           { type: subSchemaSettings },
@@ -96,7 +96,7 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isPassword),
 
     body('email')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isEmail()
         .withMessage(currentLang.ris.schema_validator.isEmail + ' | "email".')
@@ -104,7 +104,7 @@ const Validator = [
         .toLowerCase(),
 
     body('email_alt')
-        .optional()
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isEmail()
         .withMessage(currentLang.ris.schema_validator.isEmail + ' | "email_alt".')

@@ -37,14 +37,14 @@ export class MailDeliveryComponent implements OnInit {
   ) {
     //Set Reactive Form (First time):
     this.setReactiveForm({
-      email : ['', [Validators.required]]
+      email : ['', [Validators.required, Validators.email]]
     });
   }
 
   ngOnInit(): void {
     //Send data to the form:
     this.setReactiveForm({
-      email : [this.data.patient.email, [Validators.required]]
+      email : [this.data?.patient?.email || '', [Validators.required, Validators.email]]
     });
   }
 
