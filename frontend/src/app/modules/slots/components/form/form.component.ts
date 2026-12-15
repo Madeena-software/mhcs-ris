@@ -17,15 +17,9 @@ import { I18nService } from '@shared/services/i18n.service';                    
 })
 export class FormComponent implements OnInit {
   //Set references objects:
-  public availableOrganizations: any;
-  public availableBranches: any;
   public availableServices: any;
   public availableModalities: any;
   public availableEquipments: any;
-
-  //Initialize selected elements:
-  private selectedBranch: string = '';
-  private selectedEquipments: string[] = [];
 
   //Min and max dates:
   public minDate: Date;
@@ -120,10 +114,11 @@ export class FormComponent implements OnInit {
             });
 
             //Send data to FormControl elements:
-            this.form.controls['domain'].setValue(res.data[0].domain.organization + '.' + res.data[0].domain.branch + '.' + res.data[0].domain.service);
-            this.setBranch(res.data[0].branch._id, res.data[0].service.fk_equipments);  //Necessary to obtain information for fk_equipment input.
-            this.onChangeService();                                                     //Necessary to obtain information for fk_equipment input.
-            this.form.controls['fk_equipment'].setValue(res.data[0].fk_equipment);
+            const slot = res.data[0];
+            const domain = slot.domain;
+            this.form.get('domain')?.setValue([domain.organization, domain.branch || '', domain.service].join('.'));
+            this.findEquipment(slot.service.fk_equipments, domain.organization, domain.branch);
+            this.form.get('fk_equipment')?.setValue(slot.fk_equipment);
 
             //Get property keys with values:
             this.keysWithValues = this.sharedFunctions.getKeys(this.form.value, false, true);
@@ -138,73 +133,44 @@ export class FormComponent implements OnInit {
     }
   }
 
-  setBranch(fk_branch: string, fk_equipments: any = false): void {
-    //Clear selected equipments:
-    this.selectedEquipments = [];
+  onChangeService(domain: string): void{
+    this.availableEquipments = [];
+    this.form.get('fk_equipment')?.setValue('');
+    this.form.get('fk_equipment')?.disable();
 
-    //Set selected elements:
-    this.selectedBranch = fk_branch;
-
-    //Check fk_equipments:
-    if(fk_equipments){
-      if(fk_equipments.length == 1){
-        this.selectedEquipments.push(fk_equipments[0]);
-      } else {
-        this.selectedEquipments = fk_equipments;
-      }
-    } else {
-      //Disable equipments input:
-      this.form.controls['fk_equipment'].disable();
-
-      //Clear input:
-      this.form.controls['fk_equipment'].setValue([]);
-
-      //Send message:
-      this.sharedFunctions.sendMessage(this.i18n.instant('SLOTS.FORM.WARNING_NO_EQUIPMENT'));
-    }
-
+    const [organization, branch, serviceId] = domain.split('.');
+    const service = this.availableServices.find((item: any) => item._id === serviceId);
+    if(service){ this.findEquipment(service.fk_equipments, organization, branch); }
   }
 
-  onChangeService(): void {
-    //Check selected equipments:
-    if(this.selectedEquipments.length != 0){
-      //Initialize params:
-      let paramsEquipments = {};
+  findEquipment(equipmentIds: string[], organization: string, branch?: string): void{
+    if(!equipmentIds?.length){ return; }
 
-      //Check number of selected equiipments:
-      if(this.selectedEquipments.length == 1){
-        paramsEquipments = {
-          'filter[_id]' : this.selectedEquipments[0]
-        };
-      } else {
-        paramsEquipments = {
-          'filter[and][status]': true,
-          'filter[and][fk_branch]': this.selectedBranch,
-          'filter[in][_id]' : this.selectedEquipments
-        };
-      }
+    const selectedDomain = this.form.get('domain')?.value;
+    const params = {
+      'filter[and][fk_organization]': organization,
+      ...(equipmentIds.length > 1 ? { 'filter[and][status]': true } : {}),
+      ...(branch ? { 'filter[and][fk_branch]': branch } : {}),
+      ...(equipmentIds.length === 1
+        ? { 'filter[and][_id]': equipmentIds[0] }
+        : { 'filter[in][_id]': equipmentIds })
+    };
 
-      //Set available equipments:
-      this.sharedFunctions.find('equipments', paramsEquipments, (resEquipments) => {
-        //Check data:
-        if(resEquipments.data.length > 0){
-          this.availableEquipments = resEquipments.data;
-
-          //Enable equipments input:
-          this.form.controls['fk_equipment'].enable();
-        }
-      });
-    }
+    this.sharedFunctions.find('equipments', params, (res) => {
+      if(this.form.get('domain')?.value !== selectedDomain || !res.data){ return; }
+      this.availableEquipments = branch ? res.data : res.data.filter((item: any) => !item.fk_branch);
+      if(this.availableEquipments.length){ this.form.get('fk_equipment')?.enable(); }
+    });
   }
 
   onSubmit(){
     //Validate fields:
-    if(this.form.valid){
+    if(this.form.valid && this.form.get('fk_equipment')?.enabled){
       //Data normalization - Domain:
       const domain = this.form.value.domain.split('.');
       this.form.value.domain = {
         organization  : domain[0],
-        branch        : domain[1],
+        ...(domain[1] ? { branch: domain[1] } : {}),
         service       : domain[2]
       }
 
@@ -245,16 +211,6 @@ export class FormComponent implements OnInit {
         params = {};
         break;
     }
-
-    //Find organizations:
-    this.sharedFunctions.find('organizations', params, (res) => {
-      this.availableOrganizations = res.data;
-    });
-
-    //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
-      this.availableBranches = res.data;
-    });
 
     //Find services:
     this.sharedFunctions.find('services', params, (res) => {

@@ -2,14 +2,14 @@
 <form class="form-element service-container" [formGroup]="form">
   <mat-form-field appearance="outline" class="medium">
     <mat-label>{{ 'CALENDAR.SERVICE' | i18n }}</mat-label>
-    <mat-select formControlName="domain" placeholder="{{ 'CALENDAR.SELECT_SERVICE' | i18n }}">
-      <div *ngFor="let currentService of availableServices">
-        <div *ngFor="let currentBranch of availableBranches">
-          <div *ngFor="let currentOrganization of availableOrganizations">
-            <mat-option (click)="onSetDomain(currentOrganization._id, currentBranch._id, currentService._id)" *ngIf="currentBranch.fk_organization == currentOrganization._id && currentService.fk_branch == currentBranch._id" value="{{ currentOrganization._id + '.' + currentBranch._id + '.' + currentService._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ► {{ currentService.name }}</mat-option>
-          </div>
-        </div>
-      </div>
+    <mat-select formControlName="domain" (selectionChange)="onSetDomain($event.value)" placeholder="{{ 'CALENDAR.SELECT_SERVICE' | i18n }}">
+      <ng-container *ngFor="let service of availableServices">
+        <mat-option *ngIf="service.organization?.status && (!service.fk_branch || service.branch?.status)"
+            [value]="service.fk_organization + '.' + (service.fk_branch || '') + '.' + service._id">
+          {{ service.organization.short_name }} ►
+          <ng-container *ngIf="service.branch">{{ service.branch.short_name }} ► </ng-container>{{ service.name }}
+        </mat-option>
+      </ng-container>
     </mat-select>
   </mat-form-field>
 </form>

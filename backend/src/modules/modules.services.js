@@ -2947,8 +2947,9 @@ async function addDomainCondition(req, res, domainType, completeDomain){
     const method    = req.path.slice(1);      //Slice to remove '/' (first character).
 
     // A service without a branch cannot inherit access to branch-scoped records.
-    if(domainType === 'services' && !completeDomain.branch &&
-        !['organizations', 'services', 'equipments'].includes(schema)){
+    const calendarRead = ['find', 'findOne'].includes(method) && ['appointments', 'appointments_drafts'].includes(schema);
+    if(domainType === 'services' && !completeDomain.branch && !calendarRead &&
+        !['organizations', 'services', 'equipments', 'slots'].includes(schema)){
         return false;
     }
 
@@ -3783,6 +3784,7 @@ async function addDomainCondition(req, res, domainType, completeDomain){
             // INSERT & UPDATE:
             //------------------------------------------------------------------------------------------------------------//
             // INSERT:
+            case 'batch/insert':
             case 'insert':
                 //Set restrictions according to schema [INSERT ONLY]:
                 switch(schema){
@@ -3857,7 +3859,9 @@ async function addDomainCondition(req, res, domainType, completeDomain){
 
                     case 'slots':
                         //Current cases to eval:
-                        if(domainType == 'organizations' && req.body.domain.organization !== domain){
+                        if(!req.body.domain){
+                            operationResult = false;
+                        } else if(domainType == 'organizations' && req.body.domain.organization !== domain){
                             operationResult = false; /* Operation rejected */
                         } else if(domainType == 'branches' && req.body.domain.branch !== domain){
                             operationResult = false; /* Operation rejected */
@@ -4174,6 +4178,14 @@ async function addDomainCondition(req, res, domainType, completeDomain){
                         break;
 
                     case 'slots':
+                        if(req.body.domain && (
+                            (domainType === 'organizations' && req.body.domain.organization !== domain) ||
+                            (domainType === 'branches' && req.body.domain.branch !== domain) ||
+                            (domainType === 'services' && req.body.domain.service !== domain)
+                        )){
+                            return false;
+                        }
+
                         //Get Domain Reference:
                         const referencedSlot = await getDomainReference(schema, req.body._id, { 'domain' : 1 });
 

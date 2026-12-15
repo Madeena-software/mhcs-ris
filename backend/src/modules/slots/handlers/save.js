@@ -8,13 +8,16 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 
 //Import Module Services:
 const moduleServices = require('../../modules.services');
+const validateOwner = require('./validate-owner');
 
 module.exports = async (req, res, currentSchema, operation) => {
+    if(!await validateOwner(req, res, currentSchema, operation)){ return; }
+
     //Set referenced elements (FKs - Check existence):
     let referencedElements = [];
-    if(req.body.domain.organization){ referencedElements.push([ req.body.domain.organization, 'organizations' ]); }
-    if(req.body.domain.branch){ referencedElements.push([ req.body.domain.branch, 'branches' ]); }
-    if(req.body.domain.service){ referencedElements.push([ req.body.domain.service, 'services' ]); }
+    if(req.body.domain?.organization){ referencedElements.push([ req.body.domain?.organization, 'organizations' ]); }
+    if(req.body.domain?.branch){ referencedElements.push([ req.body.domain?.branch, 'branches' ]); }
+    if(req.body.domain?.service){ referencedElements.push([ req.body.domain?.service, 'services' ]); }
     if(req.body.fk_equipment){ referencedElements.push([ req.body.fk_equipment, 'equipments' ]); }
     if(req.body.fk_procedure){ referencedElements.push([ req.body.fk_procedure, 'procedures' ]); } //Optional in schema
 

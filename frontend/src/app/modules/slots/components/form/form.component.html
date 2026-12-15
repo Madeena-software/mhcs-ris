@@ -5,14 +5,15 @@
       <h4>{{ 'SLOTS.FORM.SERVICE_H4' | i18n }}</h4>
       <mat-form-field appearance="fill" class="large">
         <mat-label>{{ 'SLOTS.FORM.SERVICE_LABEL' | i18n }}</mat-label>
-        <mat-select formControlName="domain" (closed)="onChangeService()" placeholder="{{ 'SLOTS.FORM.SERVICE_PLACEHOLDER' | i18n }}">
-          <div *ngFor="let currentService of availableServices">
-            <div *ngFor="let currentBranch of availableBranches">
-              <div *ngFor="let currentOrganization of availableOrganizations">
-                <mat-option (click)="setBranch(currentService.fk_branch, currentService.fk_equipments)" *ngIf="currentBranch.fk_organization == currentOrganization._id && currentService.fk_branch == currentBranch._id" value="{{ currentOrganization._id + '.' + currentBranch._id + '.' + currentService._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ► {{ currentService.name }}</mat-option>
-              </div>
-            </div>
-          </div>
+        <mat-select formControlName="domain" (selectionChange)="onChangeService($event.value)" placeholder="{{ 'SLOTS.FORM.SERVICE_PLACEHOLDER' | i18n }}">
+          <ng-container *ngFor="let service of availableServices">
+            <mat-option *ngIf="service.organization && (!service.fk_branch || service.branch) &&
+                (form_action === 'update' || (service.organization.status && (!service.branch || service.branch.status)))"
+                [value]="service.fk_organization + '.' + (service.fk_branch || '') + '.' + service._id">
+              {{ service.organization.short_name }} ►
+              <ng-container *ngIf="service.branch">{{ service.branch.short_name }} ► </ng-container>{{ service.name }}
+            </mat-option>
+          </ng-container>
         </mat-select>
       </mat-form-field>
 

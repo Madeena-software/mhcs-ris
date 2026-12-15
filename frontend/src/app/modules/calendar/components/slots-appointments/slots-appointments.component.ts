@@ -19,8 +19,6 @@ import allLocales from '@fullcalendar/core/locales-all';                        
 })
 export class SlotsAppointmentsComponent implements OnInit {
   //Set references objects:
-  public availableOrganizations: any;
-  public availableBranches: any;
   public availableServices: any;
 
   //Re-define method in component to use in HTML view:
@@ -219,11 +217,13 @@ export class SlotsAppointmentsComponent implements OnInit {
       let minDateString = this.minDate.getFullYear() + '-' + this.minDate.toLocaleString("es-AR", { month: "2-digit" }) + '-' + this.minDate.toLocaleString("es-AR", { day: "2-digit" }) + 'T00:00:00.000Z';
       const maxDateString = this.maxDate.getFullYear() + '-12-31T00:00:00.000Z'
 
+      const branch = this.sharedProp.current_imaging.branch?._id;
+
       //Set slots params (Background events):
       this.slotsParams = {
         //Filter:
         'filter[and][domain.organization]': this.sharedProp.current_imaging.organization._id,
-        'filter[and][domain.branch]': this.sharedProp.current_imaging.branch._id,
+        ...(branch ? { 'filter[and][domain.branch]': branch } : {}),
         'filter[and][domain.service]': this.sharedProp.current_imaging.service._id,
         'filter[and][start][$gte]': minDateString,
         'filter[and][end][$lte]': maxDateString,
@@ -241,7 +241,7 @@ export class SlotsAppointmentsComponent implements OnInit {
       this.appointmentsParams = {
         //Filter:
         'filter[and][imaging.organization._id]': this.sharedProp.current_imaging.organization._id,
-        'filter[and][imaging.branch._id]': this.sharedProp.current_imaging.branch._id,
+        ...(branch ? { 'filter[and][imaging.branch._id]': branch } : {}),
         'filter[and][imaging.service._id]': this.sharedProp.current_imaging.service._id,
         'filter[and][flow_state]': 'A01', //Coordinated appointments
         'filter[and][status]': true,
@@ -268,7 +268,7 @@ export class SlotsAppointmentsComponent implements OnInit {
       this.appointmentsDraftsParams = {
         //Filter:
         'filter[and][imaging.organization._id]': this.sharedProp.current_imaging.organization._id,
-        'filter[and][imaging.branch._id]': this.sharedProp.current_imaging.branch._id,
+        ...(branch ? { 'filter[and][imaging.branch._id]': branch } : {}),
         'filter[and][imaging.service._id]': this.sharedProp.current_imaging.service._id,
         'filter[and][start][$gte]': minDateString,
         'filter[and][end][$lte]': maxDateString,
@@ -500,12 +500,12 @@ export class SlotsAppointmentsComponent implements OnInit {
     }
   }
 
-  onSetDomain(organization_id: string, branch_id: string, service_id: string){
-    //Set current imaging with selected domain:
+  onSetDomain(domain: string){
+    const [organization, branch, service] = domain.split('.');
     this.sharedProp.current_imaging = {
-      'organization'  : { '_id' : organization_id },
-      'branch'        : { '_id' : branch_id },
-      'service'       : { '_id' : service_id }
+      organization : { _id: organization },
+      ...(branch ? { branch: { _id: branch } } : {}),
+      service      : { _id: service }
     };
 
     //Find slots:
@@ -515,16 +515,6 @@ export class SlotsAppointmentsComponent implements OnInit {
   findReferences(){
     //Set params:
     let params: any = { 'filter[status]': true };
-
-    //Find organizations:
-    this.sharedFunctions.find('organizations', params, (res) => {
-      this.availableOrganizations = res.data;
-    });
-
-    //Find branches:
-    this.sharedFunctions.find('branches', params, (res) => {
-      this.availableBranches = res.data;
-    });
 
     //Find services:
     this.sharedFunctions.find('services', params, (res) => {

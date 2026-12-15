@@ -13,7 +13,7 @@ const currentLang   = require('../../main.languages')(mainSettings.language);   
 //Define Domain Sub-Schema:
 const subSchemaDomain = new mongoose.Schema({
     organization:   { type: mongoose.ObjectId, required: true },
-    branch:         { type: mongoose.ObjectId, required: true },
+    branch:         { type: mongoose.ObjectId },
     service:        { type: mongoose.ObjectId, required: true },
 },
 { _id : false });
@@ -53,6 +53,7 @@ const Validator = [
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "domain.organization" (ObjectId).'),
     
     body('domain.branch')
+        .optional()
         .trim()
         .isMongoId()
         .withMessage(currentLang.ris.schema_validator.isMongoId + ' | "domain.branch" (ObjectId).'),

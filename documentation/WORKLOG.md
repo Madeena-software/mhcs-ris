@@ -222,3 +222,9 @@
 - Model: Not available.
 - Change: Required hospital ownership on both forms, required a matching branch when the hospital has any branches, and supported direct hospital ownership without a branch record. Existing records still resolve their hospital through their branch. Indonesian settings and related labels use “Organisasi/Rumah Sakit”.
 - Verification: Angular template compilation, locale validation, JavaScript syntax, form assertions, ownership checks with model stubs, and `git diff --check` passed. Live integration and the dependent organization-only scheduling changes are separate.
+
+## 2026-12-15 UTC — Hospital-owned slots and calendar
+
+- Model: Not available.
+- Change: Individual slots, batch slot creation, and the calendar use the service's hospital and optional branch. Slot writes check the selected service and equipment against that domain.
+- Verification: Angular template compilation and the development build (`b709a8c05910e7e3`) passed. Chromium with a local API fixture sent both hospital-owned and branch-owned slot payloads and the expected hospital calendar query. Backend assertions with model stubs covered both ownership paths, mismatches, and partial updates. JavaScript syntax and Git whitespace checks passed. No live database or CI was used.
