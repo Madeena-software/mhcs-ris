@@ -1,6 +1,8 @@
 //--------------------------------------------------------------------------------------------------------------------//
 // APPOINTMENTS SAVE HANDLER:
 //--------------------------------------------------------------------------------------------------------------------//
+const { validationResult } = require('express-validator');
+
 //Import app modules:
 const mainServices  = require('../../../main.services');                            // Main services
 const mainSettings  = mainServices.getFileSettings();                               // File settings (YAML)
@@ -98,9 +100,23 @@ module.exports = async (req, res, currentSchema, operation) => {
                         }
                     }
                     break;
-                case 'update':
+                case 'update': {
+                    // The shared update service checks errors against top-level fields only.
+                    if(req.validatedResult.set.current_address){
+                        const addressErrors = validationResult(req).array()
+                            .filter(({ param }) => param.startsWith('current_address.'))
+                            .map(({ msg }) => msg);
+                        if(addressErrors.length){
+                            return res.status(422).send({
+                                success: false,
+                                message: currentLang.db.validate_error,
+                                validate_errors: addressErrors
+                            });
+                        }
+                    }
                     await moduleServices.update(req, res, currentSchema, referencedElements);
                     break;
+                }
                 default:
                     res.status(500).send({ success: false, message: currentLang.db.not_allowed_save });
                     break;

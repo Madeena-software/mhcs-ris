@@ -96,6 +96,8 @@
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'PERFORMING.TAB_DETAILS.COUNTRY' | i18n }}</mat-label>
                   <mat-select formControlName="country" placeholder="{{ 'PERFORMING.TAB_DETAILS.SELECT_COUNTRY' | i18n }}">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
+                    <mat-option *ngIf="appointmentsService.addressOptionMissing(form.get('current_address.country')?.value, appointmentsService.allCountries)" [value]="form.get('current_address.country')?.value">{{ form.get('current_address.country')?.value }}</mat-option>
                     <div *ngFor="let currentCountry of appointmentsService.allCountries">
                       <mat-option (click)="appointmentsService.setCurrentStates(currentCountry.isoCode, form)" value="{{ currentCountry.name }}">{{ currentCountry.flag }} &nbsp; {{ currentCountry.name }}</mat-option>
                     </div>
@@ -120,6 +122,8 @@
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'PERFORMING.TAB_DETAILS.STATE' | i18n }}</mat-label>
                   <mat-select formControlName="state" placeholder="{{ 'PERFORMING.TAB_DETAILS.SELECT_STATE' | i18n }}">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
+                    <mat-option *ngIf="appointmentsService.addressOptionMissing(form.get('current_address.state')?.value, appointmentsService.currentStates, ' Department')" [value]="form.get('current_address.state')?.value">{{ form.get('current_address.state')?.value }}</mat-option>
                     <div *ngFor="let currentState of appointmentsService.currentStates">
                       <mat-option (click)="appointmentsService.setCurrentCities(currentState.countryCode, currentState.isoCode, form)" value="{{ currentState.name.replace(' Department', '') }}">{{ currentState.name.replace(' Department', '') }}</mat-option>
                     </div>
@@ -146,6 +150,8 @@
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'PERFORMING.TAB_DETAILS.CITY' | i18n }}</mat-label>
                   <mat-select formControlName="city" placeholder="{{ 'PERFORMING.TAB_DETAILS.SELECT_CITY' | i18n }}">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
+                    <mat-option *ngIf="appointmentsService.addressOptionMissing(form.get('current_address.city')?.value, appointmentsService.currentCities)" [value]="form.get('current_address.city')?.value">{{ form.get('current_address.city')?.value }}</mat-option>
                     <div *ngFor="let currentCity of appointmentsService.currentCities">
                       <mat-option value="{{ currentCity.name }}">{{ currentCity.name }}</mat-option>
                     </div>

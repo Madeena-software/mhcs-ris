@@ -153,11 +153,11 @@ export class TabDetailsComponent implements OnInit {
 
         //Current address fields:
         current_address: this.formBuilder.group({
-          country                 : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address.country), [Validators.required]],
-          state                   : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address.state), [Validators.required]],
-          city                    : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address.city), [Validators.required]],
-          neighborhood            : [ res.data[0].current_address.neighborhood, [Validators.required]],
-          address                 : [ res.data[0].current_address.address, [Validators.required]]
+          country                 : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address?.country ?? '') ],
+          state                   : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address?.state ?? '') ],
+          city                    : [ this.sharedFunctions.capitalizeFirstLetter(res.data[0].current_address?.city ?? '') ],
+          neighborhood            : [ res.data[0].current_address?.neighborhood ?? '' ],
+          address                 : [ res.data[0].current_address?.address ?? '' ]
         }),
 
         //Contrast fields:
@@ -292,11 +292,11 @@ export class TabDetailsComponent implements OnInit {
 
       //Current address fields:
       current_address: this.formBuilder.group({
-        country                 : [ this.sharedProp.mainSettings.appSettings.default_country_name, [Validators.required] ],
-        state                   : [ this.sharedProp.mainSettings.appSettings.default_state_name, [Validators.required] ],
-        city                    : [ this.sharedProp.mainSettings.appSettings.default_city_name, [Validators.required] ],
-        neighborhood            : [ '', [Validators.required] ],
-        address                 : [ '', [Validators.required] ],
+        country                 : [ this.sharedProp.mainSettings.appSettings.default_country_name ],
+        state                   : [ this.sharedProp.mainSettings.appSettings.default_state_name ],
+        city                    : [ this.sharedProp.mainSettings.appSettings.default_city_name ],
+        neighborhood            : [ '' ],
+        address                 : [ '' ],
       }),
 
       //Contrast fields:

@@ -28,6 +28,13 @@ Updated: 2026-12-16 UTC
   [the governing task](../.agents/tasks/optional-appointment-request-branch.md)
   at `4af88f2be26cf6253ee39afb595d695514dbc432`.
 
+## Appointment addresses
+
+- Booking starts with an empty address. Operators can save a partial address
+  and clear saved values from appointment and performing details. The
+  implementation awaits review under [the governing task](../.agents/tasks/optional-appointment-address.md)
+  at `46a9a99e33fbdaeba90fec5e489ea8215208a385`.
+
 ## DICOM viewer availability check
 
 - Local implementation awaits review under `.agents/tasks/wezen-viewer-timeout.md`

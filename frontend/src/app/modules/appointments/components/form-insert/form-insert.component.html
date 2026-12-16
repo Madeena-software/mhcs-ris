@@ -305,7 +305,8 @@
               <ng-template #thenBlockCountries>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.COUNTRY' | i18n }}</mat-label>
-                  <mat-select formControlName="country" placeholder="{{ 'USERS.FORM.PERSON_TAB.DOC_COUNTRY_PLACEHOLDER' | i18n }}">
+                  <mat-select formControlName="country" [placeholder]="sharedProp.mainSettings.appSettings.default_country_name || ('USERS.FORM.PERSON_TAB.DOC_COUNTRY_PLACEHOLDER' | i18n)">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
                     <div *ngFor="let currentCountry of appointmentsService.allCountries">
                       <mat-option (click)="appointmentsService.setCurrentStates(currentCountry.isoCode, form)" value="{{ currentCountry.name }}">{{ currentCountry.flag }} &nbsp; {{ currentCountry.name }}</mat-option>
                     </div>
@@ -316,7 +317,7 @@
               <ng-template #elseBlockCountries>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.COUNTRY' | i18n }}</mat-label>
-                  <input matInput type="text" formControlName="country" placeholder="{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.COUNTRY_PLACEHOLDER' | i18n }}">
+                  <input matInput type="text" formControlName="country" [placeholder]="sharedProp.mainSettings.appSettings.default_country_name || ('APPOINTMENTS.FORM_INSERT.ADDRESS.COUNTRY_PLACEHOLDER' | i18n)">
                 </mat-form-field>
               </ng-template>
             </div> <!-- end fxLayout wrapper -->
@@ -329,7 +330,8 @@
               <ng-template #thenBlockStates>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.STATE' | i18n }}</mat-label>
-                  <mat-select formControlName="state" placeholder="{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.STATE_PLACEHOLDER' | i18n }}">
+                  <mat-select formControlName="state" [placeholder]="sharedProp.mainSettings.appSettings.default_state_name || ('APPOINTMENTS.FORM_INSERT.ADDRESS.STATE_PLACEHOLDER' | i18n)">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
                     <div *ngFor="let currentState of appointmentsService.currentStates">
                       <mat-option (click)="appointmentsService.setCurrentCities(currentState.countryCode, currentState.isoCode, form)" value="{{ currentState.name.replace(' Department', '') }}">{{ currentState.name.replace(' Department', '') }}</mat-option>
                     </div>
@@ -340,7 +342,7 @@
               <ng-template #elseBlockStates>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.STATE' | i18n }}</mat-label>
-                  <input matInput type="text" formControlName="state" placeholder="{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.STATE_PLACEHOLDER' | i18n }}">
+                  <input matInput type="text" formControlName="state" [placeholder]="sharedProp.mainSettings.appSettings.default_state_name || ('APPOINTMENTS.FORM_INSERT.ADDRESS.STATE_PLACEHOLDER' | i18n)">
                 </mat-form-field>
               </ng-template>
             </div> <!-- end fxLayout wrapper -->
@@ -355,7 +357,8 @@
               <ng-template #thenBlockCities>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.CITY' | i18n }}</mat-label>
-                  <mat-select formControlName="city" placeholder="{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.CITY_PLACEHOLDER' | i18n }}">
+                  <mat-select formControlName="city" [placeholder]="sharedProp.mainSettings.appSettings.default_city_name || ('APPOINTMENTS.FORM_INSERT.ADDRESS.CITY_PLACEHOLDER' | i18n)">
+                    <mat-option>{{ 'COMMON.DELETE' | i18n }}</mat-option>
                     <div *ngFor="let currentCity of appointmentsService.currentCities">
                       <mat-option value="{{ currentCity.name }}">{{ currentCity.name }}</mat-option>
                     </div>
@@ -366,7 +369,7 @@
               <ng-template #elseBlockCities>
                 <mat-form-field appearance="fill" class="full">
                   <mat-label>{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.CITY' | i18n }}</mat-label>
-                  <input matInput type="text" formControlName="city" placeholder="{{ 'APPOINTMENTS.FORM_INSERT.ADDRESS.CITY_PLACEHOLDER' | i18n }}">
+                  <input matInput type="text" formControlName="city" [placeholder]="sharedProp.mainSettings.appSettings.default_city_name || ('APPOINTMENTS.FORM_INSERT.ADDRESS.CITY_PLACEHOLDER' | i18n)">
                 </mat-form-field>
               </ng-template>
             </div> <!-- end fxLayout wrapper -->

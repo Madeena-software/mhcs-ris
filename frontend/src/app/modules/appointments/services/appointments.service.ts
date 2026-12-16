@@ -51,11 +51,10 @@ export class AppointmentsService {
   // SET CURRENT STATES:
   //--------------------------------------------------------------------------------------------------------------------//
   setCurrentStates(country_isoCode: string, form: FormGroup){
-    //Set current states:
     this.currentStates = State.getStatesOfCountry(country_isoCode);
-
-    //Disable category input:
-    form.get('current_address.city')?.disable();
+    this.currentCities = [];
+    form.get('current_address.state')?.reset();
+    form.get('current_address.city')?.reset();
   }
   //--------------------------------------------------------------------------------------------------------------------//
 
@@ -64,11 +63,12 @@ export class AppointmentsService {
   // SET CURRENT CITIES:
   //--------------------------------------------------------------------------------------------------------------------//
   setCurrentCities(country_isoCode: string, state_isoCode: string, form: FormGroup){
-    //Set current cities:
     this.currentCities = City.getCitiesOfState(country_isoCode, state_isoCode);
+    form.get('current_address.city')?.reset();
+  }
 
-    //Disable category input:
-    form.get('current_address.city')?.enable();
+  addressOptionMissing(value: string, options: { name: string }[], suffix = ''): boolean {
+    return Boolean(value) && !options.some(option => (suffix ? option.name.replace(suffix, '') : option.name) === value);
   }
   //--------------------------------------------------------------------------------------------------------------------//
 
@@ -391,6 +391,15 @@ export class AppointmentsService {
       ...appointmentSaveData,
       ...form.value
     };
+
+    if(mergedValues.current_address){
+      const address = Object.fromEntries(
+        Object.entries(mergedValues.current_address)
+          .map(([field, value]) => [field, typeof value === 'string' ? value.trim() : ''])
+      );
+      this.sharedFunctions.cleanEmptyFields(operation, address);
+      mergedValues.current_address = Object.keys(address).length ? address : null;
+    }
 
     //Data normalization - Referring:
     mergedValues['referring'] = { organization: mergedValues.referring_organization };

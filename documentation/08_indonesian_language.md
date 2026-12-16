@@ -43,6 +43,8 @@ The Indonesian Docker defaults are country `360` / `ID` / Indonesia, document
 type `1` (KTP for Indonesia), blank province and city, and a WIB display offset.
 For a site-specific address default, set `SIRIUS_FRONTEND_DEFAULT_STATE_ISOCODE`,
 `SIRIUS_FRONTEND_DEFAULT_STATE_NAME`, and `SIRIUS_FRONTEND_DEFAULT_CITY_NAME`.
+The booking form uses these settings to suggest locations. It saves address
+fields only after the operator selects or enters a value.
 Set `SIRIUS_FRONTEND_DEFAULT_UTC` to `+0700` for WIB, `+0800` for WITA, or
 `+0900` for WIT where the app uses that display setting. FullCalendar still uses
 the browser's local time zone. Existing deployment variables take precedence,

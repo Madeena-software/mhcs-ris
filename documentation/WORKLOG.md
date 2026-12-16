@@ -1,5 +1,19 @@
 # Worklog
 
+## 2026-12-16 UTC — Optional appointment address
+
+- Model — Not available.
+- Governing task `46a9a99e33fbdaeba90fec5e489ea8215208a385` in
+  `.agents/tasks/optional-appointment-address.md`.
+- Booking saves blank or partial addresses, and appointment and performing
+  details can clear previously saved address values.
+- The Angular development build, focused backend fixture checks, Node
+  regressions, and Git whitespace checks passed. Chromium with a fixture API
+  verified blank and partial booking, partial and full address removal in
+  appointment edits, and saving performing details for a branch-backed
+  appointment without an address. Live MongoDB remains unverified.
+  Performing still has a pre-existing dependency on branch data.
+
 ## 2026-12-16 UTC — Optional surname for all people
 
 - Model — Not available.

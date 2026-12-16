@@ -130,11 +130,11 @@ export class FormInsertComponent implements OnInit {
 
       //Current address fields:
       current_address: this.formBuilder.group({
-        country                 : [ this.sharedProp.mainSettings.appSettings.default_country_name, [Validators.required] ],
-        state                   : [ this.sharedProp.mainSettings.appSettings.default_state_name, [Validators.required] ],
-        city                    : [ this.sharedProp.mainSettings.appSettings.default_city_name, [Validators.required] ],
-        neighborhood            : [ '', [Validators.required] ],
-        address                 : [ '', [Validators.required] ],
+        country                 : [ '' ],
+        state                   : [ '' ],
+        city                    : [ '' ],
+        neighborhood            : [ '' ],
+        address                 : [ '' ],
       }),
 
       //Contrast fields:
