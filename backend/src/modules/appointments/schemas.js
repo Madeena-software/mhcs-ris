@@ -10,6 +10,9 @@ const mainServices  = require('../../main.services');                           
 const mainSettings  = mainServices.getFileSettings();                           // File settings (YAML)
 const currentLang   = require('../../main.languages')(mainSettings.language);   // Language Module
 
+// DICOM UIDs are dot-separated integer components with no leading zeros.
+const studyIuidPattern = /^(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))+$/;
+
 //Define Imaging Sub-Schema:
 const subSchemaImaging = new mongoose.Schema({
     organization:   { type: mongoose.ObjectId, required: true },
@@ -142,8 +145,8 @@ const Schema = new mongoose.Schema({
     fk_procedure:           { type: mongoose.ObjectId, required: true },
     extra_procedures:       { type: [mongoose.ObjectId] },
     urgency:                { type: Boolean, required: true },
-    study_iuid:             { type: String, match: /^([0-9].([0-9]){2}.([0-9]){3}.[0-9].([0-9]){8}.([0-9]){5}.([0-9]){14})/gm },
-    accession_number:       { type: String, unique: true },     // Moment of creation of the study_iuid.
+    study_iuid:             { type: String, match: studyIuidPattern, maxlength: 64 },
+    accession_number:       { type: String, unique: true },     // Timestamp assigned when the appointment is created.
     accession_date:         { type: String },                   // Last shipment date to MWL.
     anamnesis:              { type: String },   
     indications:            { type: String },
