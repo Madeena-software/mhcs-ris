@@ -9,7 +9,7 @@
 }
 
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
 
 .other {
@@ -35,7 +35,7 @@
 }
 
 .primary-color{
-  background-color: var(--pink-intense-alt);
+  background-color: var(--mhcs-primary-fill);
   color: #fff;
 }
  
@@ -81,7 +81,7 @@
 }
 
 .current_item {
-  color: var(--pink);
+  color: var(--mhcs-link);
 }
 
 .mat-mini-fab {

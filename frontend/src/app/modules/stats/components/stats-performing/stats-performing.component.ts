@@ -48,8 +48,8 @@ export class StatsPerformingComponent implements OnInit {
 
   //Set Chart colors and color schemes:
   public gender_colors = [
-    { name: this.i18n.instant('STATS.MALE'), value: '#05a3ff87' },
-    { name: this.i18n.instant('STATS.FEMALE'), value: '#d53a9d87' },
+    { name: this.i18n.instant('STATS.MALE'), value: '#1375c0' },
+    { name: this.i18n.instant('STATS.FEMALE'), value: '#00b4d8' },
     { name: this.i18n.instant('STATS.OTHERS'), value: 'var(--green-highlighted)' },
   ];
 
@@ -60,8 +60,8 @@ export class StatsPerformingComponent implements OnInit {
     { name: this.i18n.instant('STATS.ACQUISITION'), value: '#607d8b87' },
     { name: this.i18n.instant('STATS.IMAGE_VERIFICATION'), value: '#607d8b87' },
     { name: this.i18n.instant('STATS.TO_REPORT'), value: '#607d8b87' },
-    { name: this.i18n.instant('STATS.DRAFT_REPORT'), value: '#d53a9cc9' },
-    { name: this.i18n.instant('STATS.SIGNED_REPORT'), value: '#733ad5a9' },
+    { name: this.i18n.instant('STATS.DRAFT_REPORT'), value: '#007a8f' },
+    { name: this.i18n.instant('STATS.SIGNED_REPORT'), value: '#1375c0' },
     { name: this.i18n.instant('STATS.FINISHED_WITH_REPORT'), value: 'var(--green-opaque)' },
     { name: this.i18n.instant('STATS.FINISHED_WITHOUT_REPORT'), value: 'var(--green-opaque)' },
     { name: this.i18n.instant('STATS.CANCELLED'), value: '#ff6e69d3' },
@@ -73,7 +73,7 @@ export class StatsPerformingComponent implements OnInit {
   ];
 
   public proceduresColorScheme: Color = { 
-    domain: ['#733ad5a9'], 
+    domain: ['#1375c0'],
     group: ScaleType.Ordinal, 
     selectable: true, 
     name: 'Procedures', 

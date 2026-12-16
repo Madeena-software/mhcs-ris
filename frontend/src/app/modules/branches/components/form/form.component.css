@@ -1,5 +1,6 @@
 .logo-button {
-    background-color: #733ad5b1;
+    background-color: var(--mhcs-primary-fill);
+    color: #fff;
 }
 
 .delete-logo {

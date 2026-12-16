@@ -9,7 +9,7 @@
 }
 
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
 
 .other {
@@ -35,7 +35,7 @@
 }
 
 .details-wrap {
-  background-color: #43466ea6;
+  background-color: var(--mhcs-surface-tint);
   min-height: 200px;
   padding-top: 5px;
 }
@@ -51,7 +51,7 @@ li {
 }
 
 .mat-expansion-panel {
-  background-color: #43466e73;
+  background-color: var(--base-color-05);
 }
 
 .report-underline {
@@ -64,12 +64,12 @@ li {
 }
 
 .sign-button {
-  background: var(--purple-opaque);
+  background: var(--mhcs-primary-fill);
   color: #ffffff;
 }
 
 .signatures-warn {
-  background-color: #733ad522;
+  background-color: var(--mhcs-surface-tint);
   border-radius: 5px;
 }
 
@@ -110,7 +110,7 @@ li {
   cursor: pointer;
   font-size: 13px;
   opacity: 0.75;
-  background-color: var(--pink);
+  background-color: var(--mhcs-secondary-fill);
   color: #fff;
   border-radius: 5px;
   padding-top: 14px;
@@ -153,7 +153,7 @@ li {
 }
 
 .current_item {
-  color: var(--pink);
+  color: var(--mhcs-link);
 }
 
 .iframe-container {

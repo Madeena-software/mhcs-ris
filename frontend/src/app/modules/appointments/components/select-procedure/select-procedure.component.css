@@ -5,7 +5,7 @@
 }
 
 .person-icon {
-  color: #383a53;
+  color: var(--soft-color-02);
   margin-left: -12.6%;
   font-size: 120px;
 }
@@ -15,7 +15,7 @@
 }
 
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
 
 .other {
@@ -55,7 +55,7 @@
 }
 
 .appointment_request {
-  background-color: #733ad54a;
+  background-color: var(--mhcs-surface-tint-strong);
   padding: 7px 7px 7px 14px;
   border-radius: 4px;
   border: 2px solid #05ff9f70;

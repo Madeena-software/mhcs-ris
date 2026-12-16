@@ -1,5 +1,5 @@
 .download-button {
-    background-color: var(--purple-opaque);
+    background-color: var(--mhcs-primary-fill);
     color: #ffffff;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
 
 .other {

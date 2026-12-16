@@ -46,8 +46,8 @@ export class StatsAppointmentsComponent implements OnInit {
 
   //Set Chart colors and color schemes:
   public gender_colors = [
-    { name: this.i18n.instant('STATS.MALE'), value: '#05a3ff87' },
-    { name: this.i18n.instant('STATS.FEMALE'), value: '#d53a9d87' },
+    { name: this.i18n.instant('STATS.MALE'), value: '#1375c0' },
+    { name: this.i18n.instant('STATS.FEMALE'), value: '#00b4d8' },
     { name: this.i18n.instant('STATS.OTHERS'), value: 'var(--green-highlighted)' },
   ];
 
@@ -67,7 +67,7 @@ export class StatsAppointmentsComponent implements OnInit {
   ];
 
   public proceduresColorScheme: Color = { 
-    domain: ['#733ad5a9'], 
+    domain: ['#1375c0'],
     group: ScaleType.Ordinal, 
     selectable: true, 
     name: 'Procedures', 

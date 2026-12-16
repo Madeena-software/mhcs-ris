@@ -26,7 +26,7 @@
 }
 
 .e3 {
-    background-color: var(--pink-alt);
+    background-color: var(--mhcs-accent-fill);
     color: #fff;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .e5 {
-    background-color: var(--purple);
+    background-color: var(--mhcs-primary-fill);
     color: #fff;
 }
 

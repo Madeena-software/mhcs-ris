@@ -1,5 +1,6 @@
 .file-button {
-    background-color: #733ad5b1;
+    background-color: var(--mhcs-primary-fill);
+    color: #fff;
 }
 
 .delete-file {
@@ -25,7 +26,7 @@
 }
 
 .disclaimer-wrap {
-    background-color: #43466ea6;
+    background-color: var(--mhcs-surface-tint);
     margin: 15px 15px 15px 0;
     padding: 5px;
     border-radius: 3px;

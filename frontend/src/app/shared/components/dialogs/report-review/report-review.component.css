@@ -6,7 +6,7 @@
 }
 
 .sign-button {
-    background: #733ad5a9;
+    background: var(--mhcs-primary-fill);
     color: #ffffff;
 }
 

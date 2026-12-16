@@ -3,7 +3,7 @@
 }
   
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
   
 .other {
@@ -32,8 +32,8 @@
 }
 
 .annotations-wrap {
-  background-color: #3d3f5182;
-  color: #fff;
+  background-color: var(--base-color-05);
+  color: var(--opposite-color-01);
   padding: 20px;
   border-radius: 6px;
 }

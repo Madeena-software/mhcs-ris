@@ -21,6 +21,13 @@
 .light-theme {
   --mhcs-link: #095c9b;
   --mhcs-secondary-fill: #006d80;
+  --mhcs-primary-fill: #1375c0;
+  --mhcs-primary-fill-alt: #0b5894;
+  --mhcs-accent-fill: #007a8f;
+  --mhcs-info-fill: #1d4f73;
+  --mhcs-accent-text: #007a8f;
+  --mhcs-surface-tint: rgba(19, 117, 192, 0.12);
+  --mhcs-surface-tint-strong: rgba(19, 117, 192, 0.18);
   /* global : */
   --base-color-01: var(--mhcs-white);
   --base-color-02: #eef5fa;
@@ -83,27 +90,16 @@
   --current-wrap-bg-color: var(--base-color-04);
   --report-control-bg-color: var(--base-color-05);
   --report-control-txt-color: #344959;
-  --report-control-txt-finished: #a581e0;
+  --report-control-txt-finished: #006d80;
   --petct-dose-mbq-bg-color: #188869;
   --petct-dose-mci-bg-color: #b55659;
-  --petct-recomended-dose-color: #eaeaef;
+  --petct-recomended-dose-color: var(--base-color-05);
   --settings-bg-color: var(--base-color-03);
   --settings-btn-bg-color: var(--base-color-04);
   --report-rewiew-bg-color: var(--base-color-04);
   --chart-bg-color: var(--base-color-03);
 
   /* theme colors: */
-  --pink: #d53a9d;
-  --pink-alt: #b03687ea;
-  --pink-intense: #e91e63;
-  --pink-intense-alt: #c2185bea;
-
-  --purple: #743ad5;
-  --purple-alt: #5933a1ea;
-  --purple-intense: #4f318fea;
-  --purple-opacity: #733ad597;
-  --purple-opaque: #6d4bac;
-
   --orange: #ff6f69;
   --orange-alt: #d96261ea;
   --orange-intense: #f44336;
@@ -111,8 +107,8 @@
 
   --gray: #607d8bea;
   --gray-alt: #455566ea;
-  --gray-opaque: #4e4e79ea;
-  --gray-opacity: #4e4e79d8;
+  --gray-opaque: #3a5469ea;
+  --gray-opacity: #3a5469d8;
   --gray-light: #b6b7c0;
   --gray-default: #424242ea;
     
@@ -130,6 +126,13 @@
 .dark-theme {
   --mhcs-link: #8ed0fa;
   --mhcs-secondary-fill: #11566c;
+  --mhcs-primary-fill: #1375c0;
+  --mhcs-primary-fill-alt: #0f65a8;
+  --mhcs-accent-fill: #0e7490;
+  --mhcs-info-fill: #1f5f8b;
+  --mhcs-accent-text: #00d7f8;
+  --mhcs-surface-tint: rgba(0, 215, 248, 0.12);
+  --mhcs-surface-tint-strong: rgba(19, 117, 192, 0.28);
   /* global : */
   --base-color-01: var(--mhcs-black);
   --base-color-02: #202b34;
@@ -192,27 +195,16 @@
   --current-wrap-bg-color: var(--base-color-02);
   --report-control-bg-color: var(--base-color-05);
   --report-control-txt-color: #fff;
-  --report-control-txt-finished: #c4acea;
+  --report-control-txt-finished: #00d7f8;
   --petct-dose-mbq-bg-color: #188869;
   --petct-dose-mci-bg-color: #b55659;
-  --petct-recomended-dose-color: #43466e79;
+  --petct-recomended-dose-color: rgba(19, 117, 192, 0.22);
   --settings-bg-color: var(--base-color-04);
   --settings-btn-bg-color: var(--base-color-03);
   --report-rewiew-bg-color: var(--base-color-03);
   --chart-bg-color: var(--base-color-03);
 
   /* theme colors: */
-  --pink: #d53a9d;
-  --pink-alt: #b03688;
-  --pink-intense: #e91e63;
-  --pink-intense-alt: #c2185b;
-
-  --purple: #743ad5;
-  --purple-alt: #5933a1;
-  --purple-intense: #4f318f;
-  --purple-opacity: #733ad597;
-  --purple-opaque: #6d4bac;
-
   --orange: #ff6f69;
   --orange-alt: #d96261;
   --orange-intense: #f44336;
@@ -220,8 +212,8 @@
 
   --gray: #607d8b;
   --gray-alt: #455566;
-  --gray-opaque: #4e4e79;
-  --gray-opacity: #4e4e79d8;
+  --gray-opaque: #365066;
+  --gray-opacity: #365066d8;
   --gray-light: #b6b7c0;
   --gray-default: #424242;
     
@@ -288,11 +280,11 @@ body {
 }
 
 .color-ok-alt{
-  color: var(--pink) !important;
+  color: var(--mhcs-link) !important;
 }
 
 .color-fail-alt{
-  color: var(--purple) !important;
+  color: var(--mhcs-accent-text) !important;
 }
 
 .underline-ok {
@@ -360,7 +352,8 @@ body {
 .badge-primary {
   cursor: pointer;
   padding: 2px 5px 2px 5px;
-  background-color: var(--pink-intense);
+  background-color: var(--mhcs-primary-fill);
+  color: #fff;
   border-radius: 3px;
   margin-top: 2px;
   margin-bottom: 2px;
@@ -398,7 +391,7 @@ body {
 .badge-alt {
   cursor: pointer;
   padding: 2px 5px 2px 5px;
-  background-color: var(--purple-intense);
+  background-color: var(--mhcs-info-fill);
   color: #fff;
   border-radius: 3px;
   margin-top: 2px;
@@ -419,7 +412,7 @@ mark {
 .label-info {
   font-size: 13px;
   opacity: 0.75;
-  background-color: var(--purple-alt);
+  background-color: var(--mhcs-info-fill);
   color: #fff;
   border-radius: 5px;
   padding-top: 4px;
@@ -473,7 +466,7 @@ mark {
 .label-alt {
   font-size: 13px;
   opacity: 0.75;
-  background-color: var(--pink);
+  background-color: var(--mhcs-primary-fill);
   color: #fff;
   border-radius: 5px;
   padding-top: 4px;
@@ -611,7 +604,7 @@ mark {
 }
 
 .AR05 {
-  background-color: var(--pink-alt);
+  background-color: var(--mhcs-primary-fill);
   color: #fff !important;
 }
 
@@ -633,12 +626,12 @@ mark {
 }
 
 .P07 {
-  background-color: var(--pink-alt);
+  background-color: var(--mhcs-accent-fill);
   color: #fff !important;
 }
 
 .P08 {
-  background-color: var(--purple-alt);
+  background-color: var(--mhcs-primary-fill-alt);
   color: #fff !important;
 }
 
@@ -702,7 +695,7 @@ mark {
 }
 
 .reporting-indicator.mat-primary {
-  color: var(--pink-intense-alt) !important;
+  color: var(--mhcs-link) !important;
 }
 
 /* Table Header color:

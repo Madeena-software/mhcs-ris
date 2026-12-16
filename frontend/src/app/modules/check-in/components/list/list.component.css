@@ -20,7 +20,7 @@
 }
 
 .female {
-  color: var(--pink);
+  color: var(--mhcs-accent-text);
 }
 
 .other {
@@ -54,7 +54,7 @@
   border-radius: 5px;
   font-weight: bold;
   font-size: 11px;
-  background: #e91e6299;
+  background: var(--mhcs-primary-fill-alt);
   color: #fff !important;
 }
 

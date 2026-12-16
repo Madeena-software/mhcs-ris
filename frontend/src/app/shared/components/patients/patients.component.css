@@ -3,7 +3,7 @@
 }
 
 .viewer-container {
-    background-color: #232338;
+    background-color: var(--base-color-04);
     padding: 6px;
 }
 

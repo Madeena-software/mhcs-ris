@@ -4,5 +4,6 @@ mat-chip {
 }
 
 .snomed {
-  background-color: var(--pink) !important;
+  background-color: var(--mhcs-accent-fill) !important;
+  color: #fff !important;
 }
