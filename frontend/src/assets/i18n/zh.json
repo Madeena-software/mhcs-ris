@@ -1816,6 +1816,7 @@
         "NAME2_PLACEHOLDER": "中间名",
         "NAME2_INPUT": "输入中间名",
         "SURNAMES_TITLE": "姓氏:",
+        "PATIENT_SURNAME": "姓氏（选填）",
         "SURNAME1_PLACEHOLDER": "姓氏",
         "SURNAME1_INPUT": "输入姓氏",
         "SURNAME2_PLACEHOLDER": "第二姓氏",

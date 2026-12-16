@@ -1816,6 +1816,7 @@
         "NAME2_PLACEHOLDER": "Secondo nome",
         "NAME2_INPUT": "Inserisci il secondo nome",
         "SURNAMES_TITLE": "Cognomi:",
+        "PATIENT_SURNAME": "Cognome (facoltativo)",
         "SURNAME1_PLACEHOLDER": "Primo cognome",
         "SURNAME1_INPUT": "Inserisci il primo cognome",
         "SURNAME2_PLACEHOLDER": "Secondo cognome",

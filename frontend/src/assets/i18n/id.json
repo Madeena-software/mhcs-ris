@@ -1816,6 +1816,7 @@
         "NAME2_PLACEHOLDER": "Nama depan kedua",
         "NAME2_INPUT": "Masukkan nama depan kedua",
         "SURNAMES_TITLE": "Nama belakang:",
+        "PATIENT_SURNAME": "Nama belakang (opsional)",
         "SURNAME1_PLACEHOLDER": "Nama belakang pertama",
         "SURNAME1_INPUT": "Masukkan nama belakang pertama",
         "SURNAME2_PLACEHOLDER": "Nama belakang kedua",

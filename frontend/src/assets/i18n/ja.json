@@ -1816,6 +1816,7 @@
         "NAME2_PLACEHOLDER": "ミドルネーム",
         "NAME2_INPUT": "ミドルネームを入力してください",
         "SURNAMES_TITLE": "姓：",
+        "PATIENT_SURNAME": "姓（任意）",
         "SURNAME1_PLACEHOLDER": "姓",
         "SURNAME1_INPUT": "姓を入力してください",
         "SURNAME2_PLACEHOLDER": "第二姓",

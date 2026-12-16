@@ -1406,11 +1406,8 @@ export class SharedFunctionsService {
 
     //Keep all surnames:
     await Promise.all(Object.keys(res.data).map((key) => {
-      duplicatedSurnamesController.allSurnames.push(res.data[key].patient.person.surname_01);
-
-      if(res.data[key].patient.person.surname_02 !== '' && res.data[key].patient.person.surname_02 !== undefined && res.data[key].patient.person.surname_02 !== null){
-        duplicatedSurnamesController.allSurnames.push(res.data[key].patient.person.surname_02);
-      }
+      const { surname_01, surname_02 } = res.data[key].patient.person;
+      duplicatedSurnamesController.allSurnames.push(...[surname_01, surname_02].filter(Boolean));
     }));
 
     //Count repeated surnames:

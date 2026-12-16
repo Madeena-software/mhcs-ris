@@ -228,8 +228,7 @@ export class PdfService {
                   pdfDocument.download(
                     timestamp + this.i18n.instant('PDF.APPOINTMENT.DOWNLOAD_FILE_PREFIX') +
                     res.data[0].patient.person.documents[0].document + '_' +
-                    res.data[0].patient.person.name_01 + '_' +
-                    res.data[0].patient.person.surname_01 +
+                    [res.data[0].patient.person.name_01, res.data[0].patient.person.surname_01].filter(Boolean).join('_') +
                     '.pdf'
                   );
                 }
@@ -369,8 +368,7 @@ export class PdfService {
                     //Set name of the file to download:
                     downloadLink.download = timestamp + this.i18n.instant('PDF.REPORT_DRAFT.DOWNLOAD_FILE_PREFIX') + 
                     res.data[0].patient.person.documents[0].document + '_' +
-                    res.data[0].patient.person.name_01 + '_' + 
-                    res.data[0].patient.person.surname_01 + 
+                    [res.data[0].patient.person.name_01, res.data[0].patient.person.surname_01].filter(Boolean).join('_') +
                     '.pdf';
 
                     //Trigger click (download):
@@ -654,8 +652,7 @@ export class PdfService {
               pdfDocument.download(
                 timestamp + this.i18n.instant('PDF.REPORT_DRAFT.DOWNLOAD_FILE_PREFIX') +
                 res.data[0].patient.person.documents[0].document + '_' +
-                res.data[0].patient.person.name_01 + '_' +
-                res.data[0].patient.person.surname_01 +
+                [res.data[0].patient.person.name_01, res.data[0].patient.person.surname_01].filter(Boolean).join('_') +
                 '.pdf'
               );
 
@@ -683,10 +680,7 @@ export class PdfService {
     }
 
     //Surnames:
-    let surnames = person.surname_01;
-    if(person.surname_02 !== '' && person.surname_02 !== undefined && person.surname_02 !== null){
-      surnames += ' ' + person.surname_02;
-    }
+    const surnames = [person.surname_01, person.surname_02].filter(Boolean).join(' ');
 
     //Return complete name:
     return { names : names, surnames: surnames };

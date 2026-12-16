@@ -59,6 +59,7 @@ export class FormRequestComponent implements OnInit {
   public _id            : string = '';
   public form_action    : any;
   private keysWithValues: Array<string> = [];
+  private originalPatient?: { document: string; surname_02?: string };
 
   //Set Reactive form:
   private setReactiveForm(fields: any): void{
@@ -103,8 +104,7 @@ export class FormRequestComponent implements OnInit {
         document          : [ patient.document || '', [Validators.required] ],
         name_01           : [ patient.name_01 || '', [Validators.required] ],
         name_02           : [ patient.name_02 || '' ],
-        surname_01        : [ patient.surname_01 || '', [Validators.required] ],
-        surname_02        : [ patient.surname_02 || '' ],
+        surname_01        : [ patient.surname_01 || '' ],
         birth_date        : [ patient.birth_date ? new Date(patient.birth_date.split('T')[0].replace(/-/g, '/')) : '', [Validators.required] ],
         gender            : [ (patient.gender !== undefined && patient.gender !== null) ? `${patient.gender}` : '', [Validators.required] ],
         'phone_numbers[0]': [ (patient.phone_numbers && patient.phone_numbers[0]) || '', [Validators.required] ],
@@ -172,6 +172,8 @@ export class FormRequestComponent implements OnInit {
         this.sharedFunctions.find(this.sharedProp.element, params, (res) => {
           //Check operation status:
           if(res.success === true){
+            this.originalPatient = res.data[0].patient;
+
             //Send data to the form:
             this.setReactiveForm(this.buildFormFields(res.data[0]));
 
@@ -440,7 +442,6 @@ export class FormRequestComponent implements OnInit {
     this.form.get('patient.name_01')?.setValue(personData.name_01);
     this.form.get('patient.name_02')?.setValue(personData.name_02);
     this.form.get('patient.surname_01')?.setValue(personData.surname_01);
-    this.form.get('patient.surname_02')?.setValue(personData.surname_02);
     this.form.get('patient.gender')?.setValue(personData.gender.toString());
     this.form.get('patient.phone_numbers[0]')?.setValue(personData.phone_numbers[0]);
     this.form.get('patient.birth_date')?.setValue(new Date(personData.birth_date.split('T')[0].replace(/-/g, '/'))); //Replace '-' by '/' to prevent one day off JS Date error.
@@ -456,7 +457,6 @@ export class FormRequestComponent implements OnInit {
     this.form.get('patient.name_01')?.setValue('');
     this.form.get('patient.name_02')?.setValue('');
     this.form.get('patient.surname_01')?.setValue('');
-    this.form.get('patient.surname_02')?.setValue('');
     this.form.get('patient.gender')?.setValue('');
     this.form.get('patient.phone_numbers[0]')?.setValue('');
     this.form.get('patient.birth_date')?.setValue('');
@@ -508,10 +508,17 @@ export class FormRequestComponent implements OnInit {
       delete saveData.patient['phone_numbers[0]'];
 
       //Data normalization - Remove empty optional nested fields (Prevent validator errors on empty strings):
-      ['doc_country_code', 'name_02', 'surname_02', 'email'].forEach((key) => {
+      ['doc_country_code', 'name_02', 'email'].forEach((key) => {
         if(typeof saveData.patient[key] === 'string'){ saveData.patient[key] = saveData.patient[key].trim(); }
         if(!saveData.patient[key]){ delete saveData.patient[key]; }
       });
+
+      saveData.patient.surname_01 = saveData.patient.surname_01?.trim() || null;
+
+      // The update replaces the patient snapshot, so carry forward the stored second surname.
+      if(this.originalPatient?.surname_02 && this.originalPatient.document === saveData.patient.document){
+        saveData.patient.surname_02 = this.originalPatient.surname_02;
+      }
 
       ['physician_id', 'physician_name', 'physician_contact'].forEach((key) => {
         if(typeof saveData.extra[key] === 'string'){ saveData.extra[key] = saveData.extra[key].trim(); }

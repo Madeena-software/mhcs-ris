@@ -2,6 +2,7 @@
 // APPOINTMENT REQUESTS SAVE HANDLER:
 //--------------------------------------------------------------------------------------------------------------------//
 //Import app modules:
+const { validationResult } = require('express-validator');
 const mainServices  = require('../../../main.services');                            // Main services
 const mainSettings  = mainServices.getFileSettings();                               // File settings (YAML)
 const currentLang   = require('../../../main.languages')(mainSettings.language);    // Language Module
@@ -182,20 +183,9 @@ module.exports = async (req, res, currentSchema, operation) => {
                             type    : 'appointment_requests'
                         }
 
-                        //Names:
-                        let patient_names = data.patient.name_01;
-                        if(data.patient.name_02 !== '' && data.patient.name_02 !== undefined && data.patient.name_02 !== null){
-                            patient_names += ' ' + data.patient.name_02;
-                        }
-
-                        //Surnames:
-                        let patient_surnames = data.patient.surname_01;
-                        if(data.patient.surname_02 !== '' && data.patient.surname_02 !== undefined && data.patient.surname_02 !== null){
-                            patient_surnames += ' ' + data.patient.surname_02;
-                        }
-
                         //Set patient complete name:
-                        const patient_complete_name = patient_names + ' ' + patient_surnames;
+                        const { name_01, name_02, surname_01, surname_02 } = data.patient;
+                        const patient_complete_name = [name_01, name_02, surname_01, surname_02].filter(Boolean).join(' ');
 
                         //Build mail body (message):
                         const messages = currentLang.patient_messages;
@@ -224,9 +214,23 @@ module.exports = async (req, res, currentSchema, operation) => {
             }    
         
             break;
-        case 'update':
+        case 'update': {
+            // The shared update service only matches top-level fields against validation errors.
+            if(req.validatedResult.set.patient){
+                const nameErrors = validationResult(req).array()
+                    .filter(({ param }) => param === 'patient.name_01' || param === 'patient.surname_01')
+                    .map(({ msg }) => msg);
+                if(nameErrors.length){
+                    return res.status(422).send({
+                        success: false,
+                        message: currentLang.db.validate_error,
+                        validate_errors: nameErrors
+                    });
+                }
+            }
             await moduleServices.update(req, res, currentSchema, referencedElements);
             break;
+        }
         default:
             res.status(500).send({ success: false, message: currentLang.db.not_allowed_save });
             break;

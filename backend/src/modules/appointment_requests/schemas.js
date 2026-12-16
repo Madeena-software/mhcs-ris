@@ -31,7 +31,7 @@ const subSchemaPatient = new mongoose.Schema({
     document:           { type: String, required: true },
     name_01:            { type: String, required: true },
     name_02:            { type: String },
-    surname_01:         { type: String, required: true },
+    surname_01:         { type: String, trim: true },
     surname_02:         { type: String },
     birth_date:         { type: Date, required: true },
     gender:             { type: Number, required: true },
@@ -167,6 +167,7 @@ const Validator = [
         .toUpperCase(),
 
     body('patient.surname_01')
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 3, max: 30 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "patient.surname_01" (min: 3, max: 30 [chars]).')

@@ -112,8 +112,7 @@ export class SetPatientComponent implements OnInit {
         'document'          : [ '', [Validators.required]],
         'name_01'           : [ '', [Validators.required]],
         'name_02'           : [ '', []],
-        'surname_01'        : [ '', [Validators.required]],
-        'surname_02'        : [ '', []],
+        'surname_01'        : [ '' ],
         'gender'            : [ '', [Validators.required]],
         'birth_date'        : [ '', [Validators.required]],
         'phone_numbers[0]'  : [ '', [Validators.required]],
@@ -498,7 +497,6 @@ export class SetPatientComponent implements OnInit {
     this.form.get('person.name_01')?.setValue('');
     this.form.get('person.name_02')?.setValue('');
     this.form.get('person.surname_01')?.setValue('');
-    this.form.get('person.surname_02')?.setValue('');
     this.form.get('person.gender')?.setValue('');
     this.form.get('person.phone_numbers[0]')?.setValue('');
     this.form.get('person.phone_numbers[1]')?.setValue('');
@@ -541,6 +539,8 @@ export class SetPatientComponent implements OnInit {
         //Create save object to preserve data types in form.value (Clone objects with spread operator):
         let personSaveData = { ...this.form.value.person };
         let userSaveData = { ...this.form.value.user} ;
+
+        personSaveData.surname_01 = personSaveData.surname_01?.trim() || null;
 
         //Trim optional email fields so whitespace-only values are omitted/unset cleanly:
         if(typeof userSaveData.email === 'string'){ userSaveData.email = userSaveData.email.trim(); }
@@ -692,7 +692,6 @@ export class SetPatientComponent implements OnInit {
             this.form.get('person.name_01')?.setValue(this.sharedProp.current_appointment_request.patient.name_01);
             this.form.get('person.name_02')?.setValue(this.sharedProp.current_appointment_request.patient.name_02);
             this.form.get('person.surname_01')?.setValue(this.sharedProp.current_appointment_request.patient.surname_01);
-            this.form.get('person.surname_02')?.setValue(this.sharedProp.current_appointment_request.patient.surname_02);
             this.form.get('person.gender')?.setValue(this.sharedProp.current_appointment_request.patient.gender.toString());
             this.form.get('person.phone_numbers[0]')?.setValue(this.sharedProp.current_appointment_request.patient.phone_numbers[0]);
             
@@ -729,9 +728,9 @@ export class SetPatientComponent implements OnInit {
 
     //On set document to enable save button:
     this.onSetDocument(true, () => {
-      //Set anonymized name and surname:
+      //Set the anonymized given name:
       this.form.get('person.name_01')?.setValue(this.i18n.instant('APPOINTMENTS.SET_PATIENT.ANONYMOUS_NAME'));
-      this.form.get('person.surname_01')?.setValue(this.i18n.instant('APPOINTMENTS.SET_PATIENT.ANONYMOUS_NAME'));
+      this.form.get('person.surname_01')?.setValue('');
 
       //Set gender:
       this.form.get('person.gender')?.setValue('3');

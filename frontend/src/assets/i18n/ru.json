@@ -1816,6 +1816,7 @@
         "NAME2_PLACEHOLDER": "Второе имя",
         "NAME2_INPUT": "Введите второе имя",
         "SURNAMES_TITLE": "Фамилии:",
+        "PATIENT_SURNAME": "Фамилия (необязательно)",
         "SURNAME1_PLACEHOLDER": "Первая фамилия",
         "SURNAME1_INPUT": "Введите первую фамилию",
         "SURNAME2_PLACEHOLDER": "Вторая фамилия",

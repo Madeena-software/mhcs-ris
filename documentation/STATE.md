@@ -14,6 +14,12 @@ Updated: 2026-12-15 UTC
 
 ## Appointment requests
 
+- Patient registration and appointment requests require only the first name
+  among the name fields. Surname can be left blank or cleared. The forms no
+  longer collect second surnames and preserve historical values on existing
+  patient records. Local implementation awaits review under
+  [the governing task](../.agents/tasks/optional-patient-surname.md) at
+  `d28a268c4c660e0857162ca4bb895c7d6dda924a`.
 - The request form requires a performing organization and accepts an optional
   branch from that organization. Users can clear a branch when editing an
   existing request. Local implementation is ready for review under

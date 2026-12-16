@@ -120,7 +120,7 @@ router.post(
         //Fix allowedValidate case: NO Data normalization because body is cloned in set object.
         if(req.validatedResult.set.name_01 !== undefined && req.validatedResult.set.name_01 !== ''){ req.validatedResult.set.name_01 = req.validatedResult.set.name_01.toUpperCase(); }
         if(req.validatedResult.set.name_02 !== undefined && req.validatedResult.set.name_02 !== ''){ req.validatedResult.set.name_02 = req.validatedResult.set.name_02.toUpperCase(); }
-        if(req.validatedResult.set.surname_01 !== undefined && req.validatedResult.set.name_02 !== ''){ req.validatedResult.set.surname_01 = req.validatedResult.set.surname_01.toUpperCase(); }
+        if(typeof req.validatedResult.set.surname_01 === 'string'){ req.validatedResult.set.surname_01 = req.validatedResult.set.surname_01.toUpperCase(); }
         if(req.validatedResult.set.surname_02 !== undefined && req.validatedResult.set.name_02 !== ''){ req.validatedResult.set.surname_02 = req.validatedResult.set.surname_02.toUpperCase(); }
 
         //Check for duplicates:

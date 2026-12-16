@@ -1,5 +1,21 @@
 # Worklog
 
+## 2026-12-16 UTC — Optional patient surname
+
+- Model — Not available.
+- Governing task `d28a268c4c660e0857162ca4bb895c7d6dda924a` in
+  `.agents/tasks/optional-patient-surname.md`.
+- Registration and appointment-request forms accept patients with one name.
+  They keep one optional surname field and preserve stored second surnames.
+  Patient search, PDF, email, and DICOM formatting handle an absent surname.
+- The Angular development build, five focused Node checks, locale parity for
+  all nine frontend translations, and Git whitespace checks passed.
+  Chromium with a local fixture API saved a first-name-only registration
+  and request, then cleared an existing request surname while retaining
+  its second surname. Live MongoDB and DICOM delivery remain unverified.
+- The Wezen fixture returned HTTP 504 in success scenarios. A baseline
+  run at `9acc0b3c` reproduced a timeout in a success scenario.
+
 ## 2026-12-15 UTC — Indonesian scheduling and form localization
 
 - Governing task revision `4b5e71a7568322c07f671e078e65dc1645284e85` in

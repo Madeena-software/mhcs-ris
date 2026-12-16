@@ -140,6 +140,64 @@ test('appointment_requests schema allows nullable/empty patient.email and reques
     }
 });
 
+test('patient surname is nullable while first name stays required and legacy surnames remain readable', () => {
+    for(const [moduleName, fieldPrefix] of [['people', ''], ['appointment_requests', 'patient.']]){
+        const { body, chains } = createValidatorRecorder();
+        const schema = loadBackendFile(`modules/${moduleName}/schemas.js`, {
+            mongoose: createMongooseStub(),
+            'express-validator': { body },
+            '../../main.services': { getFileSettings: () => ({ language: 'id' }) },
+            '../../main.languages': () => langStub,
+        });
+
+        const root = schema.Model.schema.definition;
+        const patient = fieldPrefix ? root.patient.type.definition : root;
+        assert.equal(patient.name_01.required, true);
+        assert.equal(patient.surname_01.required, undefined);
+        assert.ok(patient.surname_02);
+
+        assert.equal(chains[fieldPrefix + 'name_01'].calls.some(call => call.method === 'optional'), false);
+        const surnameCalls = chains[fieldPrefix + 'surname_01'].calls;
+        assert.equal(surnameCalls.find(call => call.method === 'optional').args[0].nullable, true);
+        const length = surnameCalls.find(call => call.method === 'isLength').args[0];
+        assert.equal(length.min, 3);
+        assert.equal(length.max, 30);
+        if(!fieldPrefix) assert.ok(schema.AllowedUnsetValues.includes('surname_01'));
+    }
+});
+
+test('appointment request updates reject invalid names and pass nullable surnames to persistence', async () => {
+    const patients = [];
+    const save = loadBackendFile('modules/appointment_requests/handlers/save.js', {
+        'express-validator': { validationResult: req => ({ array: () => req.errors }) },
+        '../../../main.services': { getFileSettings: () => ({ language: 'id' }) },
+        '../../../main.languages': () => langStub,
+        '../../modules.services': { update: async req => patients.push(req.validatedResult.set.patient) },
+        '../../../mail/services': {},
+        '../../procedures/schemas': {},
+        '../../modalities/schemas': {},
+    });
+    const replies = [];
+    const res = {
+        status(code){
+            assert.equal(code, 422);
+            return this;
+        },
+        send(body){ replies.push(body); },
+    };
+    const patient = { name_01: 'Budi', surname_01: null, surname_02: 'Santoso' };
+    const req = { body: { imaging: {}, referring: {} }, validatedResult: { set: { patient } } };
+
+    for(const param of ['patient.name_01', 'patient.surname_01']){
+        await save({ ...req, errors: [{ param, msg: param }] }, res, {}, 'update');
+    }
+    assert.equal(replies.length, 2);
+    assert.deepEqual(patients, []);
+
+    await save({ ...req, errors: [] }, res, {}, 'update');
+    assert.deepEqual(patients, [patient]);
+});
+
 test('report authenticate handler skips email when patient has no email and preserves fallback/cc behavior', async () => {
     const sentEmails = [];
     let currentPatient = { person: { name_01: 'Budi', surname_01: 'Santoso' } };

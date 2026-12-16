@@ -742,10 +742,7 @@ function getCompleteName(person){
     }
 
     //Surnames:
-    let surnames = person.surname_01;
-    if(person.surname_02 !== '' && person.surname_02 !== undefined && person.surname_02 !== null){
-      surnames += ' ' + person.surname_02;
-    }
+    const surnames = [person.surname_01, person.surname_02].filter(Boolean).join(' ');
 
     //Return complete name:
     return { names : names, surnames: surnames };
@@ -783,7 +780,7 @@ async function setReportStructure(req, res, report_data, auth_fk_person, auth_da
     //FORMATING DATA:
     //Get patient complete name:
     let patient_complete_name = getCompleteName(report_data.patient.person);
-    patient_complete_name = patient_complete_name.names + ' ' + patient_complete_name.surnames;
+    patient_complete_name = [patient_complete_name.names, patient_complete_name.surnames].filter(Boolean).join(' ');
 
     //Datetime:
     const datetime = mainServices.datetimeFulCalendarFormater(new Date(report_data.performing.date), new Date(report_data.performing.date));

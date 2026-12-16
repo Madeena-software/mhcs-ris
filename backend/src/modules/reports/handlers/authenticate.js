@@ -97,7 +97,7 @@ module.exports = async (req, res, currentSchema) => {
                                                         
                                                         //Get patient complete name:
                                                         let patient_complete_name = reportServices.getCompleteName(reportResult.report_complete_data.patient.person);
-                                                        patient_complete_name = patient_complete_name.names + ' ' + patient_complete_name.surnames;
+                                                        patient_complete_name = [patient_complete_name.names, patient_complete_name.surnames].filter(Boolean).join(' ');
 
                                                         //Datetime:
                                                         const datetime = mainServices.datetimeFulCalendarFormater(new Date(reportResult.report_complete_data.performing.date), new Date(reportResult.report_complete_data.performing.date));
