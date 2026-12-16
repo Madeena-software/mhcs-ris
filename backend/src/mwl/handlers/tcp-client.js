@@ -139,16 +139,10 @@ module.exports = async (req, res) => {
             const fkReporting = data?.[0]?.reporting?.fk_reporting;
             const reportingPerson = fkReporting?.person; // Person must exist.
 
-            // Set hasRequiredFields flag:
-            // name_01 and surname_01 must exist and not be empty.
-            // name_02 and surname_02 can be undefined, null, or ''.
-            const hasRequiredFields = reportingPerson?.name_01?.trim() && reportingPerson?.surname_01?.trim();
-
             // Default reporting user:
             let reporting_user = '*';
 
-            // If has required fields, set reporting user:
-            if (hasRequiredFields) {
+            if (reportingPerson?.name_01?.trim()) {
                 reporting_user = mainServices.setDicomNamePersonFormat(
                     reportingPerson.name_01,
                     reportingPerson.name_02,

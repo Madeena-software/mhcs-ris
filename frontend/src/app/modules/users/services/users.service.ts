@@ -105,7 +105,6 @@ export class UsersService {
       form.get('person.name_01')?.setValue(personData.name_01);
       form.get('person.name_02')?.setValue(personData.name_02);
       form.get('person.surname_01')?.setValue(personData.surname_01);
-      form.get('person.surname_02')?.setValue(personData.surname_02);
       form.get('person.gender')?.setValue(personData.gender.toString());
       form.get('person.phone_numbers[0]')?.setValue(personData.phone_numbers[0]);
       form.get('person.phone_numbers[1]')?.setValue(personData.phone_numbers[1]);

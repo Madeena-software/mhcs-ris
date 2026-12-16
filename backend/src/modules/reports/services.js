@@ -789,7 +789,7 @@ async function setReportStructure(req, res, report_data, auth_fk_person, auth_da
     //Get auth user complete name:
     const auth_user = await findAuthPerson(req, res, auth_fk_person);
     let auth_complete_name = getCompleteName(auth_user);
-    auth_complete_name = auth_complete_name.names + ' ' + auth_complete_name.surnames;
+    auth_complete_name = [auth_complete_name.names, auth_complete_name.surnames].filter(Boolean).join(' ');
 
     //Authenticate message:
     const authMessage = currentLang.ris.reports.authenticatedBy.replace('{0}', auth_complete_name).replace('{1}', auth_datetime).replace('{2}', report_data.appointment.imaging.organization.name).replace('{3}', report_data.appointment.imaging.organization.OID);
@@ -799,7 +799,7 @@ async function setReportStructure(req, res, report_data, auth_fk_person, auth_da
     await Promise.all(Object.keys(report_data.medical_signatures).map((key) => {
         //Get signatures user complete name:
         let signature_complete_name = getCompleteName(report_data.medical_signatures[key].user.person);
-        signature_complete_name = signature_complete_name.names + ' ' + signature_complete_name.surnames;
+        signature_complete_name = [signature_complete_name.names, signature_complete_name.surnames].filter(Boolean).join(' ');
 
         //Concat signature users:
         signatures_users += signature_complete_name + ', ';

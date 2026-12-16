@@ -1,5 +1,20 @@
 # Worklog
 
+## 2026-12-16 UTC — Optional surname for all people
+
+- Model — Not available.
+- Governing task `e294307cc04b25797fd5edbe2189d83cdd5bb2c6` in
+  `.agents/tasks/optional-person-surname.md`.
+- The user and anesthesiologist forms accept a first name alone. Staff
+  selectors, reports, statistics, and the worklist handle a missing surname.
+- The Angular development build, six focused Node checks, locale parity for
+  all nine frontend translations, and Git whitespace checks passed.
+  Chromium with a fixture API created a user with one name and sent a surname
+  removal without touching a historical second surname. Focused local
+  checks covered anesthesia validation and generated worklist messages for
+  physicians with one name and with historical surnames. Live MongoDB and
+  PACS delivery remain unverified.
+
 ## 2026-12-16 UTC — Optional patient surname
 
 - Model — Not available.

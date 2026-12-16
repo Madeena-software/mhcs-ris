@@ -133,7 +133,7 @@ export class LockerComponent implements OnInit {
     const acc: any = reportingUsers.reduce((map: any, user: any) => {
       map[user._id] = {
         _id: user._id,
-        complete_name: `${user.person?.name_01} ${user.person?.surname_01}`.toUpperCase(),
+        complete_name: [user.person?.name_01, user.person?.surname_01].filter(Boolean).join(' ').toUpperCase(),
         assigned_reports: this.availableFlowStates.reduce((statesAcc: any, state: string) => {
           statesAcc[state] = [];
           return statesAcc;

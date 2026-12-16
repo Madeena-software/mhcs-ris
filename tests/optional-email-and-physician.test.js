@@ -198,6 +198,50 @@ test('appointment request updates reject invalid names and pass nullable surname
     assert.deepEqual(patients, [patient]);
 });
 
+test('anesthesia requires a given name and accepts a nullable surname on insert and update', async () => {
+    const { body, chains } = createValidatorRecorder();
+    const schema = loadBackendFile('modules/performing/schemas.js', {
+        mongoose: createMongooseStub(),
+        'express-validator': { body },
+        '../../main.services': { getFileSettings: () => ({ language: 'id' }) },
+        '../../main.languages': () => langStub,
+    });
+    const anesthesia = schema.Model.schema.definition.anesthesia.type.definition;
+    assert.equal(anesthesia.name.required, true);
+    assert.equal(anesthesia.surname.required, undefined);
+    const surnameRules = chains['anesthesia.surname'].calls;
+    assert.equal(surnameRules.find(call => call.method === 'optional').args[0].nullable, true);
+    assert.ok(surnameRules.some(call => call.method === 'isLength'));
+
+    const updates = [];
+    const save = loadBackendFile('modules/performing/handlers/save.js', {
+        'express-validator': { validationResult: req => ({ array: () => req.errors }) },
+        '../../../main.services': { getFileSettings: () => ({ language: 'id' }) },
+        '../../../main.languages': () => langStub,
+        '../../modules.services': {
+            isDuplicated: async () => false,
+            update: async req => updates.push(req.validatedResult.set.anesthesia),
+        },
+    });
+    const data = { name: 'Sari', surname: null };
+    const req = { body: {}, validatedResult: { set: { anesthesia: data } } };
+    const replies = [];
+    const res = {
+        status(code){
+            assert.equal(code, 422);
+            return this;
+        },
+        send(reply){ replies.push(reply); },
+    };
+    for(const param of ['anesthesia.name', 'anesthesia.surname']){
+        await save({ ...req, errors: [{ param, msg: param }] }, res, schema, 'update');
+    }
+    assert.equal(replies.length, 2);
+    assert.deepEqual(updates, []);
+    await save({ ...req, errors: [] }, res, schema, 'update');
+    assert.deepEqual(updates, [data]);
+});
+
 test('report authenticate handler skips email when patient has no email and preserves fallback/cc behavior', async () => {
     const sentEmails = [];
     let currentPatient = { person: { name_01: 'Budi', surname_01: 'Santoso' } };

@@ -108,20 +108,8 @@ export class StatsService {
               //Change _id to name in key (await foreach):
               await Promise.all(Object.keys(this.availableUsers).map(async currentUserKey => {
                 if(this.availableUsers[currentUserKey]._id == key_name){
-                  //Set name/s:
-                  let names = this.availableUsers[currentUserKey].person.name_01;
-                  if(this.availableUsers[currentUserKey].person.name_02){
-                    names += ' ' + this.availableUsers[currentUserKey].person.name_01
-                  }
-
-                  //Set surname/s:
-                  let surnames = this.availableUsers[currentUserKey].person.surname_01;
-                  if(this.availableUsers[currentUserKey].person.surname_02){
-                    surnames += ' ' + this.availableUsers[currentUserKey].person.surname_01
-                  }
-
-                  //Set complete name:
-                  key_name = names + ' ' + surnames;
+                  const { name_01, name_02, surname_01, surname_02 } = this.availableUsers[currentUserKey].person;
+                  key_name = [name_01, name_02, surname_01, surname_02].filter(Boolean).join(' ');
                 }
               }));
               break;

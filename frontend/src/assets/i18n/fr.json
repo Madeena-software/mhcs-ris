@@ -1818,7 +1818,7 @@
         "NAME2_PLACEHOLDER": "Deuxième prénom",
         "NAME2_INPUT": "Entrez le deuxième prénom",
         "SURNAMES_TITLE": "Noms de famille :",
-        "PATIENT_SURNAME": "Nom de famille (facultatif)",
+        "OPTIONAL_SURNAME": "Nom de famille (facultatif)",
         "SURNAME1_PLACEHOLDER": "Nom de famille",
         "SURNAME1_INPUT": "Entrez le nom de famille",
         "SURNAME2_PLACEHOLDER": "Deuxième nom de famille",

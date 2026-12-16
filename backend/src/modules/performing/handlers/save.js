@@ -2,6 +2,7 @@
 // PERFORMING SAVE HANDLER:
 //--------------------------------------------------------------------------------------------------------------------//
 //Import app modules:
+const { validationResult } = require('express-validator');
 const mainServices  = require('../../../main.services');                            // Main services
 const mainSettings  = mainServices.getFileSettings();                               // File settings (YAML)
 const currentLang   = require('../../../main.languages')(mainSettings.language);    // Language Module
@@ -10,6 +11,20 @@ const currentLang   = require('../../../main.languages')(mainSettings.language);
 const moduleServices = require('../../modules.services');
 
 module.exports = async (req, res, currentSchema, operation) => {
+    // The shared update service only matches top-level fields against validation errors.
+    if(operation === 'update' && req.validatedResult.set.anesthesia){
+        const nameErrors = validationResult(req).array()
+            .filter(({ param }) => param === 'anesthesia.name' || param === 'anesthesia.surname')
+            .map(({ msg }) => msg);
+        if(nameErrors.length){
+            return res.status(422).send({
+                success: false,
+                message: currentLang.db.validate_error,
+                validate_errors: nameErrors
+            });
+        }
+    }
+
     //Initialize duplicated control var:
     let duplicated = false;
 

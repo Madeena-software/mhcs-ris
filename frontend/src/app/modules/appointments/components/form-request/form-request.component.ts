@@ -218,7 +218,7 @@ export class FormRequestComponent implements OnInit {
       if(res.success === true && res.data.length > 0){
         const person = res.data[0];
 
-        this.form.get('extra.physician_name')?.setValue(`${person.name_01} ${person.surname_01}`.trim());
+        this.form.get('extra.physician_name')?.setValue([person.name_01, person.surname_01].filter(Boolean).join(' '));
 
         if(person.phone_numbers && person.phone_numbers.length > 0){
           this.form.get('extra.physician_contact')?.setValue(person.phone_numbers[0]);

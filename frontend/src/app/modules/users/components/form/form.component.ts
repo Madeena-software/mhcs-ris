@@ -125,8 +125,7 @@ export class FormComponent implements OnInit {
         'document'          : [ '', [Validators.required]],
         'name_01'           : [ '', [Validators.required]],
         'name_02'           : [ '', []],
-        'surname_01'        : [ '', [Validators.required]],
-        'surname_02'        : [ '', []],
+        'surname_01'        : [ '' ],
         'gender'            : [ '', [Validators.required]],
         'birth_date'        : [ '', [Validators.required]],
         'phone_numbers[0]'  : [ '', [Validators.required]],
@@ -623,7 +622,6 @@ export class FormComponent implements OnInit {
     this.form.get('person.name_01')?.setValue('');
     this.form.get('person.name_02')?.setValue('');
     this.form.get('person.surname_01')?.setValue('');
-    this.form.get('person.surname_02')?.setValue('');
     this.form.get('person.gender')?.setValue('');
     this.form.get('person.phone_numbers[0]')?.setValue('');
     this.form.get('person.phone_numbers[1]')?.setValue('');
@@ -686,6 +684,8 @@ export class FormComponent implements OnInit {
           //Create save object to preserve data types in form.value (Clone objects with spread operator):
           let personSaveData = { ...this.form.value.person };
           let userSaveData = { ...this.form.value.user} ;
+
+          personSaveData.surname_01 = personSaveData.surname_01?.trim() || null;
 
           //Trim optional email fields so whitespace-only values are omitted/unset cleanly:
           if(typeof userSaveData.email === 'string'){ userSaveData.email = userSaveData.email.trim(); }
@@ -812,9 +812,9 @@ export class FormComponent implements OnInit {
     //Validate document to enable save button:
     this.validateDocument();
 
-    //Set anonymized name and surname:
+    //Set the anonymized given name:
     this.form.get('person.name_01')?.setValue(this.i18n.instant('USERS.FORM.ANONYMOUS'));
-    this.form.get('person.surname_01')?.setValue(this.i18n.instant('USERS.FORM.ANONYMOUS'));
+    this.form.get('person.surname_01')?.setValue('');
 
     //Set gender:
     this.form.get('person.gender')?.setValue('3');

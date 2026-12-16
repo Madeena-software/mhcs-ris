@@ -291,12 +291,8 @@ export class AppointmentsService {
     //Guard against missing person data:
     if(!currentReporting || !currentReporting.person){ return ''; }
 
-    //Build full name (names and surnames):
-    let fullName = currentReporting.person.name_01;
-    if(currentReporting.person.name_02){ fullName += ` ${currentReporting.person.name_02}`; }
-    fullName += ` ${currentReporting.person.surname_01}`;
-    if(currentReporting.person.surname_02){ fullName += ` ${currentReporting.person.surname_02}`; }
-    return fullName;
+    const { name_01, name_02, surname_01, surname_02 } = currentReporting.person;
+    return [name_01, name_02, surname_01, surname_02].filter(Boolean).join(' ');
   }
   //--------------------------------------------------------------------------------------------------------------------//
 

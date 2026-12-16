@@ -503,6 +503,7 @@ export class FormComponent implements OnInit {
       } else if(performingSaveData.hasOwnProperty('anesthesia') && performingSaveData.anesthesia.use_anesthesia == 'true'){
         //Delete use_anesthesia field (Prevent validation error):
         delete performingSaveData.anesthesia.use_anesthesia;
+        performingSaveData.anesthesia.surname = performingSaveData.anesthesia.surname?.trim() || null;
       }
 
       //Check injection values (Prevent validation errors):
@@ -774,13 +775,11 @@ export class FormComponent implements OnInit {
       this.form.get('anesthesia.professional_id')?.setValidators([Validators.required]);
       this.form.get('anesthesia.document')?.setValidators([Validators.required]);
       this.form.get('anesthesia.name')?.setValidators([Validators.required]);
-      this.form.get('anesthesia.surname')?.setValidators([Validators.required]);
       this.form.get('anesthesia.procedure')?.setValidators([Validators.required]);
 
       this.form.get('anesthesia.professional_id')?.updateValueAndValidity();
       this.form.get('anesthesia.document')?.updateValueAndValidity();
       this.form.get('anesthesia.name')?.updateValueAndValidity();
-      this.form.get('anesthesia.surname')?.updateValueAndValidity();
       this.form.get('anesthesia.procedure')?.updateValueAndValidity();
 
     } else {
@@ -795,13 +794,11 @@ export class FormComponent implements OnInit {
       this.form.get('anesthesia.professional_id')?.clearValidators();
       this.form.get('anesthesia.document')?.clearValidators();
       this.form.get('anesthesia.name')?.clearValidators();
-      this.form.get('anesthesia.surname')?.clearValidators();
       this.form.get('anesthesia.procedure')?.clearValidators();
 
       this.form.get('anesthesia.professional_id')?.updateValueAndValidity();
       this.form.get('anesthesia.document')?.updateValueAndValidity();
       this.form.get('anesthesia.name')?.updateValueAndValidity();
-      this.form.get('anesthesia.surname')?.updateValueAndValidity();
       this.form.get('anesthesia.procedure')?.updateValueAndValidity();
 
       //Hide inputs:
@@ -1192,12 +1189,8 @@ export class FormComponent implements OnInit {
     //Guard against missing person data:
     if(!currentUser || !currentUser.person){ return ''; }
 
-    //Build full name (names and surnames):
-    let fullName = currentUser.person.name_01;
-    if(currentUser.person.name_02){ fullName += ` ${currentUser.person.name_02}`; }
-    fullName += ` ${currentUser.person.surname_01}`;
-    if(currentUser.person.surname_02){ fullName += ` ${currentUser.person.surname_02}`; }
-    return fullName;
+    const { name_01, name_02, surname_01, surname_02 } = currentUser.person;
+    return [name_01, name_02, surname_01, surname_02].filter(Boolean).join(' ');
   }
 
   selectInjectionServiceUser(currentUser: any){

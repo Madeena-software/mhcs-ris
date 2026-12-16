@@ -337,7 +337,7 @@
                       {{ ' ' + currentSignUser.person.name_02 }}
                     </span>
                     <!--surnames-->
-                    {{ ' ' + currentSignUser.person.surname_01 }}
+                    {{ ' ' + (currentSignUser.person.surname_01 || '') }}
                     <span *ngIf="currentSignUser.person.surname_02">
                       {{ ' ' + currentSignUser.person.surname_02 }}
                     </span>
@@ -362,7 +362,7 @@
                       {{ ' ' + currentAuthUser.person.name_02 }}
                     </span>
                     <!--surnames-->
-                    {{ ' ' + currentAuthUser.person.surname_01 }}
+                    {{ ' ' + (currentAuthUser.person.surname_01 || '') }}
                     <span *ngIf="currentAuthUser.person.surname_02">
                       {{ ' ' + currentAuthUser.person.surname_02 }}
                     </span>

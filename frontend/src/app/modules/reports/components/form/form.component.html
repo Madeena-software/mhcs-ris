@@ -184,7 +184,7 @@
               {{ current_signature.user.person.name_01 }}
               <span *ngIf="current_signature.user.person.name_02">{{ ' ' + current_signature.user.person.name_02 }}</span>
 
-              {{ ' ' + current_signature.user.person.surname_01 }}
+              {{ ' ' + (current_signature.user.person.surname_01 || '') }}
               <span *ngIf="current_signature.user.person.surname_02">{{ ' ' + current_signature.user.person.surname_02 }}</span>
             </span>
           </span>
@@ -795,7 +795,7 @@
                     {{ current_report.authenticated.user.person.name_01 }}
                     <span *ngIf="current_report.authenticated.user.person.name_02">{{ ' ' + current_report.authenticated.user.person.name_02 }}</span>
 
-                    {{ ' ' + current_report.authenticated.user.person.surname_01 }}
+                    {{ ' ' + (current_report.authenticated.user.person.surname_01 || '') }}
                     <span *ngIf="current_report.authenticated.user.person.surname_02">{{ ' ' + current_report.authenticated.user.person.surname_02 }}</span>
                   </span><br/>
 
@@ -805,7 +805,7 @@
                       {{ current_signature.user.person.name_01 }}
                       <span *ngIf="current_signature.user.person.name_02">{{ ' ' + current_signature.user.person.name_02 }}</span>
 
-                      {{ ' ' + current_signature.user.person.surname_01 }}
+                      {{ ' ' + (current_signature.user.person.surname_01 || '') }}
                       <span *ngIf="current_signature.user.person.surname_02">{{ ' ' + current_signature.user.person.surname_02 }}</span>
                     </span>
                   </span>

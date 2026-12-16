@@ -89,15 +89,9 @@
 
             <br/>
 
-            <h4>{{ 'USERS.FORM.PERSON_TAB.SURNAMES_TITLE' | i18n }}</h4>
             <mat-form-field appearance="fill" class="medium">
-              <mat-label>{{ 'USERS.FORM.PERSON_TAB.SURNAME1_PLACEHOLDER' | i18n }}</mat-label>
-              <input matInput icSpecialCharsWS type="text" formControlName="surname_01" placeholder="{{ 'USERS.FORM.PERSON_TAB.SURNAME1_INPUT' | i18n }}">
-            </mat-form-field>
-
-            <mat-form-field appearance="fill" class="medium">
-              <mat-label>{{ 'USERS.FORM.PERSON_TAB.SURNAME2_PLACEHOLDER' | i18n }}</mat-label>
-              <input matInput icSpecialCharsWS type="text" formControlName="surname_02" placeholder="{{ 'USERS.FORM.PERSON_TAB.SURNAME2_INPUT' | i18n }}">
+              <mat-label>{{ 'USERS.FORM.PERSON_TAB.OPTIONAL_SURNAME' | i18n }}</mat-label>
+              <input matInput icSpecialCharsWS type="text" formControlName="surname_01">
             </mat-form-field>
 
             <hr class="dashed" /><br/>

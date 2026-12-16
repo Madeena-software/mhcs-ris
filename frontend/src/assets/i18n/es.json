@@ -1818,7 +1818,7 @@
         "NAME2_PLACEHOLDER": "Segundo nombre",
         "NAME2_INPUT": "Ingrese el segundo nombre",
         "SURNAMES_TITLE": "Apellidos:",
-        "PATIENT_SURNAME": "Apellido (opcional)",
+        "OPTIONAL_SURNAME": "Apellido (opcional)",
         "SURNAME1_PLACEHOLDER": "Primer apellido",
         "SURNAME1_INPUT": "Ingrese el primer apellido",
         "SURNAME2_PLACEHOLDER": "Segundo apellido",

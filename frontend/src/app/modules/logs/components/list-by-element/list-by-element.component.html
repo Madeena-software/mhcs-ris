@@ -61,7 +61,7 @@
               {{ element.user.person.name_01 }}
               <span *ngIf="element.user.person.name_02">{{ ' ' + element.user.person.name_02 }}</span>
           
-              {{ ' ' + element.user.person.surname_01 }}
+              {{ ' ' + (element.user.person.surname_01 || '') }}
               <span *ngIf="element.user.person.surname_02">{{ ' ' + element.user.person.surname_02 }}</span>
             </small>
             <!--Machine user-->

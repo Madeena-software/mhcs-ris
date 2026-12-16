@@ -1818,7 +1818,7 @@
         "NAME2_PLACEHOLDER": "Zweiter Name",
         "NAME2_INPUT": "Zweiten Namen eingeben",
         "SURNAMES_TITLE": "Nachnamen:",
-        "PATIENT_SURNAME": "Nachname (optional)",
+        "OPTIONAL_SURNAME": "Nachname (optional)",
         "SURNAME1_PLACEHOLDER": "Nachname",
         "SURNAME1_INPUT": "Nachnamen eingeben",
         "SURNAME2_PLACEHOLDER": "Zweiter Nachname",

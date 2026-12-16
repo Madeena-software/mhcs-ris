@@ -16,7 +16,7 @@ const subSchemaAnesthesia = new mongoose.Schema({
     professional_id:    { type: String, required: true },
     document:           { type: String, required: true },
     name:               { type: String, required: true },
-    surname:            { type: String, required: true }
+    surname:            { type: String, trim: true }
 },
 { _id : false });
 
@@ -186,6 +186,7 @@ const Validator = [
     
     body('anesthesia.surname')
         .if(body('anesthesia').exists())   // Check if parent exists.
+        .optional({ nullable: true, checkFalsy: true })
         .trim()
         .isLength({ min: 3, max: 30 })
         .withMessage(currentLang.ris.schema_validator.isLength + ' | "anesthesia.surname" (min: 3, max: 30 [chars]).'),
