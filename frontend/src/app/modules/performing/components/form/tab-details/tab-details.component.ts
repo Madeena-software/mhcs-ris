@@ -101,7 +101,7 @@ export class TabDetailsComponent implements OnInit {
       this.appointmentsService.findReferences();
 
       //Set selected reporting:
-      const selectedReporting = res.data[0].reporting.organization._id + '.' + res.data[0].reporting.branch._id + '.' + res.data[0].reporting.service._id;
+      const selectedReporting = res.data[0].reporting.organization._id + '.' + (res.data[0].reporting.branch?._id ?? '') + '.' + res.data[0].reporting.service._id;
 
       //Check if inpatient:
       let inpatient = { type: '', where: '', room: '', contact: '' };

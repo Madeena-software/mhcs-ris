@@ -22,10 +22,10 @@
 
           <!-- imaging -->
           <span *ngIf="this.sharedProp.current_imaging">
-            <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.branch && this.sharedProp.current_imaging.service && this.sharedProp.current_modality">
+            <span *ngIf="this.sharedProp.current_imaging.organization && this.sharedProp.current_imaging.service && this.sharedProp.current_modality">
               <div class="current-info divider-alt">
                 <small>{{ 'PERFORMING.FORM.ORGANIZATION_BRANCH_SERVICE' | i18n }}</small><br/>
-                <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + this.sharedProp.current_imaging.branch.short_name + ' ► ' + this.sharedProp.current_imaging.service.name }}</span>
+                <span class="current-firts">{{ this.sharedProp.current_imaging.organization.short_name + ' ► ' + (this.sharedProp.current_imaging.branch ? this.sharedProp.current_imaging.branch.short_name + ' ► ' : '') + this.sharedProp.current_imaging.service.name }}</span>
               </div>
             </span>
           </span>

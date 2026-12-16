@@ -64,6 +64,7 @@ export class FormComponent implements OnInit {
   public availableEquipments    : any;
 
   //Initialize local current objects:
+  public current_organization_id      : string = '';
   public current_branch_id            : string = '';
   public current_modality_id          : string = '';
   public current_procedure_id         : string = '';
@@ -682,7 +683,9 @@ export class FormComponent implements OnInit {
   findAvailableEquipments(callback = (res: any) => {}){
     //Set params:
     let params : any = {
-      'filter[fk_branch]': this.current_branch_id,
+      ...(this.current_branch_id
+        ? { 'filter[fk_branch]': this.current_branch_id }
+        : { 'filter[fk_organization]': this.current_organization_id }),
       'filter[fk_modalities]': this.current_modality_id
     };
 
@@ -693,11 +696,12 @@ export class FormComponent implements OnInit {
 
     //Set available equipments:
     this.sharedFunctions.find('equipments', params, (res) => {
-      //Check data:
-      if(res.data.length > 0){
-        //Set available equipments:
-        this.availableEquipments = res.data;
+      const equipments = res.data ?? [];
+      this.availableEquipments = this.current_branch_id
+        ? equipments
+        : equipments.filter((equipment: any) => !equipment.fk_branch);
 
+      if(this.availableEquipments.length > 0){
         //Execute callback:
         callback(res);
       } else {
@@ -1075,11 +1079,12 @@ export class FormComponent implements OnInit {
       'proj[reporting.branch.base64_logo]': 0
     };
 
-    this.sharedFunctions.find('appointments', appointments_params, async (resAppointments) => {
+    this.sharedFunctions.findRxJS('appointments', appointments_params).subscribe(async (resAppointments) => {
       //Check operation status:
-      if(resAppointments.success === true){
+      if(resAppointments?.success === true && resAppointments.data?.length){
         //Set current objects:
-        this.current_branch_id = resAppointments.data[0].imaging.branch._id;
+        this.current_organization_id = resAppointments.data[0].imaging.organization._id;
+        this.current_branch_id = resAppointments.data[0].imaging.branch?._id ?? '';
         this.current_modality_id = resAppointments.data[0].modality._id;
         this.sharedProp.current_modality_code_value = resAppointments.data[0].modality.code_value;
         this.current_procedure_id = resAppointments.data[0].procedure._id;
@@ -1109,7 +1114,7 @@ export class FormComponent implements OnInit {
         this.setServiceUsers(resAppointments.data[0].imaging.service._id, 6);
 
         //Set current data in sharedProp:
-        this.setCurrentAppointmentData(resAppointments, () => {
+        await this.setCurrentAppointmentData(resAppointments, () => {
           //Excecute manual onInit childrens components:
           this.tabDetails.manualOnInit(resAppointments);
 
@@ -1126,9 +1131,10 @@ export class FormComponent implements OnInit {
         callback(resAppointments);
 
       } else {
+        this.loading = false;
         //Return to the list with request error message:
-        this.sharedFunctions.sendMessage(this.i18n.instant('PERFORMING.FORM.ERROR_EDITING_APPOINTMENT') + resAppointments.message);
-        this.router.navigate(['/' + this.origin + '/list']);
+        this.sharedFunctions.sendMessage(this.i18n.instant('PERFORMING.FORM.ERROR_EDITING_APPOINTMENT') + (resAppointments?.message ?? ''));
+        this.router.navigate(['/' + (this.origin || 'performing') + '/list']);
       }
     });
   }

@@ -73,8 +73,7 @@ This script has a policy to control the retention of the number of dumps and log
 
 ## Database indexes
 
-The database created for **Sirius RIS** by default only contains the indexes created for each collection for its primary identifier (PK) *_id*.
-This is because **MongoDB** does not allow the creation of indexes on nonexistent collections or attributes.
+Database indexes can come from the restored archive, application schemas, or the index scripts.
 
 Once the database has the information for a complete cycle, for best performance, it is recommended to run the index creation script that the **sirius_database** container has in the `/opt/scripts/create-indexes.js` directory.
 
@@ -83,4 +82,24 @@ docker exec -it opendicom_sirius_database \
   mongosh "mongodb://sirius_user:sirius_pass@localhost:27017/sirius_db?authSource=admin" \
   /opt/scripts/create-indexes.js
 ```
+
+### Optional user email
+
+The custom database image applies the optional email index after the initial
+restore. For an existing database or a manually restored archive, run the
+migration from the repository root against the intended MongoDB container.
+Replace `opendicom_sirius_database` with the actual container name.
+
+```sh
+docker exec -i opendicom_sirius_database sh -c '
+  mongosh --norc --quiet --host 127.0.0.1 --authenticationDatabase admin \
+    --username "$MONGO_INITDB_ROOT_USERNAME" --password "$MONGO_INITDB_ROOT_PASSWORD" \
+    "$MONGO_INITDB_DATABASE" --file /dev/stdin
+' < database/docker/users-optional-email-index.js
+```
+
+The migration creates a partial unique index for populated email addresses
+before removing the legacy `email_1` index. It can be run again after a
+restore. If index creation fails, inspect the error before continuing. The
+legacy index remains in place on creation failure.
 

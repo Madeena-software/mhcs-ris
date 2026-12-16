@@ -1,5 +1,73 @@
-.documents {
-  padding-left: 10px !important;
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.request-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.request-table-scroll:focus-visible {
+  outline: 2px solid var(--mhcs-link);
+  outline-offset: -2px;
+}
+
+.mat-header-cell,
+.mat-cell {
+  padding-inline: 12px;
+}
+
+.mat-header-cell {
+  font-weight: 600;
+}
+
+.mat-column-names,
+.mat-column-surnames,
+.mat-column-referring,
+.mat-column-imaging {
+  min-width: 7rem;
+  overflow-wrap: anywhere;
+}
+
+td.mat-column-names,
+td.mat-column-surnames {
+  font-weight: 600;
+}
+
+.mat-column-details {
+  min-width: 9rem;
+  overflow-wrap: anywhere;
+}
+
+.mat-column-date,
+.mat-column-document,
+.mat-column-patient_age,
+.mat-column-phone_numbers {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.request-actions {
+  display: flex;
+  align-items: center;
+}
+
+.request-actions button {
+  flex-shrink: 0;
+}
+
+.phone-number,
+.procedure-name {
+  display: block;
+}
+
+.procedure-name {
+  margin-bottom: 4px;
+}
+
+.urgent-request {
+  font-weight: 600;
 }
 
 .male {
@@ -14,12 +82,7 @@
   color: var(--green-highlighted);
 }
 
-.imaging {
-   border-left: 2px solid var(--green-highlighted);
-}
-
 .badge-mini {
-    float: none !important;
-    white-space: nowrap;
-    margin-right: 10px !important;
+  float: none !important;
+  white-space: nowrap;
 }

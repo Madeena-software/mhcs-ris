@@ -20,6 +20,9 @@ LABEL description="Sirius RIS is an open source Radiology Information System"
 # Copy mongorestore.sh:
 COPY ./docker/mongorestore.sh /docker-entrypoint-initdb.d/mongorestore.sh
 
+# Apply the optional email index after the initial archive restore.
+COPY ./docker/users-optional-email-index.js /docker-entrypoint-initdb.d/users-optional-email-index.js
+
 # Include the initial archive when no external dumps directory is mounted:
 COPY ./dumps/entrypoint.dump /dumps/entrypoint.dump
 

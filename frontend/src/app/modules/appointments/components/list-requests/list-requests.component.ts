@@ -30,20 +30,20 @@ export class ListRequestsComponent implements OnInit, DoCheck {
 
   //Set visible columns of the list:
   public displayedColumns: string[] = [
-    'select_element', 
-    'element_action', 
-    'flow_state', 
-    'date',
-    'document',
+    'select_element',
     'names',
     'surnames',
+    'flow_state',
+    'date',
+    'details',
+    'urgency',
+    'element_action',
+    'referring',
+    'imaging',
+    'document',
     'patient_age',
     'gender',
-    'phone_numbers',
-    'details',
-    'referring',
-    'imaging', 
-    'urgency'
+    'phone_numbers'
   ];
 
   //Table to XLSX (SheetJS CE):

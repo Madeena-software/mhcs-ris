@@ -18,13 +18,14 @@
           <mat-form-field appearance="fill" class="large">
             <mat-label>{{ 'PERFORMING.TAB_DETAILS.REPORTING_SERVICE' | i18n }}</mat-label>
             <mat-select formControlName="reporting_domain" placeholder="{{ 'PERFORMING.TAB_DETAILS.SELECT_REPORTING_SERVICE' | i18n }}">
-              <div *ngFor="let currentService of appointmentsService.availableServices">
-                <div *ngFor="let currentBranch of appointmentsService.availableBranches">
-                  <div *ngFor="let currentOrganization of appointmentsService.availableOrganizations">
-                    <mat-option (click)="appointmentsService.findReportingUsers(currentService._id, form)" *ngIf="currentBranch.fk_organization == currentOrganization._id && currentService.fk_branch == currentBranch._id" value="{{ currentOrganization._id + '.' + currentBranch._id + '.' + currentService._id }}">{{ currentOrganization.short_name }} ► {{ currentBranch.short_name }} ► {{ currentService.name }}</mat-option>
-                  </div>
-                </div>
-              </div>
+              <ng-container *ngFor="let service of appointmentsService.availableServices">
+                <mat-option (click)="appointmentsService.findReportingUsers(service._id, form)"
+                    *ngIf="service.organization && (!service.fk_branch || service.branch)"
+                    [value]="service.fk_organization + '.' + (service.fk_branch || '') + '.' + service._id">
+                  {{ service.organization.short_name }} ►
+                  <ng-container *ngIf="service.branch">{{ service.branch.short_name }} ► </ng-container>{{ service.name }}
+                </mat-option>
+              </ng-container>
             </mat-select>
           </mat-form-field>
 
