@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "Not enough data was found to continue (patient, service, modality and/or procedure)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Use mobile number",
+      "PHONE_CONTACT_HINT": "Enter the number in the Person tab.",
       "TITLE": "Step 01 - Patient Data Check",
       "EMAIL_MACHINE_ERROR": "The indicated email cannot be used, it is associated with a machine type user.",
       "DATA_LOADED_MESSAGE": "Data loaded from the local database by document match.",

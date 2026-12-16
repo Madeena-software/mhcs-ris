@@ -161,12 +161,24 @@
         <div fxLayout="row" fxLayoutAlign="start start">
           <div class="input-wrapper divider"> <!-- start fxLayout wrapper -->
 
-            <h4>{{ 'USERS.FORM.USER_TAB.EMAIL_TITLE' | i18n }}</h4>
-            <mat-form-field appearance="fill" class="large">
-              <mat-label>{{ 'USERS.FORM.USER_TAB.EMAIL_PLACEHOLDER' | i18n }}</mat-label>
-              <input matInput type="text" id="IDtxtEmail" formControlName="email" placeholder="{{ 'USERS.FORM.USER_TAB.EMAIL_INPUT' | i18n }}" (change)="onSetEmail()">
-              <mat-icon matSuffix>mail</mat-icon>
-            </mat-form-field>
+            <mat-checkbox color="primary" [checked]="emailControl.disabled" (change)="setUsePhone($event.checked)">
+              {{ 'APPOINTMENTS.SET_PATIENT.USE_PHONE' | i18n }}
+            </mat-checkbox>
+
+            <div>
+              <mat-form-field *ngIf="emailControl.enabled" appearance="fill" class="large">
+                <mat-label>{{ 'USERS.FORM.USER_TAB.EMAIL_PLACEHOLDER' | i18n }}</mat-label>
+                <input matInput type="text" id="IDtxtEmail" formControlName="email" placeholder="{{ 'USERS.FORM.USER_TAB.EMAIL_INPUT' | i18n }}" (change)="onSetEmail()">
+                <mat-icon matSuffix>mail</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field *ngIf="emailControl.disabled" appearance="fill" class="large">
+                <mat-label>{{ 'USERS.FORM.PERSON_TAB.PHONE_PLACEHOLDER' | i18n }}</mat-label>
+                <input matInput type="tel" [value]="form.get('person.phone_numbers[0]')?.value || ''" readonly>
+                <mat-icon matSuffix>phone</mat-icon>
+                <mat-hint>{{ 'APPOINTMENTS.SET_PATIENT.PHONE_CONTACT_HINT' | i18n }}</mat-hint>
+              </mat-form-field>
+            </div>
 
             <hr class="dashed" /><br/>
 

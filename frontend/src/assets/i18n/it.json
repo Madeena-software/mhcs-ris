@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "Non sono stati trovati dati sufficienti per poter continuare (paziente, servizio, modalità e/o procedura)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Usa il numero di cellulare",
+      "PHONE_CONTACT_HINT": "Inserisci il numero nella scheda Persona.",
       "TITLE": "Passo 01 - Verifica dei dati del paziente",
       "EMAIL_MACHINE_ERROR": "L'indirizzo email indicato NON può essere utilizzato, è associato a un utente di tipo macchina.",
       "DATA_LOADED_MESSAGE": "Dati caricati dal database locale per corrispondenza del documento.",

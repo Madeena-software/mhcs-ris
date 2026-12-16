@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "Data tidak cukup untuk melanjutkan (pasien, layanan, modalitas dan/atau prosedur)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Gunakan nomor HP",
+      "PHONE_CONTACT_HINT": "Isi nomor HP di tab Orang.",
       "TITLE": "Langkah 01 - Pemeriksaan Data Pasien",
       "EMAIL_MACHINE_ERROR": "Email yang dimasukkan tidak dapat digunakan karena terkait dengan pengguna jenis mesin.",
       "DATA_LOADED_MESSAGE": "Data dimuat dari basis data lokal berdasarkan kecocokan nomor identitas.",

@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "未找到足够的数据以继续（患者、服务、模态和/或程序）。"
     },
     "SET_PATIENT": {
+      "USE_PHONE": "使用手机号码",
+      "PHONE_CONTACT_HINT": "请在人员选项卡中输入手机号码。",
       "TITLE": "步骤 01 - 检查患者数据",
       "EMAIL_MACHINE_ERROR": "指定的电子邮件无法使用，它与机器类型的用户相关联。",
       "DATA_LOADED_MESSAGE": "数据已通过文档匹配从本地数据库加载。",

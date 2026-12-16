@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "No se hallaron datos suficientes para poder continuar (paciente, servicio, modalidad y/o procedimiento)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Usar número de móvil",
+      "PHONE_CONTACT_HINT": "Introduce el número en la pestaña Persona.",
       "TITLE": "Paso 01 - Chequeo de datos del paciente",
       "EMAIL_MACHINE_ERROR": "El correo indicado NO puede utilizarse, el mismo se encuentra asociado a un usuario de tipo máquina.",
       "DATA_LOADED_MESSAGE": "Datos cargados desde la base de datos local por coincidencia de documento.",

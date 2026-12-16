@@ -368,11 +368,22 @@ export class SetPatientComponent implements OnInit {
     }
   }
 
-  onSetEmail(){
-    const enteredEmail = typeof this.form.value.user.email === 'string' ? this.form.value.user.email.trim() : '';
+  get emailControl(){
+    return this.form.get('user.email')!;
+  }
 
-    //Check the email field is not empty:
-    if(enteredEmail != ''){
+  setUsePhone(usePhone: boolean){
+    if(usePhone){
+      this.emailControl.disable();
+    } else {
+      this.emailControl.enable();
+    }
+  }
+
+  onSetEmail(){
+    const enteredEmail = this.emailControl.value?.trim();
+
+    if(!this.emailControl.disabled && enteredEmail){
       //Set user params:
       const user_params = {
         'filter[email]'   : enteredEmail,
@@ -385,6 +396,8 @@ export class SetPatientComponent implements OnInit {
       //Observe content (Subscribe):
       obsUsers.subscribe({
         next: (res) => {
+          if(this.emailControl.disabled || this.emailControl.value?.trim() !== enteredEmail) return;
+
           //Check current response and res data (user data):
           if(res.success === true && res.data.length > 0){
             //Get native element to set focus:
@@ -402,6 +415,8 @@ export class SetPatientComponent implements OnInit {
 
                 //Open dialog to decide what operation to perform:
                 this.sharedFunctions.openDialog('found_person', operationHandler, (result) => {
+                  if(this.emailControl.disabled || this.emailControl.value?.trim() !== enteredEmail) return;
+
                   //Check if result is true:
                   if(result){
                     //Clear data to FormControl elements:
@@ -506,7 +521,8 @@ export class SetPatientComponent implements OnInit {
     this.form.get('user.status')?.setValue('true');
     this.form.get('user.password')?.setValue('');
     this.form.get('user.password_repeat')?.setValue('');
-    this.form.get('user.email')?.setValue('');
+    this.emailControl.setValue('');
+    this.setUsePhone(false);
     this.form.get('user.email_alt')?.setValue('');
   }
 
@@ -543,7 +559,11 @@ export class SetPatientComponent implements OnInit {
         personSaveData.surname_01 = personSaveData.surname_01?.trim() || null;
 
         //Trim optional email fields so whitespace-only values are omitted/unset cleanly:
-        if(typeof userSaveData.email === 'string'){ userSaveData.email = userSaveData.email.trim(); }
+        if(this.emailControl.disabled){
+          userSaveData.email = '';
+        } else if(typeof userSaveData.email === 'string'){
+          userSaveData.email = userSaveData.email.trim();
+        }
         if(typeof userSaveData.email_alt === 'string'){ userSaveData.email_alt = userSaveData.email_alt.trim(); }
 
         //Data normalization - Booleans types (mat-option cases):

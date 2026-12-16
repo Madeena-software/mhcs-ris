@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "Données insuffisantes pour continuer (patient, service, modalité et/ou procédure)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Utiliser le numéro de mobile",
+      "PHONE_CONTACT_HINT": "Saisissez le numéro dans l’onglet Personne.",
       "TITLE": "Étape 01 - Vérification des données du patient",
       "EMAIL_MACHINE_ERROR": "L'e-mail indiqué ne peut pas être utilisé, il est associé à un utilisateur de type machine.",
       "DATA_LOADED_MESSAGE": "Données chargées depuis la base de données locale par correspondance de document.",

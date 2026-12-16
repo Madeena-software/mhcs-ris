@@ -354,6 +354,8 @@
       "NO_DATA_ERROR": "Nicht genügend Daten gefunden, um fortzufahren (Patient, Dienst, Modalität und/oder Prozedur)."
     },
     "SET_PATIENT": {
+      "USE_PHONE": "Handynummer verwenden",
+      "PHONE_CONTACT_HINT": "Geben Sie die Nummer im Tab Person ein.",
       "TITLE": "Schritt 01 - Überprüfung der Patientendaten",
       "EMAIL_MACHINE_ERROR": "Die angegebene E-Mail kann nicht verwendet werden, sie ist einem Maschinentyp-Benutzer zugeordnet.",
       "DATA_LOADED_MESSAGE": "Daten wurden aus der lokalen Datenbank durch Dokumentenübereinstimmung geladen.",
